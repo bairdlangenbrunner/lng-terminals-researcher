@@ -270,7 +270,7 @@ For JV-style entities (e.g. "TotalEnergies-Petronas JV"):
    c. Apply threshold test (§3) — pass → `new_terminals`/`new_units`, fail → `monitor_list`
    d. For passing candidates, build the row (§7)
 7. `python url_verifier.py` on every staged URL (§8)
-8. `python entity_lookup.py` for every new entity reference (§9) — **run it bare (no `--country`) and with `--pg`** (the read-only-Postgres check; `--remote` is a supplement that is often environmentally skipped)
+8. `python entity_lookup.py` for every new entity reference (§9) — **run it bare (no `--country`) and with `--pg`** (the read-only-Postgres check)
 9. `python capacity_normalize.py` for any candidate with capacity in non-standard units
 10. **If batch includes any FSRU candidates:** `python fsru_sync_check.py` against carrier project backend (CLAUDE.md FSRU sync rule)
 11. **Contribute country findings** to `country_notes_contributions` sheet — new regulator URLs, search patterns that worked, country-specific gotchas

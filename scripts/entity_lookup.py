@@ -13,20 +13,16 @@ Three lookup modes:
            entity by name/abbreviation. This is the AUTHORITATIVE check — it
            sees the whole entity system, including entities not linked to any
            terminal in the local export, and entities belonging to other GEM
-           trackers entirely. Prefer it over --remote.
+           trackers entirely. This is the authoritative check. The old --remote web check was removed 2026-10-08 (it put live session cookies on the curl command line).
   - Remote: query the GEM web UI entity search endpoint (same coverage as
             --pg in principle, but see the caveat below)
 
-The remote lookup uses the same session cookies as pull_gem_db.py.
-
-CAVEATS. The remote endpoint URL pattern is heuristic (the exact GEM entity
-search URL is not documented in this codebase), it needs GEM_PROJECT_DB_BASE_URL
-which is often unset — in which case it returns `skipped_no_base_url`, an
-ENVIRONMENTAL SKIP and NOT a negative result — and it has twice returned a
-false no-match for an entity that demonstrably exists (Mitsubishi 2026-07-14,
-Vietnam 2026-07-02). So `--pg` is the check to trust when the local scan misses;
-`skipped_no_base_url` or `no_remote_match` is never sufficient grounds to stage
-a new entity. Both were the proximate cause of two near-duplicates caught at the
+CAVEATS. The old --remote web-endpoint check (removed 2026-10-08) was heuristic,
+usually skipped because its host variable was unset, and twice returned a false
+no-match for an entity that demonstrably exists (Mitsubishi 2026-07-14, Vietnam
+2026-07-02). So `--pg` is the check to trust when the local scan misses;
+a `skipped_no_db_url` or `pg_lookup_failed` result is never sufficient grounds to
+stage a new entity. Both were the proximate cause of two near-duplicates caught at the
 merge-time QC gate of the 2026-08-11 gregor-lac sweep (XRG, which already existed
 as 100002018879; and Barbados National Energy Company, which already existed
 under its former name BNOCL as 100002005362).
@@ -45,17 +41,13 @@ Before staging any new entity, run this BARE (no --country) and with --pg.
 Usage:
     python entity_lookup.py "TotalEnergies"                 # the check to trust
     python entity_lookup.py "TotalEnergies" --pg            # authoritative: read-only Postgres
-    python entity_lookup.py "TotalEnergies" --remote        # also query the entity system
     python entity_lookup.py "TotalEnergies" --country "France"  # annotate only, never filters
 """
 import argparse
 import csv
 import json
 import os
-import subprocess
-import tempfile
 import sys
-import urllib.parse
 from collections import Counter
 from pathlib import Path
 
@@ -65,16 +57,9 @@ from normalize import normalize_entity, normalize_country
 from colmap import load_colmap as _load_colmap
 
 
-# Remote endpoint host comes from the environment — the internal admin site's
-# URL is deliberately not hard-coded in this public repo. Ask GEM staff.
-DEFAULT_BASE_URL = os.environ.get("GEM_PROJECT_DB_BASE_URL", "")
-DEFAULT_CSV = "./gem_export.csv"
-_DEFAULT_UA = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/120.0.0.0 Safari/537.36"
-)
 
+
+DEFAULT_CSV = "./gem_export.csv"
 
 def lookup_local(name, country=None, csv_path=DEFAULT_CSV):
     """Search the GEM CSV for the entity across Owner/Operator/Parent/Vessel* fields.
@@ -268,60 +253,6 @@ def lookup_pg(name, db_url=None):
     }
 
 
-def lookup_remote(name, base_url=DEFAULT_BASE_URL, timeout=30):
-    """Query the GEM web UI entity search.
-    
-    CAVEAT: The exact entity search URL is not documented. This is best-effort.
-    If it returns nothing, the local lookup is the more reliable check.
-    """
-    sid = os.environ.get("GEM_PROJECT_DB_SESSIONID")
-    csrf = os.environ.get("GEM_PROJECT_DB_CSRFTOKEN")
-    if not base_url:
-        return {"result": "skipped_no_base_url", "_warning": "Set GEM_PROJECT_DB_BASE_URL for remote lookup"}
-    if not sid or not csrf:
-        return {"result": "skipped_no_auth", "_warning": "Set GEM_PROJECT_DB_SESSIONID/CSRFTOKEN for remote lookup"}
-
-    # Heuristic URL — GEM entity search is typically at /entities/?q=<name>
-    url = f"{base_url}/entities/?q={urllib.parse.quote(name)}"
-    tmp = os.path.join(tempfile.gettempdir(), "entity_lookup.html")
-    cookie = f"sessionid={sid}; csrftoken={csrf}"
-
-    result = subprocess.run(
-        ["curl", "-sL", "-A", _DEFAULT_UA,
-         "-H", f"Cookie: {cookie}",
-         "-o", tmp,
-         "-w", "%{http_code}",
-         "--max-time", str(timeout),
-         url],
-        capture_output=True, text=True, timeout=timeout + 5,
-    )
-    status = result.stdout.strip() or "000"
-
-    if status != "200":
-        return {
-            "result": "remote_lookup_failed",
-            "http_status": status,
-            "_warning": f"Remote entity search returned {status}. URL pattern may be wrong; verify in browser."
-        }
-
-    try:
-        with open(tmp, encoding="utf-8", errors="replace") as f:
-            html = f.read()
-    except Exception as e:
-        return {"result": "remote_lookup_failed", "_warning": str(e)}
-
-    # Heuristic: look for entity links in the response
-    import re
-    # Common pattern: <a href="/entities/<ID>/">Entity Name</a>
-    links = re.findall(r'href="(/entities/[^"]+)"[^>]*>([^<]+)</a>', html)
-
-    return {
-        "result": "found_remote" if links else "no_remote_match",
-        "candidates": [{"href": h, "name": n.strip()} for h, n in links[:20]],
-        "raw_html_size": len(html),
-    }
-
-
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("name", help="Entity name to look up (e.g. 'TotalEnergies')")
@@ -331,9 +262,7 @@ def main():
     p.add_argument("--csv", default=DEFAULT_CSV, help="GEM export CSV path")
     p.add_argument("--pg", action="store_true",
                    help="Also query entity_history in the read-only Postgres (GEM_READONLY_DB_URL). "
-                        "AUTHORITATIVE — prefer this over --remote.")
-    p.add_argument("--remote", action="store_true",
-                   help="Also query the GEM entity system remotely (requires auth env vars)")
+                        "AUTHORITATIVE; run it before staging any new entity.")
     args = p.parse_args()
 
     local_result = lookup_local(args.name, country=args.country, csv_path=args.csv)
@@ -348,7 +277,7 @@ def main():
                   f"appears in {local_result['distinct_terminal_count']} terminals "
                   f"({', '.join(local_result['matched_countries']) or 'unknown country'}). "
                   f"Reuse existing entity ID; do NOT create a new one.", file=sys.stderr)
-    elif args.pg or args.remote:
+    elif args.pg:
         if args.pg:
             print("\n  Local lookup found nothing; querying the read-only Postgres...",
                   file=sys.stderr)
@@ -363,14 +292,6 @@ def main():
                 print(f"\n  ⚠ The Postgres check did not RUN ({pg_result['result']}) — that is "
                       f"not a not-found. Do not stage a new entity on this basis; escalate.",
                       file=sys.stderr)
-        if args.remote:
-            print("\n  Trying the remote entity endpoint (supplement, not authority)...",
-                  file=sys.stderr)
-            remote_result = lookup_remote(args.name)
-            print(json.dumps(remote_result, indent=2))
-            if remote_result.get("result", "").startswith("skipped"):
-                print(f"\n  ⚠ Remote check SKIPPED ({remote_result['result']}), not negative. "
-                      f"Run --pg instead.", file=sys.stderr)
     else:
         print(f"\n  Local lookup found nothing. Before staging as new, RE-RUN WITH --pg "
               f"to query the entity system (and confirm you ran this BARE, without --country, "

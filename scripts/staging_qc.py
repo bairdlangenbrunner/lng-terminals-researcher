@@ -11,7 +11,7 @@ file (so the offender is named) plus the three things the build cannot do:
 
   1. `entity_lookup.py --pg` re-check of every staged new entity. Two would-be
      duplicates reached staging on 2026-08-11 (XRG, BNECL/BNOCL) because agents
-     read an environmental `--remote` SKIP as a not-found. A skip is not a
+     read an environmental SKIP (from the old `--remote` web check, since removed) as a not-found. A skip is not a
      negative, and entities get RENAMED — check the old name too.
   2. Done-marker completeness: a missing `<slug>.done.json` means that shard's
      agent never finished, and assembling anyway silently ships a partial region.

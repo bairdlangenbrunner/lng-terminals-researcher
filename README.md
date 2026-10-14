@@ -40,8 +40,6 @@ staging — they gate the live-data scripts:
 | Variable | Needed by | What it is |
 |---|---|---|
 | `GEM_READONLY_DB_URL` | `../gem-db-ops/gem_query.py` (the canonical data pull, in the sibling repo), `refsweep_missing_year.py`, `fetch_timeline.py`, `captive_power_colocation.py` | Postgres connection string for GEM's read-only replica (`postgres://readonly:…@host:5432/db`). Ask GEM staff. |
-| `GEM_PROJECT_DB_SESSIONID`, `GEM_PROJECT_DB_CSRFTOKEN` | `fetch_timeline.py`, `entity_lookup.py --remote` | Login cookies from a browser session on the GEM project DB (copy `sessionid`/`csrftoken` from DevTools; re-copy when they expire). |
-| `GEM_PROJECT_DB_BASE_URL` | `fetch_timeline.py` | Overrides the built-in project-DB host. Required for `fetch_timeline.py` — see Known issues. |
 
 **Access prerequisite:** the GEM LNG Terminals Manual (a Google Doc) is the
 authoritative methodology and is NOT in this repo. Ask your GEM lead for access;
