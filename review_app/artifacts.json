@@ -1,0 +1,60 @@
+{
+ "_note": "Index of every published terminals review page. One interface (../gem-review-app: review_core/web plus trackers/lng_terminals/web), many pages: each entry differs only in its batches and reviewer. An entry is {name, title, reviewer, kind: \"artifact\", url, dirs}. Run build_all.py --check after a change in gem-review-app or in a batch. Rebuild, republish to the url, then build_all.py --mark-published NAME.",
+ "pages": [
+  {
+    "name": "warda_small",
+    "title": "LNG terminals reviewer - Warda",
+    "reviewer": "Warda",
+    "kind": "artifact",
+    "url": "https://claude.ai/artifact/TT9utgG65dS5oK5nfQpioA",
+    "dirs": ["batches/staging/warda-small-20261228", "batches/staging/warda-india-20261228"],
+    "published": {
+      "built": "2026-12-31 15:23 ET",
+      "at": "2026-12-31T12:24:27-08:00",
+      "profile": "gem",
+      "fingerprint": "ac121f4a0d90fb3b071b201c8643fb6fcbd024a05c729b32a9809286e04fa1b5",
+      "parts": {
+        "builder": "4b621501ff7026b8cba035d31b90b400bbf99399bf69fb3a96c3eb7571ff0bc8",
+        "decisions": {
+          "batches/staging/warda-india-20261228": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "batches/staging/warda-small-20261228": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "dirs": {
+          "batches/staging/warda-india-20261228": "45561678871ffb566cec03f9f4775b2f2d60aac21a01b86c25866b19e302c840",
+          "batches/staging/warda-small-20261228": "057dc123cb74927b2a38b9b0031e2f66064f83ea0f136591d67355e864e6193a"
+        },
+        "export": "8f65ff9c1608a911f248d848f47c1731dba41d4eb17e25981e883143926f6ad6",
+        "interface": "9dc10bb1b3bbd927de9898611efafb1599ccecf5ab0bcc5220fa5d9e8936cce2"
+      }
+    }
+  },
+  {
+    "name": "warda_practice",
+    "title": "LNG terminals reviewer - Warda, testing version",
+    "reviewer": "Test Reviewer",
+    "kind": "artifact",
+    "sandbox": true,
+    "url": "https://claude.ai/artifact/MyDgPAu9TUQz8mXYppBmUe",
+    "dirs": ["batches/staging/warda-small-20261228", "batches/staging/warda-india-20261228"],
+    "published": {
+      "built": "2026-12-30 13:50 ET",
+      "at": "2026-12-30T10:54:55-08:00",
+      "profile": "gem",
+      "fingerprint": "ac121f4a0d90fb3b071b201c8643fb6fcbd024a05c729b32a9809286e04fa1b5",
+      "parts": {
+        "builder": "4b621501ff7026b8cba035d31b90b400bbf99399bf69fb3a96c3eb7571ff0bc8",
+        "decisions": {
+          "batches/staging/warda-india-20261228": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "batches/staging/warda-small-20261228": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "dirs": {
+          "batches/staging/warda-india-20261228": "45561678871ffb566cec03f9f4775b2f2d60aac21a01b86c25866b19e302c840",
+          "batches/staging/warda-small-20261228": "057dc123cb74927b2a38b9b0031e2f66064f83ea0f136591d67355e864e6193a"
+        },
+        "export": "8f65ff9c1608a911f248d848f47c1731dba41d4eb17e25981e883143926f6ad6",
+        "interface": "9dc10bb1b3bbd927de9898611efafb1599ccecf5ab0bcc5220fa5d9e8936cce2"
+      }
+    }
+  }
+ ]
+}

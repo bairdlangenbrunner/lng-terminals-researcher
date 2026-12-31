@@ -293,7 +293,7 @@ For JV-style entities (e.g. "TotalEnergies-Petronas JV"):
 - **Pull a fresh GEM CSV at the start of every batch** (§10.3)
 - **Don't create duplicate entities** — `entity_lookup.py` per §9, run **bare (no `--country`) and with `--pg`**; `--country` only annotates, it never hides a match (an entity on a terminal in another country is still a match)
 - **No orphan `[ref]` cells** (Rule F from carrier and Update SOP)
-- **GIIGNL/IGU candidates require independent verification** — GIIGNL-only findings from reconciliation are leads, not authority. Source-search like any other candidate.
+- **GIIGNL/IGU candidates require independent verification** — GIIGNL-only findings from reconciliation are leads, not authority. Source-search like any other candidate. A discovery pass reads the passages `scripts/industry_reports.py` extracts for the country, and answers for every planned terminal they name.
 - **Out-of-scope fields stay blank** — never populate LH2/NH3/SyntheticLNG/PCI fields on a new candidate, even if sources mention them
 - **FSRU candidates trigger sync check** — per §10.9
 - **Multi-train projects → one terminal row + N unit rows**, not N terminals

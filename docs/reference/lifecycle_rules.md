@@ -38,6 +38,8 @@ This is the same derivation as "current status = the status closest to the botto
 
 ## The timeline model
 
+**Since the 2026-11-05 migration the database stores this as two tables, not one list.** Actual events (no planned substatus) are rows in `milestone_timeline`; planned entries are rows in `scheduled_events_timeline`, each with the date of the source that stated the plan and a withdrawn flag. The current-status rule below still holds for milestones (the `makeCurrent` row, else the last by `order`, never FID), but `order` is no longer dragged by hand: the app regenerates it from the dates on every save. The single interleaved list described in this section is the pre-migration model, and the methodology doc has not yet been rewritten for the new one. `scripts/timeline_db.py` and the Timeline backfill SOP describe the current model.
+
 A unit's status timeline is an **ordered list of entries**, each with:
 
 - `status` — one of the eight statuses, or `FID`
@@ -76,14 +78,13 @@ Current status = `construction` (the only non-planned non-FID entry below the pr
 - Eleven "anchor year" columns that flatten the most important year values:
   - `ProposalYear`, `ProposalMonth` — earliest proposed entry's year
   - `ConstructionYear`, `ConstructionMonth` — first construction (actual) entry's year
-  - `OriginalPlannedStartYear` — first operating (planned) entry's year
-  - `LatestPlannedStartYear` — most recent operating (planned) entry's year
+  - `OriginalPlannedStartYear`, `LatestPlannedStartYear` — the original and latest planned start. Since 2026-11-24: if any planned start has a source date, only those count, ordered by source date; otherwise all count, ordered by planned year, so the pair is just the earliest and latest planned year. Latest skips withdrawn plans. The same rule fills `Original/LatestPlannedConstructionYear` and `Original/LatestPlannedFIDYear`
   - `ActualStartYear`, `ActualStartMonth` — first operating (actual) entry's year
   - `ActualStartYear2`, `ActualStartYear3` — used for restarts after idling (rare)
   - `ShelvedYear` — shelved entry's year
   - `CancelledYear` — cancelled entry's year
   - `StopYear` — when operation stopped (any of idled, mothballed, retired); `PlannedStopYear` for planned
-  - `FIDYear` — FID entry's year (`actual` or `planned`, see ambiguity note below)
+  - `ActualFIDYear` — the last dated FID milestone. It replaced `FIDYear` on 2026-11-24; planned FID years are in `Original/LatestPlannedFIDYear`
 
 **Implication for all SOPs:** any status timeline change requires pulling the existing timeline first with `fetch_timeline.py <UnitID>`. The export alone cannot tell you:
 - Whether a status transition was previously recorded as planned
@@ -173,10 +174,10 @@ These are not bugs in the database — they're historical records where the anch
 
 ### FIDStatus / FIDYear ambiguity
 
-`FIDStatus=Pre-FID` with `FIDYear` populated appears 87 times in the export. The methodology says FIDYear should be set only with explicit reporting of an actual FID, so `Pre-FID` + populated `FIDYear` is ambiguous. Most likely meaning: "year of expected/planned FID." When updating these units:
+Resolved in the export on 2026-11-24: `FIDYear` (an actual FID year, else a planned one) was replaced by `ActualFIDYear` and `Original/LatestPlannedFIDYear`, so a planned FID year can no longer pass for an actual one. Older exports and staged batches still carry `FIDYear`, where `FIDStatus=Pre-FID` with `FIDYear` populated (87 rows in mid-2026) meant a planned FID year. When updating these units:
 
 - If the sponsor has since taken FID, update to `FIDStatus=FID` with the actual year
-- If the planned FID year has passed without FID, leave the FIDStatus alone but flag in `qa_review` — a project that missed its planned FID is a candidate for stale-sweep
+- If the planned FID year has passed without FID, leave it alone: a missed planned date means the project is delayed, not that the record is wrong (see the note under Dormancy thresholds). Stage a new year only when a source gives a revised target
 - Never *set* a `Pre-FID` + `FIDYear` combination on a new entry; it's only acceptable as a legacy state
 
 ## Dormancy thresholds (the stale-sweep rules)
@@ -185,6 +186,8 @@ Per the methodology:
 
 - A `proposed`, `construction`, `idled`, or `mothballed` unit with no project updates for **2 years** → candidate for `inferred shelved`
 - A `shelved` (`confirmed` or `inferred 2 y`) unit with no project updates for **2 more years** (4 years total since last activity) → candidate for `inferred cancelled`
+
+**A planned year in the past is not a dormancy signal** (ruling 2026-10-19). The timeline keeps every planned and actual entry, so a `LatestPlannedStartYear`, planned FID year or `PlannedStopYear` that has come and gone just means the project is delayed. It is not stale data and not an error. Only the no-news clock below decides shelved or cancelled; a source with a revised target date is a normal planned-start slip edit (Update SOP §3.2).
 
 The "no updates" clock starts from the most recent of: the last status timeline entry's year, or the LastUpdated field on the unit (whichever is more recent and trustworthy). `stale_sweep.py` uses `LastUpdated` as the primary signal because it's mechanically tractable.
 

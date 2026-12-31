@@ -39,7 +39,7 @@ staging — they gate the live-data scripts:
 
 | Variable | Needed by | What it is |
 |---|---|---|
-| `GEM_READONLY_DB_URL` | `../gem-db-ops/gem_query.py` (the canonical data pull, in the sibling repo), `refsweep_missing_year.py`, `fetch_timeline.py`, `captive_power_colocation.py` | Postgres connection string for GEM's read-only replica (`postgres://readonly:…@host:5432/db`). Ask GEM staff. |
+| `GEM_READONLY_DB_URL` | `../gem-db-ops/gem_query.py` (the canonical data pull, in the sibling repo), `timeline_backfill.py`, `fetch_timeline.py`, `captive_power_colocation.py` | Postgres connection string for GEM's read-only replica (`postgres://readonly:…@host:5432/db`). Ask GEM staff. |
 
 **Access prerequisite:** the GEM LNG Terminals Manual (a Google Doc) is the
 authoritative methodology and is NOT in this repo. Ask your GEM lead for access;
@@ -89,7 +89,7 @@ docs/
     discovery.md             Find terminals missing from GEM
     triage.md                Decide what to work on
     qc.md                    Audit data health (link-rot, accuracy, post-apply checks); fixes route to Update
-    ref_sweep.md             Backfill missing years on status-timeline milestones
+    timeline_backfill.md     Fill missing milestones and date planned dates (two timeline tables)
     captive_power.md         Match LNG terminals to GOGPT captive gas power plants (LNG-side staging only)
     georeference.md          Derive a terminal coordinate (decision ladder; figure georeferencing last)
   reference/                 Lookup tables and rules (read on demand)
@@ -118,8 +118,9 @@ scripts/                     Python tools called by the workflows
   completeness_sweep.py      Find blank fields, missing [ref]s, and countries with no coverage
   sweep_worklist_split.py    Split the central worklists per country for a regional sweep (one
                              dispatch file per country; LNG-only)
-  refsweep_missing_year.py   Missing-year ref-sweep: extract no-year milestones from the read-only
-                             Postgres, build the research workbook
+  timeline_backfill.py       Timeline backfill: find missing milestones and undated planned dates
+                             in the read-only Postgres, build load-shaped CSVs + review workbook
+  timeline_db.py             Shared readers and logic for the two-table timeline model
   captive_power_colocation.py  Match LNG terminals to GOGPT captive gas power plants (geo + name +
                              captive flags) from the read-only Postgres; emits tiered candidate pairs
   georeference_figure.py     Georeference a report/EIS map figure against satellite imagery and

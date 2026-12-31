@@ -65,6 +65,7 @@ from urllib.parse import unquote
 
 from atomic_io import atomic_write_json
 from batch_contract import build_manifest
+import review_records
 
 # Owner equivalence is defined once in normalize.py and shared with report_diff so
 # both layers agree on what "the same owner" means (aliased to the established
@@ -159,6 +160,10 @@ def assign_confidence(source_tier, n_corroborating_verified):
 # Per reconciliation SOP §3.10: every reconciliation xlsx README must include
 # these definitions for all sheets present in the workbook.
 SHEET_DESCRIPTIONS = {
+    "review_calls": (
+        "Only with --decisions. What the reviewer did not accept (rejected, held, suggested another value, or not "
+        "decided), with their note and suggested value, then their answers to questions and watch items. Nothing "
+        "listed here is in the edit sheets."),
     "README": (
         "Batch metadata, in reading order: mode, color conventions (key cells "
         "carry the actual fill swatches), sheet definitions (this section), "
@@ -212,7 +217,8 @@ SHEET_DESCRIPTIONS = {
     ),
     "status_timeline_additions": (
         "Append-only timeline events to insert into the live DB. Columns: operation, "
-        "status, sub_status, year, part_of_year, source_url, legal_transition_check. "
+        "status, sub_status, year, part_of_year, data_source_year (when a planned date "
+        "was stated), source_url, legal_transition_check. "
         "Must reflect a timeline pulled via fetch_timeline.py FIRST per CLAUDE.md."
     ),
     "entity_additions": (
@@ -541,7 +547,7 @@ STAGED_KEYS = {
             "field_name", "old_value", "new_value", "confidence", "source_tier",
             "ref_field", "ref_urls", "ref_url", "source_notes", "scope_note",
             "researcher_initials", "delete", "dropped_urls_dead",
-            "dropped_urls_banned",
+            "dropped_urls_banned", "dropped_urls_wrong_project", "dropped_urls_superseded",
             # captive-power (§9) review annotations riding on the update record
             "mechanical", "hybrid_basis", "captive_category", "hardware_summary",
             "gogpt_plant_id", "gogpt_plant", "gogpt_wiki_url",
@@ -553,7 +559,7 @@ STAGED_KEYS = {
         # matches build_status_timeline_sheet's headers
         "known": {
             "terminal_id", "unit_id", "terminal_name", "unit_name",
-            "operation", "status", "sub_status", "year", "part_of_year",
+            "operation", "status", "sub_status", "year", "part_of_year", "data_source_year",
             "notes", "source_url", "confidence",
             "validation_warnings", "legal_transition_check",
             "researcher_initials",
@@ -1141,6 +1147,10 @@ def warn_ref_url_drops(updates, gem_csv_path=None):
         # false declaration (Update SOP §7.2) — they get their own key.
         declared = [str(x) for x in (u.get("dropped_urls_dead") or [])]
         declared += [str(x) for x in (u.get("dropped_urls_banned") or [])]
+        # A live page that was read and describes a different project.
+        declared += [str(x) for x in (u.get("dropped_urls_wrong_project") or [])]
+        # The same source kept at another address, or a page stating the value being replaced.
+        declared += [str(x) for x in (u.get("dropped_urls_superseded") or [])]
 
         def _norm(x):
             x = x.strip().rstrip(",;").rstrip("/").lower()
@@ -1177,7 +1187,8 @@ def warn_ref_url_drops(updates, gem_csv_path=None):
         print(f"  REF-DROP: {len(hits)} [ref] record(s) drop {n_urls} existing URL(s) without a "
               "dropped_urls_dead / dropped_urls_banned declaration (merge semantics: keep every "
               "still-valid existing URL; declare verified-dead ones in dropped_urls_dead and "
-              "banned-source removals in dropped_urls_banned — see scripts/audit_ref_drops.py):")
+              "banned-source removals in dropped_urls_banned, pages about another project in "
+              "dropped_urls_wrong_project, moved or outdated ones in dropped_urls_superseded — see scripts/audit_ref_drops.py):")
         for tid, uid, fn, us in hits[:15]:
             for x in us:
                 print(f"    {tid}/{uid} {fn}: drops {x[:90]}")
@@ -1518,6 +1529,8 @@ NEW_TERMINALS_FALLBACK_HEADERS = [
     "Operator", "Operator [ref]",
     "Capacity", "CapacityUnits", "Capacity [ref]",
     "ProposalYear", "ProposalMonth", "ProposalDate [ref]",
+    "OriginalPlannedConstructionYear", "OriginalPlannedConstructionYear [ref]",
+    "LatestPlannedConstructionYear", "LatestPlannedConstructionYear [ref]",
     "ConstructionYear", "ConstructionMonth", "ConstructionDate [ref]",
     "OriginalPlannedStartYear", "LatestPlannedStartYear",
     "ActualStartYear", "ActualStartMonth", "ActualStartYear2", "ActualStartYear3",
@@ -1530,7 +1543,9 @@ NEW_TERMINALS_FALLBACK_HEADERS = [
     "PowerPlantsSupplied", "PowerPlantsSupplied [ref]",
     "CaptiveGasPower", "CaptiveGasPower [ref]", "Pipelines", "Pipelines [ref]",
     "Cost", "CostUnits", "CostYear", "Cost [ref]",
-    "FIDStatus", "FIDYear", "FIDYear [ref]", "Financing", "Financing [ref]",
+    "FIDStatus", "OriginalPlannedFIDYear", "OriginalPlannedFIDYear [ref]",
+    "LatestPlannedFIDYear", "LatestPlannedFIDYear [ref]", "ActualFIDYear", "ActualFIDYear [ref]",
+    "Financing", "Financing [ref]",
     "Offshore", "Floating", "FloatingVesselName", "FloatingVesselName [ref]",
     "VesselOwner", "VesselOwner [ref]", "VesselParent",
     "VesselOperator", "VesselOperator [ref]",
@@ -1585,7 +1600,7 @@ def build_status_timeline_sheet(wb, timeline_entries):
     ws = wb.create_sheet("status_timeline_additions")
     headers = [
         "terminal_id", "unit_id", "terminal_name", "unit_name",
-        "operation", "status", "sub_status", "year", "part_of_year",
+        "operation", "status", "sub_status", "year", "part_of_year", "data_source_year",
         "notes", "source_url", "confidence",
         "validation_warnings", "legal_transition_check",
         "researcher_initials",
@@ -3135,6 +3150,18 @@ def build_monitor_list_sheet(wb, monitor_list, prior_monitor=None):
     _autosize(ws)
 
 
+def build_review_calls_sheet(wb, left_out, answers):
+    """What the reviewer left out of the workbook, and their answers to questions (--decisions)."""
+    ws = wb.create_sheet("review_calls")
+    headers = ["call", "what", "name", "column", "suggested", "note", "about"]
+    _write_header(ws, headers)
+    order = {"suggest": 0, "hold": 1, "reject": 2, "undecided": 4}
+    for i, r in enumerate(sorted(left_out, key=lambda r: order.get(r["state"], 3)) + list(answers), start=2):
+        _write_row(ws, {**r, "call": r["state"]}, headers, i)
+    _autosize(ws)
+    return ws
+
+
 def build_stale_sweep_sheet(wb, stale_data):
     ws = wb.create_sheet("stale_sweep")
     headers = [
@@ -3611,6 +3638,9 @@ def main():
     p.add_argument("--recon-countries", default=None,
                    help="Comma-separated country list scoping the giignl_recon tab. Default: the "
                         "`countries` list in <inputs-dir>/meta.json.")
+    p.add_argument("--decisions", action="store_true",
+                   help="Build only from the edits accepted in the review app (review_log.jsonl in the "
+                        "staging dir). Update and discovery modes only.")
     p.add_argument("--allow-warnings", action="store_true",
                    help="Build despite staged-input guard findings (emergency/diagnostic use only)")
     p.add_argument("--force", action="store_true",
@@ -3628,6 +3658,29 @@ def main():
         p.error(f"manifest already exists: {manifest_path} (choose a new batch stamp or pass --force)")
     if not inputs_dir.is_dir():
         p.error(f"inputs directory not found: {inputs_dir}")
+
+    decided, left_out = None, []
+    if args.decisions:
+        if args.mode == "reconciliation":
+            p.error("--decisions works in update and discovery mode only")
+        log_dir = review_records.log_dir(inputs_dir)
+        try:
+            decided = review_records.read_decisions(log_dir)
+        except review_records.DecisionError as e:
+            p.error(str(e))
+        if decided is None:
+            p.error(f"--decisions: no {review_records.LOG_NAME} in {log_dir}. Bring the calls in first "
+                    "(review_app/import_log.py), or build without the flag.")
+    elif args.mode != "reconciliation" and (review_records.log_dir(inputs_dir) / review_records.LOG_NAME).exists():
+        print("  NOTE: this batch has reviewer decisions, and they are ignored. Pass --decisions to keep only the accepted edits.")
+
+    def accepted(lane, records):
+        """The staged records the reviewer accepted; all of them without --decisions."""
+        if decided is None or not isinstance(records, list) or any(not isinstance(r, dict) for r in records):   # malformed input goes on to the guard
+            return records
+        kept, report = review_records.keep_accepted({lane: records}, decided)
+        left_out.extend(report)
+        return kept[lane]
 
     gate_findings = 0
 
@@ -3687,20 +3740,20 @@ def main():
     inputs_summary = {}
     country_breakdown = None
     if args.mode == "update":
-        updates = _safe_load(inputs_dir / "staged_updates.json", default=[])
+        updates = accepted("updates", _safe_load(inputs_dir / "staged_updates.json", default=[]))
         updates = validate("updates", updates)
         guard(warn_duplicate_giignl_refs, updates)
         guard(warn_ref_url_drops, updates, args.gem_csv)
-        timeline = _safe_load(inputs_dir / "staged_status_timeline.json", default=[])
+        timeline = accepted("status_timeline", _safe_load(inputs_dir / "staged_status_timeline.json", default=[]))
         timeline = validate("status_timeline", timeline)
-        entity_adds = _safe_load(inputs_dir / "staged_entity_additions.json", default=[])
+        entity_adds = accepted("entity_additions", _safe_load(inputs_dir / "staged_entity_additions.json", default=[]))
         entity_adds = validate("entity_additions", entity_adds)
         stale = _safe_load(inputs_dir / "stale_sweep.json", default={"flagged_units": []})
         country_notes = _safe_load(inputs_dir / "staged_country_notes.json", default=[])
         country_notes = validate("country_notes", country_notes)
         qa = _safe_load(inputs_dir / "staged_qa_review.json", default=[])
         qa = validate("qa_review", qa)
-        wiki = _safe_load(inputs_dir / "staged_wiki_updates.json", default=[])
+        wiki = accepted("wiki_updates", _safe_load(inputs_dir / "staged_wiki_updates.json", default=[]))
         wiki = validate("wiki_updates", wiki)
         guard(warn_bare_domain_urls, "updates", updates)
         guard(warn_banned_domain_urls, "updates", updates)
@@ -3768,6 +3821,8 @@ def main():
             build_qa_review_sheet(wb, qa)
         if wiki:
             build_wiki_updates_sheet(wb, wiki)
+        if decided is not None:
+            build_review_calls_sheet(wb, left_out, review_records.answered({"qa_review": qa}, decided))
         if captive_priors:
             build_terminal_first_sheet(wb, captive_priors)
         if captive_neighbors:
@@ -3812,7 +3867,7 @@ def main():
         # new_terminals, new_units, monitor_list, and its own discovery-pass qa.
         # Existing-terminal artifacts (status_timeline, wiki, entity, stale, fsru)
         # live exclusively in the update workbook — no row appears in both books.
-        new_terms = _safe_load(inputs_dir / "staged_new_terminals.json", default=[])
+        new_terms = accepted("new_terminals", _safe_load(inputs_dir / "staged_new_terminals.json", default=[]))
         # new_terminals' known-key set is the live gem_export.csv header (same as
         # what build_new_terminals_sheet itself reads) — built dynamically rather
         # than as a static STAGED_KEYS entry so a real CSV header never false-warns.
@@ -3821,7 +3876,7 @@ def main():
             "known": set(_new_terminal_csv_cols) | set(NEW_TERMINAL_META_COLS) | {"confidence_per_field"},
             "required": {"TerminalName"},
         })
-        new_units = _safe_load(inputs_dir / "staged_new_units.json", default=[])
+        new_units = accepted("new_units", _safe_load(inputs_dir / "staged_new_units.json", default=[]))
         new_units = validate("new_units", new_units)
         monitor = _safe_load(inputs_dir / "staged_monitor_list.json", default=[])
         monitor = validate("monitor_list", monitor)
@@ -3831,7 +3886,7 @@ def main():
         # update-pass equivalents. New-terminal sponsors ride with the discovery book.
         qa = _safe_load(inputs_dir / "staged_qa_review_discovery.json", default=[])
         qa = validate("qa_review", qa)
-        entity_adds = _safe_load(inputs_dir / "staged_entity_additions_discovery.json", default=[])
+        entity_adds = accepted("entity_additions", _safe_load(inputs_dir / "staged_entity_additions_discovery.json", default=[]))
         entity_adds = validate("entity_additions", entity_adds)
         guard(warn_bare_domain_urls, "new_terminals", new_terms)
         guard(warn_banned_domain_urls, "new_terminals", new_terms)
@@ -3871,8 +3926,13 @@ def main():
         build_monitor_list_sheet(wb, monitor, prior_monitor=prior_monitor)
         if qa:
             build_qa_review_sheet(wb, qa)
+        if decided is not None:
+            build_review_calls_sheet(wb, left_out, review_records.answered({"qa_review": qa, "monitor_list": monitor}, decided))
 
-    elif args.mode == "reconciliation":
+    if decided is not None:
+        print(review_records.report_text(left_out))
+
+    if args.mode == "reconciliation":
         diff_path = inputs_dir / "report_diff.json"
         # Fall back to giignl_diff.json (the actual default output of report_diff.py)
         if not diff_path.exists() and (inputs_dir / "giignl_diff.json").exists():

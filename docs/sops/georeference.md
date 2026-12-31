@@ -69,7 +69,7 @@ point + lat/lon marked **on the source figure itself** — this closes the round
 crosshair must land on the figure's own marker). **View all three** and confirm the point sits
 where the figure says it should relative to coastline/landmarks. Copy the overlays plus
 `fit.json` into the batch's staging dir (`batches/staging/<region>/georef_<slug>/`) as the
-audit trail — the user reviews the coordinate against these images, and (per user directive
+audit trail, and name that folder in the staged coordinate record as `georef_dir` so the review page shows the picture — the user reviews the coordinate against these images, and (per user directive
 2026-07-29) all three are part of the deliverable whenever a coordinate is derived this way;
 the figure-side overlay is not optional (the point must be shown on the actual georeferenced
 image, not just on satellite imagery).

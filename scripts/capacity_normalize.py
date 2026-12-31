@@ -2,7 +2,9 @@
 Capacity conversion and range-handling for LNG terminals.
 
 Per Unit Conventions:
-  - Standard LNG units: mtpa (preferred) or bcm/y
+  - Main LNG units: mtpa (preferred) or bcm/y. Other units are allowed: the data
+    team adds them with a conversion rate, and the export's CapacityinMtpa is the
+    converted value
   - 1 mtpa LNG ≈ 1.36 bcm/y natural gas
   - For ranges: record MAX in database, range in wiki Background
 

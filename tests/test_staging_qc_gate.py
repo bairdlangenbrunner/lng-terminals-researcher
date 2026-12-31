@@ -71,3 +71,54 @@ def test_allow_warnings_downgrades_to_exit_zero(region):
     shard(region, "argentina.qa.json", [{"description": "check this"}])
     assert run() == 1
     assert run("--allow-warnings") == 0
+
+
+@pytest.mark.parametrize("result,findings", [("no_pg_match", 0), ("found_pg", 1), ("skipped_no_db_url", 1)])
+def test_entity_recheck_reads_the_postgres_answer(region, monkeypatch, result, findings):
+    """entity_lookup.py --pg prints the export check first and the Postgres check second.
+    The gate has to read the second; for a while it could read neither."""
+    shard(region, "a.entity.json", [{"entity_name": "Foo Gas"}])
+    out = json.dumps({"result": "not_found_in_local_data"}, indent=2) + "\n" + json.dumps({"result": result, "matches": [{"a": {}}]}, indent=2)
+    monkeypatch.setattr(staging_qc.subprocess, "run", lambda *a, **k: type("P", (), {"stdout": out})())
+    assert staging_qc.check_entities(region) == findings
+
+
+def test_a_ref_baseline_is_compared_with_the_same_units_row(tmp_path):
+    export = tmp_path / "export.csv"
+    export.write_text("TerminalID,TerminalName,UnitID,Capacity [ref]\nT1,Foo,U1,https://a.example/1\nT1,Foo,U2,https://b.example/2\n", encoding="utf-8")
+    rec = {"terminal_id": "T1", "terminal_name": "Foo", "unit_id": "U2", "field_name": "Capacity [ref]", "old_value": "https://b.example/2"}
+    base = tmp_path / "region"
+    base.mkdir()
+    shard = base / "foo.updates.json"
+    shard.write_text(json.dumps([rec]), encoding="utf-8")
+    assert staging_qc.check_ids(base, export) == 0
+    shard.write_text(json.dumps([{**rec, "unit_id": "U1"}]), encoding="utf-8")
+    assert staging_qc.check_ids(base, export) == 1
+
+
+def test_a_project_field_changes_on_every_unit_row(region):
+    (region.parents[2] / "gem_export.csv").write_text(
+        "TerminalID,UnitID,TerminalName,Owner\nT001,U001,Foo LNG,Old Co\nT001,U002,Foo LNG,Old Co\nT001,U003,Foo LNG,Other Co\n", encoding="utf-8")
+    shard(region, "ghana.updates.json", [CLEAN])
+    assert run() == 1
+    shard(region, "ghana.updates.json", [{**CLEAN, "scope_note": "This unit only: the phases have different owners."}])
+    assert run() == 0
+    shard(region, "ghana.updates.json", [CLEAN, {**CLEAN, "unit_id": "U002"}])      # U003 never held the old value
+    assert run() == 0
+
+
+@pytest.mark.parametrize("field,value,findings", [
+    ("Owner", "https://a.example/1", 1), ("Owner", "Foo Gas [100%]", 0), ("Owner", "", 0),
+    ("Owner [ref]", "Foo Gas", 1), ("Owner [ref]", "https://a.example/1", 0), ("Owner [ref]", "", 0)])
+def test_links_and_values_stay_in_their_own_columns(region, field, value, findings):
+    shard(region, "a.updates.json", [{**CLEAN, "field_name": field, "new_value": value}])
+    assert staging_qc.check_value_kind(region) == findings
+
+
+@pytest.mark.parametrize("note, findings", [
+    ("Adds the 2013 proposal. Replaces the 2018 entry.", 0),
+    ('Adds the 2013 proposal.\n\nTimeline already in the database:\n{\n  "unit_id": "G1"\n}', 1),
+])
+def test_script_output_in_a_note_is_flagged(region, note, findings):
+    shard(region, "a.timeline.json", [{"terminal_id": "T1", "notes": note}])
+    assert staging_qc.check_raw_notes(region) == findings

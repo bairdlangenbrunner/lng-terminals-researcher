@@ -41,7 +41,8 @@ Triage pulls signals from six sources, in order:
 - `proposed` / `construction` / `idled` / `mothballed` units with no project updates for 2 years → candidates for `inferred shelved`
 - `shelved` units (confirmed or `inferred 2 y`) with no updates for 2 more years → candidates for `inferred cancelled`
 - `operating` units with `LastUpdated > 18 months` → due for routine refresh (lower priority)
-- `proposed` units with `LatestPlannedStartYear < current_year - 1` → planned start date has slipped past, worth checking status
+
+A planned start year in the past is not a flag (ruling 2026-10-19). The status timeline keeps every planned and actual entry, so a planned date that came and went just means the project is delayed; the dormancy rules above decide whether it is still alive.
 
 The output also carries the `dev_pipeline` block — EVERY proposed/construction/shelved unit, annotated `recently_updated` (≤3 months) — which is exactly the standard-tier Update worklist (Update SOP §2.1). Its per-country counts size standard-update options directly ("Brazil: 17 pipeline units, 11 due a check").
 

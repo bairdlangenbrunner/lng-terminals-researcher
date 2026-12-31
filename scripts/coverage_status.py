@@ -56,6 +56,7 @@ LANES = {
     "reconciliation": ["recon"],
     "captive_power": ["captive"],
     "refsweep": ["refsweep"],
+    "timeline_backfill": ["refsweep"],
     "record_repair": ["update"],
 }
 LANE_COLUMNS = ["update", "discovery", "recon", "captive"]

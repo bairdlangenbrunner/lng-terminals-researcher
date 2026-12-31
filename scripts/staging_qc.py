@@ -131,7 +131,7 @@ def check_blank_refs(tag, recs):
 
 
 def _export_index(csv_path):
-    """{terminal_id: name}, {unit_id: terminal_id}, {(tid, col): cell} from the fresh export."""
+    """{terminal_id: name}, {unit_id: terminal_id}, {(unit_id or tid, col): cell} from the fresh export."""
     import csv as _csv
     tids, uids, cells = {}, {}, {}
     with open(csv_path, encoding="utf-8-sig", newline="") as f:
@@ -142,6 +142,8 @@ def _export_index(csv_path):
                 for col, val in row.items():
                     if col and col.endswith("[ref]"):
                         cells.setdefault((tid, col), val or "")
+                        if uid:                 # units of one terminal can cite different links
+                            cells[(uid, col)] = val or ""
             if uid:
                 uids[uid] = tid
     return tids, uids, cells
@@ -196,7 +198,7 @@ def check_ids(base, csv_path):
                       "(renamed record, or the wrong facility — confirm which)")
             fld = str(r.get("field_name") or "")
             if suffix == "updates" and fld.endswith("[ref]") and tid in tids:
-                live = cells.get((tid, fld), "")
+                live = cells.get((uid, fld), cells.get((tid, fld), ""))
                 claimed = str(r.get("old_value") or "")
                 lost = [u for u in re.findall(r"https?://\S+", claimed)
                         if u.rstrip(",;") not in live]
@@ -206,6 +208,100 @@ def check_ids(base, csv_path):
                           "computed against the wrong baseline")
                     findings += 1
     return findings
+
+
+PROJECT_FIELDS = ("Owner", "Operator", "Location", "Latitude", "Longitude", "Accuracy",
+                  "FloatingVesselName", "VesselOwner", "VesselOperator")
+
+
+def check_all_units(base, csv_path):
+    """A project-level field is repeated on every unit row, so a change belongs on every row
+    that holds the same old value. On 2026-12-28 the India sweep changed the vessel and the
+    operator on Phase 1 of two terminals and left Phase 2 as it was. A field that really
+    differs by unit says so with "this unit only" in `scope_note`."""
+    import csv as _csv
+    if not Path(csv_path).is_file():
+        return 0                          # check_ids already reports the missing export
+    units = {}
+    with open(csv_path, encoding="utf-8-sig", newline="") as f:
+        for row in _csv.DictReader(f):
+            units.setdefault(row.get("TerminalID"), []).append(row)
+    staged = {}
+    for (slug, suffix), fp in sorted(_shards(base).items()):
+        if suffix != "updates":
+            continue
+        for i, r in enumerate(_load(fp) or []):
+            if isinstance(r, dict) and r.get("field_name") in PROJECT_FIELDS and r.get("unit_id"):
+                staged.setdefault((r.get("terminal_id"), r["field_name"]), {})[r["unit_id"]] = (f"{slug}.updates[{i}]", r)
+    findings = 0
+    for (tid, field), by_unit in sorted(staged.items(), key=str):
+        rows = {u.get("UnitID"): u for u in units.get(tid, [])}
+        for uid, (tag, r) in by_unit.items():
+            if uid not in rows or "this unit only" in str(r.get("scope_note") or "").lower():
+                continue
+            old = (rows[uid].get(field) or "").strip()
+            if str(r.get("new_value") or "").strip() == old:
+                continue
+            left = [u for k, u in rows.items() if k not in by_unit and (u.get(field) or "").strip() == old]
+            if left:
+                names = ", ".join(f"{u.get('UnitName') or 'main unit'} ({u.get('UnitID')})" for u in left)
+                print(f"  GUARD: {tag} {field}: also needed on {names}, which holds the same old value "
+                      '(or write "this unit only" in scope_note)')
+                findings += 1
+                break
+    return findings
+
+
+NOTE_SHARDS = {"updates", "timeline", "qa", "wiki", "monitor", "newterminals", "newunits"}
+
+
+def check_value_kind(base):
+    """A data column holds a value and a `[ref]` column holds links, never the other way round.
+    The build drops a link aimed at a data column with only a warning, and the review page shows
+    it as the proposed value. On 2026-12-28 an Owner change carried its five links as the owner."""
+    findings = 0
+    for (slug, suffix), fp in sorted(_shards(base).items()):
+        if suffix != "updates":
+            continue
+        for i, r in enumerate(_load(fp) or []):
+            if not isinstance(r, dict):
+                continue
+            field, new = str(r.get("field_name") or ""), str(r.get("new_value") or "")
+            has_link = re.search(r"https?://", new)
+            tag = f"{slug}.updates[{i}]"
+            if field.endswith("[ref]"):
+                if new.strip() and not has_link:
+                    print(f"  GUARD: {tag} {field}: new_value is not a link ({new[:60]!r})")
+                    findings += 1
+            elif has_link and not field.startswith(("ResearcherNotes", "Wiki")):
+                print(f"  GUARD: {tag} {field}: new_value is a link, but this column holds a value")
+                findings += 1
+    return findings
+
+
+def check_raw_notes(base):
+    """A note is for a person to read. On 2026-12-28 seven timeline notes held the whole output
+    of `fetch_timeline.py`, and the review page showed it to the reviewer."""
+    findings = 0
+    for (slug, suffix), fp in sorted(_shards(base).items()):
+        for i, r in enumerate(_load(fp) or []) if suffix in NOTE_SHARDS else []:
+            for key in ("notes", "source_notes", "issue", "suggested_action", "wiki_text"):
+                if isinstance(r, dict) and re.search(r'[{,]\s*"\w+":', str(r.get(key) or "")):
+                    print(f"  GUARD: {slug}.{suffix}[{i}] {key}: holds raw script output, not a note")
+                    findings += 1
+    return findings
+
+
+def last_json(text):
+    """The last JSON object in a script's output. `entity_lookup.py --pg` prints two:
+    the check against the export, then the authoritative check against Postgres."""
+    decoder, at, found = json.JSONDecoder(), text.find("{"), None
+    while at != -1:
+        found, end = decoder.raw_decode(text, at)
+        at = text.find("{", end)
+    if found is None:
+        raise ValueError("no JSON in the output")
+    return found
 
 
 def check_entities(base, run_pg=True):
@@ -233,7 +329,7 @@ def check_entities(base, run_pg=True):
             p = subprocess.run(
                 [sys.executable, str(REPO / "scripts" / "entity_lookup.py"), nm, "--pg"],
                 capture_output=True, text=True, timeout=120, cwd=str(REPO / "scripts"))
-            res = json.loads(re.search(r"\{.*\}", p.stdout, re.S).group(0))
+            res = last_json(p.stdout)
         except Exception as e:                                  # noqa: BLE001
             print(f"  {where}: {nm!r} — lookup FAILED to run ({e}); re-check by hand")
             findings += 1
@@ -304,6 +400,9 @@ def main(argv=None):
     n_rec = check_records(base, csv_path)
     print("\n== ids + old_value vs the fresh export ==")
     n_rec += check_ids(base, str(csv_path))
+    n_rec += check_all_units(base, str(csv_path))
+    n_rec += check_value_kind(base)
+    n_rec += check_raw_notes(base)
     print("\n== staged new entities (Postgres re-check) ==")
     n_ent = check_entities(base, run_pg=not args.no_pg)
     print("\n== done markers ==")

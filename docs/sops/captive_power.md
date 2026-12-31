@@ -482,8 +482,9 @@ record). Governing principle, proven in Texas:
   production/liquefaction") — do NOT gate the match on the type field.
 - **Status lead-lag** — GOGPT may show the captive plant in `construction` while the LNG terminal
   is still `proposed` (Delfin). Reconcile per the methodology: a confirmed FID stages `FIDStatus`,
-  but FID ≠ construction — only flip lifecycle `Status → construction` with an explicit
-  construction-start / NTP source, otherwise leave it and note the follow-up.
+  but FID ≠ construction, and neither is a notice to proceed (ruling 2026-12-23, matching GOGPT) —
+  only flip lifecycle `Status → construction` with a source that reports physical work, otherwise
+  leave it and note the follow-up.
 
 ### 4b. The grid-access prior (Americas sweep, 2026-07-27)
 

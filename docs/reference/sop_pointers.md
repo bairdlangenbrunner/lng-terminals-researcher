@@ -10,7 +10,7 @@ Last reconciled against (2026-07-16):
 - Update SOP rev 2 (2026-06 — standard/exhaustive tiers)
 - Discovery SOP rev 3 (2026-07-09 — power-plant ≠ terminal / supplier-terminal-may-already-exist scope-gate sub-rule §3, on top of rev 2's domestic-only scope gate §3, gem.wiki coverage cross-check §4.0b, upstream-oil-operator FLNG sweep §4.3)
 - Triage SOP rev 2 (2026-06 — QC signals, tier-named options)
-- QC SOP rev 1 (2026-06 — plus structured-findings JSON committed alongside the memo, see below)
+- QC SOP rev 2 (2026-10-19 — pre-release pass: §3.0 backend validation report via `validation_report.py`, §3.5 release gate via `release_gate.py` + `data/qc_allowlist.csv`, §3.2 citation link-rot now OPTIONAL, §4.2 release workflow with handoff checklist, §3.6 known rendering quirks, §8 repo-placement note; structured-findings JSON still committed alongside the memo, see below)
 - Ref-sweep SOP rev 2 (2026-07-01 — fuel_type column, `--sync-db` refresh flag; plus refs_overflow/verified columns and lossless JSON, see below)
 - Captive-power SOP (2026-07-10 — mechanical-drive flag settled)
 - Georeference SOP rev 1 (2026-07-29 — coordinate-derivation decision ladder + figure-georeferencing tool, from the Aguirre case)
@@ -22,7 +22,7 @@ Abbreviations:
 - **DSC** = `docs/sops/discovery.md`
 - **TRG** = `docs/sops/triage.md`
 - **QCS** = `docs/sops/qc.md`
-- **RSW** = `docs/sops/ref_sweep.md`
+- **TLB** = `docs/sops/timeline_backfill.md` (replaced the missing-year ref-sweep, `ref_sweep.md`, on 2026-12-03)
 - **CPW** = `docs/sops/captive_power.md`
 - **GRF** = `docs/sops/georeference.md`
 - **SKL** = `CLAUDE.md`
@@ -44,7 +44,7 @@ Abbreviations:
 | Re-derive column-index map every batch | SKL "Hard requirements", SCH "Schema drift detection" | 115-col schema is not stable |
 | URL verification gate on every URL | SKL "Hard requirements", UPD §7, DSC §8, REC §3.9 | HTTP 200 + content check + soft-error detection |
 | No orphan [ref] cells (Rule F) | UPD §3.1, §12 | Never fill a [ref] without paired data |
-| Status timeline edits require timeline pull | SKL "Hard requirements", UPD §3.2, LFC "Anchor years vs timeline" | Export doesn't contain timeline; use fetch_timeline.py |
+| Status timeline edits require timeline pull | SKL "Hard requirements", UPD §3.2, LFC "Anchor years vs timeline" | Export doesn't contain timeline; use fetch_timeline.py (milestones + planned dates since 2026-11-05) |
 | No duplicate entities | UPD §8, DSC §9 | Run entity_lookup.py (bare + `--pg`) before staging new entity; `--pg` is authoritative; `--country` annotates, never filters |
 | Out-of-scope fields are read-only | UPD §10, SCH "Read-only column list" | LH2/NH3/SyntheticLNG/PCI/RetrofitProposed/AltFuel*, all computed totals |
 | Project-level field edits apply to all unit-rows | UPD §9, SCH "Field classification" | Mixed-class fields trigger read-before-write |
@@ -61,7 +61,7 @@ Abbreviations:
 | Upstream-oil-operator FLNG sweep | DSC §4.3, WFL §3 | In coastal hydrocarbon producers, sweep field operators monetizing associated gas (Gas Code / flaring-reduction tell), not just established LNG developers |
 | Captive-power stages `CaptiveGasPower` ONLY, never `PowerPlantsSupplied` | CPW §2 | Captive power flows INTO the terminal; `PowerPlantsSupplied` is the opposite relationship — stays blank in every captive-power record |
 | Coverage ledger — check before choosing scope | `scripts/coverage_status.py`, TRG §5, WFL §4/§5 | Every staging dir carries a `meta.json` (scope_slug, workflow, tier, countries, started/built/applied, status, run_record); triage and sweep dispatch consult `coverage_status.py` before picking scope |
-| QC structured findings | QCS §2, §3.2, §3.3 | Detection evidence (citation_qc findings + accuracy spot-check verdicts) is committed as JSON in `batches/staging/qc-<stamp>/` alongside the memo — "QC detects, Update fixes" still holds |
+| QC structured findings | QCS §2.1 | Detection evidence (`validation_report.json`, `release_gate.json`, sweep JSONs, spot-check verdicts, apply divergence, and citation_rot_summary when §3.2 ran) is committed as JSON in `batches/staging/qc-<stamp>/` alongside the memo — "QC detects, Update fixes" still holds; the `fix` validation items + HIGH gate findings ARE the pre-release Update worklist |
 
 ## Workflow steps
 
@@ -72,10 +72,15 @@ Abbreviations:
 | Stale-sweep | TRG §3.1, UPD §3.4 | `stale_sweep.py` per LFC dormancy thresholds |
 | Update tier (standard / exhaustive) | UPD §2.1 / §2.2, WFL §2 | Standard = worklist-driven (default); exhaustive = every row, every field + [ref] re-verified |
 | Development-pipeline worklist | UPD §2.1, `stale_sweep.py` `dev_pipeline` block | EVERY proposed/construction/shelved unit, `recently_updated`-annotated (≤N months, default 3) |
-| QC mechanical pass | QCS §3.1 | `completeness_sweep.py` + `stale_sweep.py` + `dedup_index.py` |
-| QC citation link-rot sweep | QCS §3.2 | `citation_qc.py` — dead / blocked / name-miss verdicts on existing [ref] URLs |
-| QC accuracy spot-check | QCS §3.3 | Stratified ~20–30 unit sample; supported / unsupported / stale per cell |
-| QC post-apply check | QCS §3.4 | `apply_check.py` — applied / not_applied / diverged vs fresh export |
+| QC backend validation report | QCS §3.0 | `validation_report.py` over gem-db-ops `gem_validation.py` — the website's Validation Report as a `fix` / `person` / `cleared` worklist; report is computed at save time, so `cleared` = stale report, NULL = never validated |
+| QC mechanical pass | QCS §3.1 | `completeness_sweep.py` + `stale_sweep.py` + `dedup_index.py` + `coord_country_check.py` |
+| QC citation link-rot sweep (OPTIONAL) | QCS §3.2 | `citation_qc.py` → `citation_rot_summary.py` — dead / content-gone / blocked / unverifiable / name-miss verdicts on existing [ref] URLs; runs on its own trigger, never as a release precondition |
+| QC accuracy spot-check | QCS §3.3 | 24-unit (30 release) stratified sample, 2 per status × region cell; supported / unsupported / stale per cell; main loop re-reads every unsupported |
+| QC post-apply check | QCS §3.4 | `apply_check.py` → `apply_check_aggregate.py` — applied / not_applied / diverged vs fresh export |
+| QC release gate | QCS §3.5 | `release_gate.py` + `data/qc_allowlist.csv` — HIGH / MED / LOW; clear = zero HIGH after allowlist on a post-apply export; allowlist reasons must be checkable |
+| QC known rendering quirks (not defects) | QCS §3.6 | Project-level Cost on multi-unit terminals, mixed-level Owner/Parent/Operator, `--` unit placeholder, Q1–Q4/H1/H2 months, revived projects keeping ShelvedYear, plant-JSON blank-ref display quirk, stale `cleared` validation items |
+| QC pre-release pass | QCS §4.2 | Freeze-date export → fix round (standard Update, `prerelease-<date>`) → re-pull + re-run gate → memo with known-issues + handoff checklist |
+| QC vs goit-ggit-data-ops | QCS §8 | Backend-data QC lives here (fix needs this repo's tooling); release-artifact QC (published xlsx/GeoJSON structure) lives in `goit-ggit-data-ops/releases/qc/`; validation export lives in gem-db-ops |
 | Fetch timeline (per unit) | UPD §3.2, LFC "Anchor years vs timeline" | Mandatory before any status timeline edit |
 | Source search by ring | DSC §4 | A: regulators, B: trade press, C: sponsor IR, D: broader |
 | Source search by field | UPD §4 | Field-by-field tier guidance |
@@ -91,7 +96,7 @@ Abbreviations:
 | FSRU sync check | SKL "FSRU sync rule" | When batch touches any FSRU terminal |
 | Build review package | UPD §11.12, DSC §10.12, REC §3.10 | `build_review_package.py` |
 | Recalc verification | All workflow §s | `recalc.py` before present_files |
-| Missing-year ref-sweep (extract → research → build) | RSW §3–§4, WFL §8 | `refsweep_missing_year.py extract`/`build` over the read-only status timeline; year cell colored by tier; re-derive `tl_order` from DB every build |
+| Timeline backfill (extract → research → build) | TLB §2–§4, WFL §8 | `timeline_backfill.py extract`/`build` over `milestone_timeline` + `scheduled_events_timeline`; build simulates the database's date ordering, keeps status changes as conflicts, and writes `load/` files in `load.py`'s format |
 | Coordinate derivation (decision ladder) | GRF §2, WFL §10 | Built → mapping services/OSM (`exact`); else published coords → graticule → `georeference_figure.py` (verify overlays mandatory, GRF §4; never-built stays `approximate`, GRF §5) |
 
 ## Confidence labels (cross-SOP)
@@ -184,12 +189,15 @@ Abbreviations:
 | FSRU candidate not in carrier backend either | DSC §12 |
 | Triage: schema drift detected | TRG §8 |
 | Country regulator filings show pre-public projects | DSC §12 |
+| QC: any unresolved HIGH release-gate finding at the freeze date | QCS §6, §3.5 (release not clear; fix / allowlist-with-reason / known issue — never quietly allowlist) |
+| QC: validation `fix` items still open after the fix round | QCS §6, §3.0 (list by terminal) |
 | QC: >10% sampled spot-check cells unsupported | QCS §6 (systemic flag) |
-| QC: >25% dead link-rot in one country | QCS §6 (→ recommend exhaustive Update) |
+| QC: >25% rot (dead + content_gone) in one country, when §3.2 ran | QCS §6 (→ recommend exhaustive Update) |
 | QC: multiple diverged edits in one applied batch | QCS §6 (apply-process error?) |
-| Ref-sweep: whole class of timeline years look wrong | RSW §8 (schema misread, not data gap) |
-| Ref-sweep: large share of UNRESOLVED are structural | RSW §8 (methodology signal — lead with it) |
-| Ref-sweep: `GEM_READONLY_DB_URL` unset/unreachable | RSW §8 (no CSV fallback for timeline data) |
+| QC: export schema drift (gate `schema` check fails) | QCS §6 (stop; data-source issue precedes any verdict) |
+| Timeline backfill: over about a third of findings land in conflicts | TLB §8 (brief or rules wrong, not the research) |
+| Timeline backfill: a whole class of existing rows looks wrong | TLB §8 (data-team issue, not a research batch) |
+| Timeline backfill: `GEM_READONLY_DB_URL` unset/unreachable | TLB §8 (no CSV fallback for timeline data) |
 
 ## Source roster pointers
 
