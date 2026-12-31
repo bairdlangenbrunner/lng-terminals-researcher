@@ -43,7 +43,7 @@ SKIP non-citable placeholder values — if the data value is `unknown` / `--` / 
 fill its ref (you can't cite "unknown"); leave blank. No orphan `[ref]` (every ref pairs a real data value).
 
 ## VERIFY EVERY URL — and verify the VALUE is on the page
-`python /Users/baird/Dropbox/_git_ALL/_github-repos-gem/lng-terminals-researcher/scripts/url_verifier.py "<url>" "<token>"`
+`python scripts/url_verifier.py "<url>" "<token>"`
 Pass the ACTUAL claimed value as the token (the capacity number, owner name, status word, year, vessel name),
 NOT a generic word — "the page loads" is not verification; the specific datum the cell asserts MUST appear on
 that page. The verifier handles PDFs (a PDF failing "no extractable text" is scanned = a FAILED citation).

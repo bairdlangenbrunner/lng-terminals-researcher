@@ -3,7 +3,7 @@
 You are hunting for LNG import/export terminals in **Thailand** that are MISSING from GEM's Global
 Gas Infrastructure Tracker, for a Discovery batch at a **tight** sufficiency threshold. Today is
 **2026-07-10**. Work end-to-end; return a terse summary. Run scripts from
-`/Users/baird/Dropbox/_git_ALL/_github-repos-gem/lng-terminals-researcher/scripts`.
+`scripts`.
 
 ## Hard rules (same as Update — non-negotiable)
 

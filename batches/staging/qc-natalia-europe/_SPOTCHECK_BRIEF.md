@@ -20,7 +20,7 @@ Each cell in your task list therefore has up to three values:
 `we_staged` nor `db_now` is presumed right. `db_now` being newer is not evidence.
 
 ## Inputs
-- GEM export: `/Users/baird/Dropbox/_git_ALL/_github-repos-gem/lng-terminals-researcher/scripts/gem_export.csv`
+- GEM export: `scripts/gem_export.csv`
   (115 cols; **open with `encoding="utf-8-sig"`** — first header has a BOM). Country col = `Country/Area`.
   Match rows by `UnitID`. Read the row's existing `[ref]` URLs for the field you're checking —
   the first check is always "does GEM's own cited source support GEM's current value?"
@@ -50,10 +50,10 @@ Each cell in your task list therefore has up to three values:
    two are the same underlying fact. That's a naming/basis finding, not a data error.
 
 ## VERIFY EVERY URL — and verify the VALUE is on the page
-`python /Users/baird/Dropbox/_git_ALL/_github-repos-gem/lng-terminals-researcher/scripts/url_verifier.py "<url>" "<token>"`
+`python scripts/url_verifier.py "<url>" "<token>"`
 Pass the ACTUAL claimed value as the token (the capacity number, owner name, status word, year,
 vessel name) — "the page loads" is NOT verification. The verifier handles PDFs itself. Pass
-`--log /Users/baird/Dropbox/_git_ALL/_github-repos-gem/lng-terminals-researcher/batches/staging/qc-natalia-europe/url_verifier_log.jsonl`.
+`--log batches/staging/qc-natalia-europe/url_verifier_log.jsonl`.
 
 **Bot-block ≠ dead:** HTTP 401/403/429 or a Cloudflare/paywall interstitial = a live page refusing
 bots; the verifier auto-falls back to the newest Wayback snapshot, and a pass there verifies the
@@ -75,7 +75,7 @@ LIVE url. Only a hard 404/410/DNS failure (or live-but-value-gone) is dead.
 
 ## Status-field cells specifically
 For a `Status` disagreement, pull the unit's real status timeline before judging:
-`python /Users/baird/Dropbox/_git_ALL/_github-repos-gem/lng-terminals-researcher/scripts/fetch_timeline.py <UnitID>`
+`python scripts/fetch_timeline.py <UnitID>`
 (reads the read-only Postgres — always available). Lifecycle rules:
 `docs/reference/lifecycle_rules.md`. An **inferred** shelved/cancelled still needs a ref citing the
 dormancy evidence (the stalled planning doc or newest article), not a source saying "shelved".
@@ -83,7 +83,7 @@ dormancy evidence (the stalled planning doc or newest article), not a source say
 ## OUTPUT — write the file, return terse
 
 Write a JSON list to
-`/Users/baird/Dropbox/_git_ALL/_github-repos-gem/lng-terminals-researcher/batches/staging/qc-natalia-europe/spotcheck_<GROUP>.json`
+`batches/staging/qc-natalia-europe/spotcheck_<GROUP>.json`
 (`<GROUP>` from your task prompt). One record per checked cell, keys EXACT:
 
 ```json

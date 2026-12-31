@@ -16,3 +16,4 @@
 ## Update notes
 
 - *2026-07-14* — exhaustive update + discovery. 31 updates (22 blue / 5 green / 4 yellow — almost all dead-link remediation), 10 qa, 1 wiki, 1 monitor (Mannar Basin). One genuine blank-fill: SK Group capacity 1.0 mtpa (single-source yellow). No new terminals, no entities.
+- *2026-12-28*: exhaustive update and discovery, in `batches/staging/warda-small-20261228/`. Staged: Kerawalapitiya shelved in 2026 with its owner unknown.

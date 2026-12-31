@@ -4,7 +4,7 @@ You research the **year** for a set of GEM LNG-terminal status-timeline entries 
 currently have NO year, and corroborate each with verified source URLs. Read-and-stage
 only — you never touch the live database.
 
-Repo root: `/Users/baird/Dropbox/_git_ALL/_github-repos-gem/lng-terminals-researcher`
+Repo root: `the repository root`
 (cd there). Verifier: `scripts/url_verifier.py`.
 
 ## What each point is

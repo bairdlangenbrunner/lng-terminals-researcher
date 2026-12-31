@@ -21,6 +21,8 @@ on 2025; its FSRU fleet table is "FSRU FLEET AT THE END OF 2025").
 | `GIIGNL - Livre 2025-20250610-Simple.pdf` | 2025 | 2024 | 76 | 1.7 | ~28–37 | ~46–62 | p.43 |
 | `GIIGNL-2026-Annual-Report-0526b.pdf` | 2026 | 2025 | 80 | 1.7 | 28–37 ‡ | 48–63 ‡ | p.43 |
 
+The IGU World LNG Report is archived here too (added 2026-12-28): `IGU-World-LNG-Report-2024.pdf` (83 pages) and `IGU-World-LNG-Report-2025.pdf` (168 pages), beside the 2026 edition. Its terminal tables are at the back. `scripts/industry_reports.py` searches every PDF in this folder.
+
 † **2021 is a condensed (COVID-era) edition** — 35 pages vs the usual 64–80, with abbreviated
 and fragmented tables. Expect the parsers to need the most adjustment here.
 
@@ -62,15 +64,19 @@ source; different editions count separately.
 | Edition | Citable mirror URL |
 |---|---|
 | 2026 | `https://files.elfsightcdn.com/eafe4a4d-3436-495d-b748-5bdce62d911d/ee1bebf9-7dfc-4c6a-8134-b8214c8302a0/GIIGNL-2026-Annual-Report-0521.pdf` |
-| 2025 | `https://cdn.prod.website-files.com/67bdb9fc993751711c5f54fd/685278fda1e68e3b4324e2cf_0432365c1c5b8fb129ae8055cca8cb9b_%23GIIGNL%20-%20Livre%202025-20250610-Simple.pdf` |
-| 2024 | `https://cdn.prod.website-files.com/67bdb9fc993751711c5f54fd/6854051dda46281e5ec60285_GIIGNL%20Annual%20Report%202024.pdf` |
-| 2023 | `https://cdn.prod.website-files.com/67bdb9fc993751711c5f54fd/67d40f91fd8b5ad05589ef9e_GIIGNL-2023-Annual-Report.pdf` |
-| 2022 | `https://cdn.prod.website-files.com/67bdb9fc993751711c5f54fd/67d40f9112efb57309cae007_GIIGNL-2022-Annual-Report.pdf` |
-| 2021 | `https://cdn.prod.website-files.com/67bdb9fc993751711c5f54fd/67d40f93805223c8ccba8ef7_GIIGNL-2021-Annual-Report.pdf` |
-| 2020 | `https://cdn.prod.website-files.com/67bdb9fc993751711c5f54fd/67d40f92d6ed82e473b54f8e_GIIGNL-2020-Annual-Report.pdf` |
+| 2025 | `https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2025-annual-report.pdf` |
+| 2024 | `https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2024-annual-report.pdf` |
+| 2023 | `https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2023-annual-report.pdf` |
+| 2022 | `https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2022-annual-report.pdf` |
+| 2021 | `https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2021-annual-report.pdf` |
+| 2020 | `https://giignl-documents.s3.fr-par.scw.cloud/public/ar-2020-annual-report.pdf` |
+| IGU 2026 | `https://www.datocms-assets.com/146580/1783403747-igu-world-lng-report-2026.pdf` |
+| IGU 2025 | `https://www.datocms-assets.com/146580/1763396210-1747916410-igu-world-lng-report-2025.pdf` |
+| IGU 2024 | `https://www.datocms-assets.com/146580/1736938573-2024-world-lng-report.pdf` |
 
-(All seven passed `url_verifier.py` on 2026-07-17; log in `batches/staging/gulf-turkiye/url_verifier_log.jsonl`.
-CDN paths could churn if GIIGNL redeploys — if one 404s, re-derive from giignl.org/annual-report and update this table.)
+The IGU World LNG Report rows (added 2026-12-28) are the PDF files behind the IGU report pages, `https://www.igu.org/igu-reports/<year>-world-lng-report`. Cite the PDF: the report page does not show terminal values. Use the terminal tables at the back (existing and under-construction regasification and liquefaction). `scripts/industry_reports.py` reads this table for its citation links.
+
+The GIIGNL 2020 to 2025 links were replaced on 2026-12-28. The older `cdn.prod.website-files.com/67bdb9fc993751711c5f54fd/` links now return 403 AccessDenied because the files were taken down, so treat any `[ref]` that holds one as dead and re-cite the same edition from this table. The new files have the same pages and text as the archive here, and all six passed `url_verifier.py` that day. GIIGNL also hosts a 41-page version of the 2026 report set as two-page spreads (`https://giignl-documents.s3.fr-par.scw.cloud/public/giignl-2026-annual-report.pdf`). The table keeps the 80-page file so page numbers match the archive. If a link fails, read the current ones off <https://giignl.org/annual-report> and update this table.
 
 ## What this archive is for
 

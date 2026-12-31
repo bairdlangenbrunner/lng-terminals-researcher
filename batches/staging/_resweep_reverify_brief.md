@@ -1,5 +1,7 @@
 # Re-verification subagent brief — fix sourcing on already-staged sweep records
 
+Paths in this file are relative to the repository root. Run every command from there.
+
 A prior sweep staged research records for your assigned slug. Two sourcing rules were NOT enforced and
 must now be applied to every record you own. You do NOT re-pick what to research — you re-source the
 values that are already staged, rewriting the files in place. Output stays STAGED for human review; never
@@ -23,7 +25,7 @@ touch the live DB.
 2. Web-research that exact value from NON-GEM sources (sponsor IR, regulator, trade press: LNG Prime,
    Reuters, S&P Global, Argus, Upstream, local-language outlets). Use WebSearch/WebFetch (ToolSearch to load).
 3. VERIFY each URL with the value as the token — the datum MUST appear on the page:
-   `python /Users/baird/Dropbox/_git_ALL/_github-repos-gem/lng-terminals-researcher/scripts/url_verifier.py "<url>" "<the actual value>"`
+   `python scripts/url_verifier.py "<url>" "<the actual value>"`
    Only PASS urls go in records. (Verifier handles PDFs; "no extractable text" = scanned = failed citation.)
 4. Rewrite the record's URL list to **≥2 independent PASSing non-GEM URLs** (3 if found).
    - If you find ≥2 independent corroborations → keep the value; confidence `green`.

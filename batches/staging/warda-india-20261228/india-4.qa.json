@@ -1,0 +1,72 @@
+[
+ {
+  "category": "status_correction",
+  "terminal_id": "T100000130962",
+  "unit_id": "G100002096200",
+  "terminal_name": "Mumbai FSRU",
+  "issue": "The record says cancelled, but the project was active in June 2023. The update proposes shelved.\n\nEvidence:\n- Petrowatch, 1 June 2023, headline \"Work on Mumbai Port FSRU starts again\". https://www.petrowatch.com/synopsis.php?artId=20889&w=1\n- Only the headline and opening line of each Petrowatch article could be read.",
+  "severity": "high",
+  "suggested_action": "Apply or reject the set of changes together: status, substatus, shelved year, and the removal of the cancelled and stop years.\n\nAlso do:\n- Remove the old 2023 shelved and 2025 cancelled timeline entries if the change is accepted.",
+  "researcher_initials": "AI-draft"
+ },
+ {
+  "category": "possible_duplicate",
+  "terminal_id": "T100000130449",
+  "unit_id": "G100002044900",
+  "terminal_name": "Krishna Godavari FSRU",
+  "issue": "Crown LNG now owns the Krishna Godavari LNG Terminal company and is developing a different, gravity-based design at Kakinada. GEM keeps that as a separate record, T100000131053.\n\nEvidence:\n- Petrowatch, 8 August 2024, headline \"Crown takes over KG LNG and Kakinada project\". https://www.petrowatch.com/synopsis.php?artId=21845&w=1\n- GIIGNL (International Group of LNG Importers) annual report 2025, page 47, on the Crown acquisition.\n- Only the headline and opening line of each Petrowatch article could be read.\n- Construction World names the subsidiary Krishna Godavari LNG Terminal Pvt Ltd. https://www.constructionworld.in/energy-infrastructure/oil-and-gas/crown-lng--pil-ink-deal-for-kakinada-gas-pipeline-link/76453\n- The GEM notes on this record already suggest merging it with the Crown record.",
+  "severity": "medium",
+  "suggested_action": "Decide whether the two records should stay separate or whether this one should point to the Crown record. No change is staged.",
+  "researcher_initials": "AI-draft"
+ },
+ {
+  "category": "capacity_conflict",
+  "terminal_id": "T100000130449",
+  "unit_id": "G100002044900",
+  "terminal_name": "Krishna Godavari FSRU",
+  "issue": "Sources give different capacities for this project. The record keeps 3.6 million tonnes a year.\n\nFigures found:\n- 3.6 in The Hindu BusinessLine, 11 June 2014. https://www.thehindubusinessline.com/companies/VGS-Cavallo-Energy-fast-tracks-floating-LNG-terminal-project-off-Andhra-Pradesh/article20796542.ece\n- 4.0 in LNG World News. https://web.archive.org/web/20160506102400/http://www.lngworldnews.com:80/india-east-coast-lng-import-terminal-on-fast-track/\n- 7.2 in two phases in The Hindu BusinessLine, 1 August 2016. https://www.thehindubusinessline.com/economy/logistics/krishna-godavari-floating-lng-terminal-gets-inprinciple-nod/article8928203.ece",
+  "severity": "low",
+  "suggested_action": "No change proposed. 3.6 is the size of the first phase.",
+  "researcher_initials": "AI-draft"
+ },
+ {
+  "category": "reference_quality",
+  "terminal_id": "T100000130449",
+  "unit_id": "G100002044900",
+  "terminal_name": "Krishna Godavari FSRU",
+  "issue": "The proposal date and location link is an APGDC (Andhra Pradesh Gas Distribution Corporation) environmental report. It appears to be about APGDC's own floating unit. The record also marks the coordinates as exact, although no terminal was built.\n\nLink:\n- https://apgdc.in/pdf/Final%20%20EIA%20Report.pdf",
+  "severity": "low",
+  "suggested_action": "Replace the location link with a source about this project, and consider marking the coordinates approximate.",
+  "researcher_initials": "AI-draft"
+ },
+ {
+  "category": "coordinates",
+  "terminal_id": "T100000130802",
+  "unit_id": "G100002080200",
+  "terminal_name": "Kukrahati LNG Terminal",
+  "issue": "The recorded point, 21.9180 north and 88.0025 east, is far from Kukrahati village. OpenStreetMap places the village at about 22.187 north and 88.118 east.\n\nWhat else was found:\n- The 2019 risk assessment says the site is on the bank of the Hooghly River at Kukrahati. It gives no site coordinates. https://environmentclearance.nic.in/writereaddata/online/RiskAssessment/08032019F0QCTPH6RiskAssessment.pdf",
+  "severity": "medium",
+  "suggested_action": "Check the coordinates against a map and move the point to the river bank at Kukrahati if confirmed.\n\nMap:\n- https://www.openstreetmap.org/?mlat=22.1870&mlon=88.1184",
+  "researcher_initials": "AI-draft"
+ },
+ {
+  "category": "misattributed_data",
+  "terminal_id": "T100000130802",
+  "unit_id": "G100002080200",
+  "terminal_name": "Kukrahati LNG Terminal",
+  "issue": "The Telegraph figures for this terminal had been recorded on the Essar Haldia terminal. They are 3 million tonnes a year, Rs 1,500 crore and a start by the end of 2020.\n\nSource:\n- https://www.telegraphindia.com/business/stage-set-for-bengal-s-1st-lng-terminal/cid/1681328",
+  "severity": "medium",
+  "suggested_action": "Check that the Essar Haldia record no longer carries these figures. That record was not part of this check.",
+  "researcher_initials": "AI-draft"
+ },
+ {
+  "category": "earlier_proposal",
+  "terminal_id": "T100000130852",
+  "unit_id": "G100002085200",
+  "terminal_name": "Krishnapatnam FSRU",
+  "issue": "An earlier LNG terminal plan at Krishnapatnam port, by a different sponsor, appears in a January 2018 article.\n\nSource:\n- Business Standard, 16 January 2018. https://www.business-standard.com/article/economy-policy/krishnapatnam-port-to-expand-bouquet-build-liquid-bulk-cargo-lng-terminal-118011600596_1.html",
+  "severity": "low",
+  "suggested_action": "Question for the discovery search: should the earlier LNG Bharat plan have its own record?",
+  "researcher_initials": "AI-draft"
+ }
+]
