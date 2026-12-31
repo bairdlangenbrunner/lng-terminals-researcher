@@ -9,7 +9,7 @@ Three lookup modes:
   - Local: scan the current GEM export for the entity in existing rows
            (catches entities that already appear as Owner/Operator/Parent
            in some existing terminal)
-  - Postgres (--pg): scan `entity_history` in the read-only Postgres for the
+  - Postgres (--pg): scan the entity table (`company`) in the read-only Postgres for the
            entity by name/abbreviation. This is the AUTHORITATIVE check — it
            sees the whole entity system, including entities not linked to any
            terminal in the local export, and entities belonging to other GEM
@@ -172,10 +172,11 @@ def lookup_local(name, country=None, csv_path=DEFAULT_CSV):
 
 
 def lookup_pg(name, db_url=None):
-    """Authoritative entity check against `entity_history` in the read-only Postgres.
+    """Authoritative entity check against `company`, GEM's entity table, in the read-only Postgres.
 
-    Matches on the latest revision of each entity (max(id) per entity_id) and
-    looks for `name` as a case-insensitive substring anywhere in the entityJSON,
+    Never read `entity_history` for this: an entity gets a row there only once it
+    is edited after creation, so nearly half of all entities have none (RadiusDC,
+    2026-12-24). It looks for `name` as a case-insensitive substring anywhere in the entityJSON,
     so an abbreviation-only or former-name hit still surfaces. Returns every hit
     with its entity_id — a match ANYWHERE means reuse, never create.
 
@@ -203,11 +204,10 @@ def lookup_pg(name, db_url=None):
         with engine.connect() as conn:
             rows = conn.execute(
                 text("""
-                select eh.entity_id, eh."entityJSON"
-                from entity_history eh
-                join (select entity_id, max(id) as mx
-                      from entity_history group by entity_id) m on m.mx = eh.id
-                where eh."entityJSON"::text ilike :pattern
+                select c.id, c."entityJSON", c.name, c.abbreviation, c.deleted, c."mergedInto"
+                from company c
+                where c."entityJSON"::text ilike :pattern
+                   or c.name ilike :pattern or c.abbreviation ilike :pattern
                 """),
                 {"pattern": f"%{name}%"},
             ).fetchall()
@@ -215,15 +215,16 @@ def lookup_pg(name, db_url=None):
         return {"result": "pg_lookup_failed", "_warning": str(e)}
 
     matches = []
-    for eid, blob in rows:
-        d = blob if isinstance(blob, dict) else json.loads(blob)
-        nm = str(d.get("name") or "")
+    for eid, blob, cname, cabbr, deleted, merged in rows:
+        d = blob if isinstance(blob, dict) else json.loads(blob or "{}")
+        nm = str(cname or d.get("name") or "")
         matches.append({
             "entity_id": eid,
             "name": nm,
-            "abbreviation": d.get("abbreviation"),
+            "abbreviation": cabbr or d.get("abbreviation"),
             # GEM soft-deletes by renaming; such a hit is NOT a reusable entity
-            "to_be_deleted": "TO BE DELETED" in nm.upper(),
+            "to_be_deleted": bool(deleted) or merged is not None or "TO BE DELETED" in nm.upper(),
+            "merged_into": merged,
         })
     live = [m for m in matches if not m["to_be_deleted"]]
     # An ilike on the whole entityJSON also hits incidental substrings elsewhere in
@@ -261,7 +262,7 @@ def main():
                         "out (entities are shared across countries). Run BARE before staging.")
     p.add_argument("--csv", default=DEFAULT_CSV, help="GEM export CSV path")
     p.add_argument("--pg", action="store_true",
-                   help="Also query entity_history in the read-only Postgres (GEM_READONLY_DB_URL). "
+                   help="Also query the entity table (company) in the read-only Postgres (GEM_READONLY_DB_URL). "
                         "AUTHORITATIVE; run it before staging any new entity.")
     args = p.parse_args()
 

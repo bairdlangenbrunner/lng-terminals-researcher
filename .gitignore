@@ -4,6 +4,8 @@
 # Data pulls and derived files
 *.colmap.json
 *.csv
+# release-gate allowlist is hand-curated state, not a data pull (QC SOP §3.5)
+!data/qc_allowlist.csv
 giignl_extracted/
 giignl_pages/
 
@@ -91,3 +93,6 @@ Thumbs.db
 
 # transient sweep scratch reports (re-derivable from completeness_sweep.py)
 batches/staging/.tmp_*
+
+# Sweep worksheets made by sweep_inputs.py. They copy the database's research-notes column, so they stay out of this public repo. Rebuild them with sweep_inputs.py.
+batches/staging/*/_inputs/

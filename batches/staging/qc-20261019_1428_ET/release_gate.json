@@ -1,0 +1,4999 @@
+{
+ "summary": {
+  "generated": "2026-10-19",
+  "clear": false,
+  "by_severity": {
+   "HIGH": 44,
+   "MED": 298,
+   "LOW": 177
+  },
+  "by_check": {
+   "banned_refs": {
+    "HIGH": 41
+   },
+   "validation": {
+    "HIGH": 3,
+    "MED": 165,
+    "LOW": 15
+   },
+   "bare_domain_refs": {
+    "MED": 81
+   },
+   "capacity_plausible": {
+    "MED": 3
+   },
+   "chronology": {
+    "MED": 12,
+    "LOW": 32
+   },
+   "duplicate_terminals": {
+    "MED": 30,
+    "LOW": 67
+   },
+   "project_fields": {
+    "MED": 5
+   },
+   "value_units": {
+    "MED": 2
+   },
+   "coordinates": {
+    "LOW": 3
+   },
+   "vocab": {
+    "LOW": 60
+   }
+  },
+  "allowlisted": 0,
+  "stats": {
+   "export": {
+    "path": "../data/gem_export_20261019_1604_ET.csv",
+    "age_hours": 0.0,
+    "rows": 1292,
+    "lng_rows": 1268,
+    "terminals": 840,
+    "countries": 115
+   },
+   "delta_vs_previous": {
+    "previous": "../data/gem_export_20261019_1546_ET.csv",
+    "terminals_added": [],
+    "terminals_removed": [],
+    "units_added": 0,
+    "units_removed": 0
+   },
+   "schema": {
+    "columns": 115,
+    "expected": 115,
+    "missing": [],
+    "unknown": []
+   },
+   "validation": {
+    "fix": 168,
+    "person": 15,
+    "cleared": 2
+   }
+  }
+ },
+ "findings": [
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130235|StartDate [ref]",
+   "detail": "StartDate [ref] cites abarrelfull: http://abarrelfull.wikidot.com/monkey-island-lng-export-terminal-project",
+   "terminal": "Monkey Island LNG Terminal",
+   "unit": "G100002023501",
+   "unit_rows": 2
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130260|Capacity [ref]",
+   "detail": "Capacity [ref] cites abarrelfull: http://abarrelfull.wikidot.com/brass-lng-terminal",
+   "terminal": "Brass LNG Terminal",
+   "unit": "G100002026001",
+   "unit_rows": 2
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130260|FacilityType [ref]",
+   "detail": "FacilityType [ref] cites abarrelfull: http://abarrelfull.wikidot.com/brass-lng-terminal",
+   "terminal": "Brass LNG Terminal",
+   "unit": "G100002026001",
+   "unit_rows": 2
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130275|Owner [ref]",
+   "detail": "Owner [ref] cites abarrelfull: http://abarrelfull.wikidot.com/arun-lng-terminal",
+   "terminal": "Arun LNG Terminal",
+   "unit": "G100002027501",
+   "unit_rows": 18
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130278|StartDate [ref]",
+   "detail": "StartDate [ref] cites abarrelfull: http://abarrelfull.wikidot.com/bontang-lng-terminal",
+   "terminal": "Bontang LNG Terminal",
+   "unit": "G100002027809",
+   "unit_rows": 2
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130297|Capacity [ref]",
+   "detail": "Capacity [ref] cites abarrelfull: http://abarrelfull.wikidot.com/mashal-lng-terminal",
+   "terminal": "Mashal LNG Terminal",
+   "unit": "G100002029700",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130337|FacilityType [ref]",
+   "detail": "FacilityType [ref] cites abarrelfull: http://abarrelfull.wikidot.com/north-west-shelf-lng",
+   "terminal": "North West Shelf LNG Terminal",
+   "unit": "G100002033701",
+   "unit_rows": 5
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130454|Capacity [ref]",
+   "detail": "Capacity [ref] cites abarrelfull: http://abarrelfull.wikidot.com/le-havre-lng-terminal",
+   "terminal": "Le Havre-Antifer LNG Terminal",
+   "unit": "G100002045400",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130468|Owner [ref]",
+   "detail": "Owner [ref] cites abarrelfull: http://abarrelfull.wikidot.com/brindisi-lng-terminal",
+   "terminal": "Brindisi LNG Terminal",
+   "unit": "G100002046800",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130468|ProposalDate [ref]",
+   "detail": "ProposalDate [ref] cites abarrelfull: http://abarrelfull.wikidot.com/brindisi-lng-terminal",
+   "terminal": "Brindisi LNG Terminal",
+   "unit": "G100002046800",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130482|Owner [ref]",
+   "detail": "Owner [ref] cites abarrelfull: http://abarrelfull.wikidot.com/trieste-monfalcone-lng-terminal",
+   "terminal": "Trieste Monfalcone LNG Terminal",
+   "unit": "G100002048200",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130514|FIDYear [ref]",
+   "detail": "FIDYear [ref] cites abarrelfull: http://abarrelfull.wikidot.com/shtokman-lng-terminal",
+   "terminal": "Shtokman LNG Terminal",
+   "unit": "G100002051401",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130514|ProposalDate [ref]",
+   "detail": "ProposalDate [ref] cites abarrelfull: http://abarrelfull.wikidot.com/shtokman-lng-terminal",
+   "terminal": "Shtokman LNG Terminal",
+   "unit": "G100002051401",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130539|Cost [ref]",
+   "detail": "Cost [ref] cites abarrelfull: http://abarrelfull.wikidot.com/brunnsviksholme-lng-terminal",
+   "terminal": "Brunnsviksholme LNG Terminal",
+   "unit": "G100002053900",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130549|Capacity [ref]",
+   "detail": "Capacity [ref] cites abarrelfull: http://abarrelfull.wikidot.com/canvey-lng-terminal",
+   "terminal": "Canvey LNG Terminal",
+   "unit": "G100002054900",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130550|Capacity [ref]",
+   "detail": "Capacity [ref] cites abarrelfull: http://abarrelfull.wikidot.com/santos-basin-floating-lng-terminal",
+   "terminal": "Santos Basin FLNG Terminal",
+   "unit": "G100002055001",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130550|FacilityType [ref]",
+   "detail": "FacilityType [ref] cites abarrelfull: http://abarrelfull.wikidot.com/santos-basin-floating-lng-terminal",
+   "terminal": "Santos Basin FLNG Terminal",
+   "unit": "G100002055001",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130550|Location [ref]",
+   "detail": "Location [ref] cites abarrelfull: http://abarrelfull.wikidot.com/santos-basin-floating-lng-terminal",
+   "terminal": "Santos Basin FLNG Terminal",
+   "unit": "G100002055001",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130550|Owner [ref]",
+   "detail": "Owner [ref] cites abarrelfull: http://abarrelfull.wikidot.com/santos-basin-floating-lng-terminal",
+   "terminal": "Santos Basin FLNG Terminal",
+   "unit": "G100002055001",
+   "unit_rows": 4
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130554|StartDate [ref]",
+   "detail": "StartDate [ref] cites abarrelfull: http://abarrelfull.wikidot.com/gas-atacama-floating-lng-import-terminal",
+   "terminal": "Gas Atacama FLNG Terminal",
+   "unit": "G100002055400",
+   "unit_rows": 2
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130563|Capacity [ref]",
+   "detail": "Capacity [ref] cites abarrelfull: http://abarrelfull.wikidot.com/colombia-lng-export-terminal-project",
+   "terminal": "Colombia FLNG Terminal",
+   "unit": "G100002056301",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130563|Location [ref]",
+   "detail": "Location [ref] cites abarrelfull: http://abarrelfull.wikidot.com/colombia-lng-export-terminal-project",
+   "terminal": "Colombia FLNG Terminal",
+   "unit": "G100002056301",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130564|FacilityType [ref]",
+   "detail": "FacilityType [ref] cites abarrelfull: http://abarrelfull.wikidot.com/el-viajano-altenesol-lng-terminal-project",
+   "terminal": "El Viajano Altenesol LNG Terminal",
+   "unit": "G100002056400",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130564|Location [ref]",
+   "detail": "Location [ref] cites abarrelfull: http://abarrelfull.wikidot.com/el-viajano-altenesol-lng-terminal-project",
+   "terminal": "El Viajano Altenesol LNG Terminal",
+   "unit": "G100002056400",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130567|Capacity [ref]",
+   "detail": "Capacity [ref] cites abarrelfull: http://abarrelfull.wikidot.com/san-pedro-de-macoris-lng-terminal",
+   "terminal": "San Pedro de Macoris LNG Terminal",
+   "unit": "G100002056700",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130568|ProposalDate [ref]",
+   "detail": "ProposalDate [ref] cites abarrelfull: http://abarrelfull.wikidot.com/el-salvador-lng-terminal",
+   "terminal": "La Unión FSRU",
+   "unit": "G100002056800",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130580|Capacity [ref]",
+   "detail": "Capacity [ref] cites abarrelfull: http://abarrelfull.wikidot.com/punta-sayago-floating-lng-terminal",
+   "terminal": "GNL Del Plata FSRU",
+   "unit": "G100002058000",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130580|ProposalDate [ref]",
+   "detail": "ProposalDate [ref] cites abarrelfull: http://abarrelfull.wikidot.com/montevideo-lng-terminal",
+   "terminal": "GNL Del Plata FSRU",
+   "unit": "G100002058000",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130626|FacilityType [ref]",
+   "detail": "FacilityType [ref] cites abarrelfull: http://abarrelfull.wikidot.com/deltana-caribe-lng-terminal",
+   "terminal": "Delta Caribe Oriental Terminal",
+   "unit": "G100002062601",
+   "unit_rows": 2
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130626|Location [ref]",
+   "detail": "Location [ref] cites abarrelfull: http://abarrelfull.wikidot.com/deltana-caribe-lng-terminal",
+   "terminal": "Delta Caribe Oriental Terminal",
+   "unit": "G100002062601",
+   "unit_rows": 2
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130626|Owner [ref]",
+   "detail": "Owner [ref] cites abarrelfull: http://abarrelfull.wikidot.com/deltana-caribe-lng-terminal",
+   "terminal": "Delta Caribe Oriental Terminal",
+   "unit": "G100002062601",
+   "unit_rows": 2
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130637|FacilityType [ref]",
+   "detail": "FacilityType [ref] cites abarrelfull: http://abarrelfull.wikidot.com/calhoun-lng-terminal",
+   "terminal": "Calhoun LNG Terminal",
+   "unit": "G100002063700",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130644|FacilityType [ref]",
+   "detail": "FacilityType [ref] cites abarrelfull: http://abarrelfull.wikidot.com/crown-landing-lng-terminal",
+   "terminal": "Crown Landing LNG Terminal",
+   "unit": "G100002064400",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130644|Owner [ref]",
+   "detail": "Owner [ref] cites abarrelfull: http://abarrelfull.wikidot.com/crown-landing-lng-terminal",
+   "terminal": "Crown Landing LNG Terminal",
+   "unit": "G100002064400",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130645|Owner [ref]",
+   "detail": "Owner [ref] cites abarrelfull: http://abarrelfull.wikidot.com/creole-trail-lng-terminal",
+   "terminal": "Creole Trail LNG Terminal",
+   "unit": "G100002064500",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130645|Pipelines [ref]",
+   "detail": "Pipelines [ref] cites abarrelfull: http://abarrelfull.wikidot.com/creole-trail-lng-terminal",
+   "terminal": "Creole Trail LNG Terminal",
+   "unit": "G100002064500",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130839|FacilityType [ref]",
+   "detail": "FacilityType [ref] cites abarrelfull: http://abarrelfull.wikidot.com/keyspan-lng-terminal",
+   "terminal": "Keyspan LNG Terminal",
+   "unit": "G100002083900",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130839|Owner [ref]",
+   "detail": "Owner [ref] cites abarrelfull: http://abarrelfull.wikidot.com/keyspan-lng-terminal",
+   "terminal": "Keyspan LNG Terminal",
+   "unit": "G100002083900",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130840|FacilityType [ref]",
+   "detail": "FacilityType [ref] cites abarrelfull: http://abarrelfull.wikidot.com/compass-port-lng-terminal",
+   "terminal": "Compass Port LNG Terminal",
+   "unit": "G100002084000",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130844|FacilityType [ref]",
+   "detail": "FacilityType [ref] cites abarrelfull: http://abarrelfull.wikidot.com/beacon-port-lng-terminal",
+   "terminal": "Beacon Port LNG Terminal",
+   "unit": "G100002084400",
+   "unit_rows": 1
+  },
+  {
+   "check": "banned_refs",
+   "severity": "HIGH",
+   "key": "T100000130845|FacilityType [ref]",
+   "detail": "FacilityType [ref] cites abarrelfull: http://abarrelfull.wikidot.com/casotte-landing-lng-terminal",
+   "terminal": "Casotte Landing LNG Terminal",
+   "unit": "G100002084500",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "HIGH",
+   "key": "T100000130421|Phase 1 - Cost Year",
+   "detail": "website validation: Phase 1 - Cost Year: Cost year is missing. Stage CostYear (a value the paired numeric cell needs; see unit_conventions.md).",
+   "terminal": "Zhoushan LNG Terminal",
+   "unit": "G100002042100",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "HIGH",
+   "key": "T100000130492|-- - Cost Year",
+   "detail": "website validation: -- - Cost Year: Cost year is missing. Stage CostYear (a value the paired numeric cell needs; see unit_conventions.md).",
+   "terminal": "Gate LNG Terminal",
+   "unit": "G100002049200",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "HIGH",
+   "key": "T100000130742|-- - Cost Year",
+   "detail": "website validation: -- - Cost Year: Cost year is missing. Stage CostYear (a value the paired numeric cell needs; see unit_conventions.md).",
+   "terminal": "NOLA Oil Terminal",
+   "unit": "G100002074200",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130206|Owner [ref]",
+   "detail": "Owner [ref] cites a bare domain: https://alaska-lng.com/",
+   "terminal": "Alaska LNG Terminal",
+   "unit": "G100002020601",
+   "unit_rows": 3
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130235|Location [ref]",
+   "detail": "Location [ref] cites a bare domain: https://www.monkeyislandlng.com/",
+   "terminal": "Monkey Island LNG Terminal",
+   "unit": "G100002023501",
+   "unit_rows": 2
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130238|Capacity [ref]",
+   "detail": "Capacity [ref] cites a bare domain: https://www.texaslng.com/",
+   "terminal": "Texas LNG Terminal",
+   "unit": "G100002023801",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130257|FIDYear [ref]",
+   "detail": "FIDYear [ref] cites a bare domain: https://www.mozambiquelng.co.mz/",
+   "terminal": "Mozambique LNG Terminal",
+   "unit": "G100002025701",
+   "unit_rows": 2
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130257|ProposalDate [ref]",
+   "detail": "ProposalDate [ref] cites a bare domain: https://www.mozambiquelng.co.mz/",
+   "terminal": "Mozambique LNG Terminal",
+   "unit": "G100002025701",
+   "unit_rows": 2
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130323|Capacity [ref]",
+   "detail": "Capacity [ref] cites a bare domain: https://www.pvgas.com.vn",
+   "terminal": "Thi Vai LNG Terminal",
+   "unit": "G100002032301",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130354|Pipelines [ref]",
+   "detail": "Pipelines [ref] cites a bare domain: http://goldborolng.com/",
+   "terminal": "Goldboro LNG Terminal",
+   "unit": "G100002035401",
+   "unit_rows": 2
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130496|Pipelines [ref]",
+   "detail": "Pipelines [ref] cites a bare domain: https://www.risavika-production.com/",
+   "terminal": "Risavika LNG Terminal",
+   "unit": "G100002049601",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130509|PowerPlantsSupplied [ref]",
+   "detail": "PowerPlantsSupplied [ref] cites a bare domain: https://www.oitalng.co.jp/",
+   "terminal": "Oita LNG Terminal",
+   "unit": "G100002050900",
+   "unit_rows": 2
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130529|PowerPlantsSupplied [ref]",
+   "detail": "PowerPlantsSupplied [ref] cites a bare domain: https://www.k-lng.co.jp/",
+   "terminal": "Tobata LNG Terminal",
+   "unit": "G100002052900",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130548|Location [ref]",
+   "detail": "Location [ref] cites a bare domain: https://www.complexodopecem.com.br/",
+   "terminal": "Pecém FSRU (Petrobras)",
+   "unit": "G100002054800",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130562|FacilityType [ref]",
+   "detail": "FacilityType [ref] cites a bare domain: https://www.calamarilng.com/",
+   "terminal": "Cartagena FSRU (Colombia)",
+   "unit": "G100002056200",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130562|PowerPlantsSupplied [ref]",
+   "detail": "PowerPlantsSupplied [ref] cites a bare domain: https://www.calamarilng.com/",
+   "terminal": "Cartagena FSRU (Colombia)",
+   "unit": "G100002056200",
+   "unit_rows": 3
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130588|CancelledYear [ref]",
+   "detail": "CancelledYear [ref] cites a bare domain: https://www.naturalgasintel.com/",
+   "terminal": "Eilat FLNG Terminal",
+   "unit": "G100002058801",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130588|ShelvedYear [ref]",
+   "detail": "ShelvedYear [ref] cites a bare domain: https://www.naturalgasintel.com/",
+   "terminal": "Eilat FLNG Terminal",
+   "unit": "G100002058801",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130588|Status [ref]",
+   "detail": "Status [ref] cites a bare domain: https://www.naturalgasintel.com/",
+   "terminal": "Eilat FLNG Terminal",
+   "unit": "G100002058801",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130588|StopYear [ref]",
+   "detail": "StopYear [ref] cites a bare domain: https://www.naturalgasintel.com/",
+   "terminal": "Eilat FLNG Terminal",
+   "unit": "G100002058801",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130590|CancelledYear [ref]",
+   "detail": "CancelledYear [ref] cites a bare domain: https://www.naturalgasintel.com/",
+   "terminal": "Tamar FLNG Terminal",
+   "unit": "G100002059001",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130590|Status [ref]",
+   "detail": "Status [ref] cites a bare domain: https://www.naturalgasintel.com/",
+   "terminal": "Tamar FLNG Terminal",
+   "unit": "G100002059001",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130590|StopYear [ref]",
+   "detail": "StopYear [ref] cites a bare domain: https://www.naturalgasintel.com/",
+   "terminal": "Tamar FLNG Terminal",
+   "unit": "G100002059001",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130640|ConstructionDate [ref]",
+   "detail": "ConstructionDate [ref] cites a bare domain: http://galvestonbaylng.com/",
+   "terminal": "Galveston Bay LNG Terminal",
+   "unit": "G100002064001",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130640|FacilityType [ref]",
+   "detail": "FacilityType [ref] cites a bare domain: http://galvestonbaylng.com/",
+   "terminal": "Galveston Bay LNG Terminal",
+   "unit": "G100002064001",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130640|StartDate [ref]",
+   "detail": "StartDate [ref] cites a bare domain: http://galvestonbaylng.com/",
+   "terminal": "Galveston Bay LNG Terminal",
+   "unit": "G100002064001",
+   "unit_rows": 2
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130680|Location [ref]",
+   "detail": "Location [ref] cites a bare domain: https://energiadelpacifico.invenergy.com",
+   "terminal": "Acajutla FSRU",
+   "unit": "G100002068000",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130684|PowerPlantsSupplied [ref]",
+   "detail": "PowerPlantsSupplied [ref] cites a bare domain: http://newiaj.iaj-online.com/",
+   "terminal": "Old Harbour FSRU",
+   "unit": "G100002068400",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130826|Owner [ref]",
+   "detail": "Owner [ref] cites a bare domain: https://baclieulng.com/",
+   "terminal": "Bac Lieu LNG Terminal",
+   "unit": "G100002082600",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130914|Owner [ref]",
+   "detail": "Owner [ref] cites a bare domain: https://www.ksilisimslng.com",
+   "terminal": "Ksi Lisims FLNG Terminal",
+   "unit": "G100002091401",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130914|Source [ref]",
+   "detail": "Source [ref] cites a bare domain: https://www.ksilisimslng.com",
+   "terminal": "Ksi Lisims FLNG Terminal",
+   "unit": "G100002091401",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130922|Location [ref]",
+   "detail": "Location [ref] cites a bare domain: https://qilaklng.com/",
+   "terminal": "Qilak LNG Terminal",
+   "unit": "G100002092201",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130933|FacilityType [ref]",
+   "detail": "FacilityType [ref] cites a bare domain: http://www.portonf.com.br/",
+   "terminal": "Porto Norte Fluminense FSRU",
+   "unit": "G100002093300",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000130960|Owner [ref]",
+   "detail": "Owner [ref] cites a bare domain: https://www.andesenergy.co/",
+   "terminal": "Andes Energy LNG Terminal",
+   "unit": "G100002096000",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131083|ConstructionDate [ref]",
+   "detail": "ConstructionDate [ref] cites a bare domain: https://www.caribbeanlng.com/",
+   "terminal": "Antigua Power LNG Terminal",
+   "unit": "G100002108300",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131083|Status [ref]",
+   "detail": "Status [ref] cites a bare domain: https://www.caribbeanlng.com/",
+   "terminal": "Antigua Power LNG Terminal",
+   "unit": "G100002108300",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131108|Owner [ref]",
+   "detail": "Owner [ref] cites a bare domain: http://www.mlmpc.com.tw",
+   "terminal": "Mailiao LNG Terminal",
+   "unit": "G100002110800",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131118|Owner [ref]",
+   "detail": "Owner [ref] cites a bare domain: https://ntlng.com/",
+   "terminal": "Northern Territory LNG Terminal",
+   "unit": "G100002111801",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131126|StartDate [ref]",
+   "detail": "StartDate [ref] cites a bare domain: https://www.zululandenergyterminal.co.za/",
+   "terminal": "Richards Bay Transnet FSRU",
+   "unit": "G100002112601",
+   "unit_rows": 2
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131127|Capacity [ref]",
+   "detail": "Capacity [ref] cites a bare domain: https://portedwardlng.com/",
+   "terminal": "Port Edward LNG Terminal",
+   "unit": "G100002112700",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131127|FacilityType [ref]",
+   "detail": "FacilityType [ref] cites a bare domain: https://portedwardlng.com/",
+   "terminal": "Port Edward LNG Terminal",
+   "unit": "G100002112700",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131127|Operator [ref]",
+   "detail": "Operator [ref] cites a bare domain: https://portedwardlng.com/",
+   "terminal": "Port Edward LNG Terminal",
+   "unit": "G100002112700",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131127|Owner [ref]",
+   "detail": "Owner [ref] cites a bare domain: https://portedwardlng.com/",
+   "terminal": "Port Edward LNG Terminal",
+   "unit": "G100002112700",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131139|Capacity [ref]",
+   "detail": "Capacity [ref] cites a bare domain: https://www.firebirdlng.com/",
+   "terminal": "Firebird LNG Terminal",
+   "unit": "G100002113900",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131139|StartDate [ref]",
+   "detail": "StartDate [ref] cites a bare domain: https://www.firebirdlng.com/",
+   "terminal": "Firebird LNG Terminal",
+   "unit": "G100002113900",
+   "unit_rows": 2
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131163|Capacity [ref]",
+   "detail": "Capacity [ref] cites a bare domain: https://argentlng.com/",
+   "terminal": "Argent LNG Terminal",
+   "unit": "G100002116301",
+   "unit_rows": 2
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131163|Cost [ref]",
+   "detail": "Cost [ref] cites a bare domain: https://argentlng.com/",
+   "terminal": "Argent LNG Terminal",
+   "unit": "G100002116301",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131163|FacilityType [ref]",
+   "detail": "FacilityType [ref] cites a bare domain: https://argentlng.com/",
+   "terminal": "Argent LNG Terminal",
+   "unit": "G100002116301",
+   "unit_rows": 2
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131163|Location [ref]",
+   "detail": "Location [ref] cites a bare domain: https://argentlng.com/",
+   "terminal": "Argent LNG Terminal",
+   "unit": "G100002116301",
+   "unit_rows": 2
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131163|Operator [ref]",
+   "detail": "Operator [ref] cites a bare domain: https://argentlng.com/",
+   "terminal": "Argent LNG Terminal",
+   "unit": "G100002116301",
+   "unit_rows": 2
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131163|Owner [ref]",
+   "detail": "Owner [ref] cites a bare domain: https://argentlng.com/",
+   "terminal": "Argent LNG Terminal",
+   "unit": "G100002116301",
+   "unit_rows": 2
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131173|Capacity [ref]",
+   "detail": "Capacity [ref] cites a bare domain: https://www.salinacruzlng.com/",
+   "terminal": "Salina Cruz LNG Terminal (Pilot/GFI)",
+   "unit": "G100002117300",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131173|FIDYear [ref]",
+   "detail": "FIDYear [ref] cites a bare domain: https://www.salinacruzlng.com/",
+   "terminal": "Salina Cruz LNG Terminal (Pilot/GFI)",
+   "unit": "G100002117300",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131173|FacilityType [ref]",
+   "detail": "FacilityType [ref] cites a bare domain: https://www.salinacruzlng.com/",
+   "terminal": "Salina Cruz LNG Terminal (Pilot/GFI)",
+   "unit": "G100002117300",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131173|Owner [ref]",
+   "detail": "Owner [ref] cites a bare domain: https://www.salinacruzlng.com/",
+   "terminal": "Salina Cruz LNG Terminal (Pilot/GFI)",
+   "unit": "G100002117300",
+   "unit_rows": 2
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131173|StartDate [ref]",
+   "detail": "StartDate [ref] cites a bare domain: https://www.salinacruzlng.com/",
+   "terminal": "Salina Cruz LNG Terminal (Pilot/GFI)",
+   "unit": "G100002117300",
+   "unit_rows": 2
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131178|Capacity [ref]",
+   "detail": "Capacity [ref] cites a bare domain: https://www.gatonegro-lng.com/",
+   "terminal": "Gato Negro Manzanillo LNG Terminal",
+   "unit": "G100002117800",
+   "unit_rows": 2
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131178|ConstructionDate [ref]",
+   "detail": "ConstructionDate [ref] cites a bare domain: https://www.gatonegro-lng.com/",
+   "terminal": "Gato Negro Manzanillo LNG Terminal",
+   "unit": "G100002117800",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131178|FacilityType [ref]",
+   "detail": "FacilityType [ref] cites a bare domain: https://www.gatonegro-lng.com/",
+   "terminal": "Gato Negro Manzanillo LNG Terminal",
+   "unit": "G100002117800",
+   "unit_rows": 2
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131178|ProposalDate [ref]",
+   "detail": "ProposalDate [ref] cites a bare domain: https://www.gatonegro-lng.com/",
+   "terminal": "Gato Negro Manzanillo LNG Terminal",
+   "unit": "G100001096794",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100000131178|Status [ref]",
+   "detail": "Status [ref] cites a bare domain: https://www.gatonegro-lng.com/",
+   "terminal": "Gato Negro Manzanillo LNG Terminal",
+   "unit": "G100001096794",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001049368|FacilityType [ref]",
+   "detail": "FacilityType [ref] cites a bare domain: https://www.cienaga-lng.energy/",
+   "terminal": "Ciénaga FSRU",
+   "unit": "G100001056975",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001049368|Location [ref]",
+   "detail": "Location [ref] cites a bare domain: https://www.cienaga-lng.energy/",
+   "terminal": "Ciénaga FSRU",
+   "unit": "G100001056975",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001054469|Operator [ref]",
+   "detail": "Operator [ref] cites a bare domain: https://ualng.com/",
+   "terminal": "Coatzacoalcos Podebis LNG Terminal",
+   "unit": "G100001062346",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001054469|Owner [ref]",
+   "detail": "Owner [ref] cites a bare domain: https://ualng.com/",
+   "terminal": "Coatzacoalcos Podebis LNG Terminal",
+   "unit": "G100001062346",
+   "unit_rows": 2
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001054469|ProposalDate [ref]",
+   "detail": "ProposalDate [ref] cites a bare domain: https://ualng.com/",
+   "terminal": "Coatzacoalcos Podebis LNG Terminal",
+   "unit": "G100001062346",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001054469|Status [ref]",
+   "detail": "Status [ref] cites a bare domain: https://ualng.com/",
+   "terminal": "Coatzacoalcos Podebis LNG Terminal",
+   "unit": "G100001062346",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001061406|ConstructionDate [ref]",
+   "detail": "ConstructionDate [ref] cites a bare domain: https://www.caribelng.com/",
+   "terminal": "Caribe LNG Terminal",
+   "unit": "G100001070354",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001061406|Location [ref]",
+   "detail": "Location [ref] cites a bare domain: https://www.caribelng.com/",
+   "terminal": "Caribe LNG Terminal",
+   "unit": "G100001070354",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001061406|StartDate [ref]",
+   "detail": "StartDate [ref] cites a bare domain: https://www.caribelng.com/",
+   "terminal": "Caribe LNG Terminal",
+   "unit": "G100001070354",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001061406|Status [ref]",
+   "detail": "Status [ref] cites a bare domain: https://www.caribelng.com/",
+   "terminal": "Caribe LNG Terminal",
+   "unit": "G100001070354",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001084797|Cost [ref]",
+   "detail": "Cost [ref] cites a bare domain: https://www.manzanillogp.com/",
+   "terminal": "Manzanillo Gas & Power LNG Terminal",
+   "unit": "G100001096346",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001084797|FacilityType [ref]",
+   "detail": "FacilityType [ref] cites a bare domain: https://www.manzanillogp.com/",
+   "terminal": "Manzanillo Gas & Power LNG Terminal",
+   "unit": "G100001096346",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001084797|FloatingVesselName [ref]",
+   "detail": "FloatingVesselName [ref] cites a bare domain: https://www.manzanillogp.com/",
+   "terminal": "Manzanillo Gas & Power LNG Terminal",
+   "unit": "G100001096346",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001084797|Operator [ref]",
+   "detail": "Operator [ref] cites a bare domain: https://www.manzanillogp.com/",
+   "terminal": "Manzanillo Gas & Power LNG Terminal",
+   "unit": "G100001096346",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001084797|Owner [ref]",
+   "detail": "Owner [ref] cites a bare domain: https://www.manzanillogp.com/",
+   "terminal": "Manzanillo Gas & Power LNG Terminal",
+   "unit": "G100001096346",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001084797|StartDate [ref]",
+   "detail": "StartDate [ref] cites a bare domain: https://www.manzanillogp.com/",
+   "terminal": "Manzanillo Gas & Power LNG Terminal",
+   "unit": "G100001096346",
+   "unit_rows": 2
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001085193|Owner [ref]",
+   "detail": "Owner [ref] cites a bare domain: https://gatonegrolng.com/",
+   "terminal": "Gato Negro Gulf Coast LNG Terminal",
+   "unit": "G100001096825",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001085193|ProposalDate [ref]",
+   "detail": "ProposalDate [ref] cites a bare domain: https://gatonegrolng.com/",
+   "terminal": "Gato Negro Gulf Coast LNG Terminal",
+   "unit": "G100001096825",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001085193|Status [ref]",
+   "detail": "Status [ref] cites a bare domain: https://gatonegrolng.com/",
+   "terminal": "Gato Negro Gulf Coast LNG Terminal",
+   "unit": "G100001096825",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001085366|Location [ref]",
+   "detail": "Location [ref] cites a bare domain: https://www.complexodopecem.com.br/",
+   "terminal": "Pecém FSRU (Eneva)",
+   "unit": "G100001097030",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001087631|Location [ref]",
+   "detail": "Location [ref] cites a bare domain: https://kinoaskilng.ca/",
+   "terminal": "Kino Aski LNG Terminal",
+   "unit": "G100001099507",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001087677|Location [ref]",
+   "detail": "Location [ref] cites a bare domain: https://kanataclean.com/",
+   "terminal": "Kanata FLNG Terminal",
+   "unit": "G100001099559",
+   "unit_rows": 1
+  },
+  {
+   "check": "bare_domain_refs",
+   "severity": "MED",
+   "key": "T100001087677|StartDate [ref]",
+   "detail": "StartDate [ref] cites a bare domain: https://kanataclean.com/",
+   "terminal": "Kanata FLNG Terminal",
+   "unit": "G100001099559",
+   "unit_rows": 2
+  },
+  {
+   "check": "capacity_plausible",
+   "severity": "MED",
+   "key": "T100000130312|Capacity",
+   "detail": "unit capacity 54.5 mtpa exceeds 40 mtpa; check units and whether a project total was entered on one unit",
+   "terminal": "Incheon LNG Terminal",
+   "unit": "G100002031200",
+   "unit_rows": 1
+  },
+  {
+   "check": "capacity_plausible",
+   "severity": "MED",
+   "key": "T100000130313|Capacity",
+   "detail": "unit capacity 41 mtpa exceeds 40 mtpa; check units and whether a project total was entered on one unit",
+   "terminal": "Pyeongtaek LNG Terminal",
+   "unit": "G100002031300",
+   "unit_rows": 1
+  },
+  {
+   "check": "capacity_plausible",
+   "severity": "MED",
+   "key": "T100000131155|Capacity",
+   "detail": "unit capacity 50 mtpa exceeds 40 mtpa; check units and whether a project total was entered on one unit",
+   "terminal": "Taimyr LNG Terminal",
+   "unit": "G100002115501",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "MED",
+   "key": "T100000130221|ConstructionYear>LatestPlannedStartYear",
+   "detail": "ConstructionYear 2026 is after LatestPlannedStartYear 2024",
+   "terminal": "Elba Island LNG Terminal",
+   "unit": "G100002022111",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "MED",
+   "key": "T100000130317|ProposalYear>ConstructionYear",
+   "detail": "ProposalYear 2024 is after ConstructionYear 2021",
+   "terminal": "Taichung LNG Terminal",
+   "unit": "G100002031704",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "MED",
+   "key": "T100000130350|OriginalPlannedStartYear>LatestPlannedStartYear",
+   "detail": "OriginalPlannedStartYear 2029 is after LatestPlannedStartYear 2028",
+   "terminal": "Cedar FLNG Terminal",
+   "unit": "G100002035001",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "MED",
+   "key": "T100000130385|ConstructionYear>LatestPlannedStartYear",
+   "detail": "ConstructionYear 2025 is after LatestPlannedStartYear 2024",
+   "terminal": "Beihai LNG Terminal (PipeChina)",
+   "unit": "G100002038502",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "MED",
+   "key": "T100000130408|ConstructionYear>LatestPlannedStartYear",
+   "detail": "ConstructionYear 2025 is after LatestPlannedStartYear 2024",
+   "terminal": "Shenzhen LNG Terminal",
+   "unit": "G100002040800",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "MED",
+   "key": "T100000130410|ProposalYear>ConstructionYear",
+   "detail": "ProposalYear 2013 is after ConstructionYear 2012",
+   "terminal": "Tianjin LNG Terminal (PipeChina)",
+   "unit": "G100002041000",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "MED",
+   "key": "T100000130433|ShelvedYear>CancelledYear",
+   "detail": "ShelvedYear 2024 is after CancelledYear 2019",
+   "terminal": "Gangavaram LNG Terminal",
+   "unit": "G100002043300",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "MED",
+   "key": "T100000130528|ActualStartYear>StopYear",
+   "detail": "ActualStartYear 2023 is after StopYear 2012",
+   "terminal": "El Musel LNG Terminal",
+   "unit": "G100002052800",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "MED",
+   "key": "T100000130528|ConstructionYear>LatestPlannedStartYear",
+   "detail": "ConstructionYear 2012 is after LatestPlannedStartYear 2011",
+   "terminal": "El Musel LNG Terminal",
+   "unit": "G100002052800",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "MED",
+   "key": "T100000130612|OriginalPlannedStartYear>LatestPlannedStartYear",
+   "detail": "OriginalPlannedStartYear 2031 is after LatestPlannedStartYear 2027",
+   "terminal": "KOGAS Dangjin LNG Terminal",
+   "unit": "G100002061200",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "MED",
+   "key": "T100000131061|OriginalPlannedStartYear>LatestPlannedStartYear",
+   "detail": "OriginalPlannedStartYear 2025 is after LatestPlannedStartYear 2023",
+   "terminal": "Porto Torres FSRU",
+   "unit": "G100002106100",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "MED",
+   "key": "T100001048294|OriginalPlannedStartYear>LatestPlannedStartYear",
+   "detail": "OriginalPlannedStartYear 2031 is after LatestPlannedStartYear 2030",
+   "terminal": "Petronas FLNG Terminal",
+   "unit": "G100001055425",
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130210|T100000130222",
+   "detail": "Annova LNG Terminal and Eos FLNG Terminal (United States): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Annova LNG Terminal",
+   "other": "Eos FLNG Terminal",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130210|T100000130659",
+   "detail": "Annova LNG Terminal and Barca LNG Terminal (United States): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Annova LNG Terminal",
+   "other": "Barca LNG Terminal",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130269|T100000130268",
+   "detail": "Kutubdia (Reliance) FSRU and Kutubdia LNG Terminal (Petronet) (Bangladesh): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Kutubdia (Reliance) FSRU",
+   "other": "Kutubdia LNG Terminal (Petronet)",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130350|T100000130352",
+   "detail": "Cedar FLNG Terminal and Douglas Channel LNG Terminal (Canada): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Cedar FLNG Terminal",
+   "other": "Douglas Channel LNG Terminal",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130350|T100000130370",
+   "detail": "Cedar FLNG Terminal and Triton LNG Export Terminal (Canada): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Cedar FLNG Terminal",
+   "other": "Triton LNG Export Terminal",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130352|T100000130370",
+   "detail": "Douglas Channel LNG Terminal and Triton LNG Export Terminal (Canada): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Douglas Channel LNG Terminal",
+   "other": "Triton LNG Export Terminal",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130355|T100000130360",
+   "detail": "Grassy Point LNG Terminal and NewTimes Energy LNG Terminal (Canada): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Grassy Point LNG Terminal",
+   "other": "NewTimes Energy LNG Terminal",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130396|T100000130403",
+   "detail": "Lianyungang LNG Terminal and Rudong LNG Terminal (GCL-Poly) (China): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Lianyungang LNG Terminal",
+   "other": "Rudong LNG Terminal (GCL-Poly)",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130396|T100000130956",
+   "detail": "Lianyungang LNG Terminal and Rudong LNG Terminal (Jiangsu Guoxin) (China): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Lianyungang LNG Terminal",
+   "other": "Rudong LNG Terminal (Jiangsu Guoxin)",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130398|T100001082863",
+   "detail": "Penglai LNG Terminal (Baota) and Penglai LNG Terminal (Huapeike) (China): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Penglai LNG Terminal (Baota)",
+   "other": "Penglai LNG Terminal (Huapeike)",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130403|T100000130956",
+   "detail": "Rudong LNG Terminal (GCL-Poly) and Rudong LNG Terminal (Jiangsu Guoxin) (China): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Rudong LNG Terminal (GCL-Poly)",
+   "other": "Rudong LNG Terminal (Jiangsu Guoxin)",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130441|T100000130439",
+   "detail": "Hazira FSRU and Hazira LNG Terminal (India): 0.0 km apart, same name stem \"hazira\"; no AssociatedTerminals link",
+   "terminal": "Hazira FSRU",
+   "other": "Hazira LNG Terminal",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130445|T100000130449",
+   "detail": "GAIL Kakinada FSRU and Krishna Godavari FSRU (India): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "GAIL Kakinada FSRU",
+   "other": "Krishna Godavari FSRU",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130445|T100000130801",
+   "detail": "GAIL Kakinada FSRU and H-Energy Kakinada LNG Terminal (India): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "GAIL Kakinada FSRU",
+   "other": "H-Energy Kakinada LNG Terminal",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130481|T100000130483",
+   "detail": "Himeji Joint LNG Terminal and Himeji LNG Terminal (Japan): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Himeji Joint LNG Terminal",
+   "other": "Himeji LNG Terminal",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130585|T100000130586",
+   "detail": "Kangan LNG Terminal and Persian NIOC LNG Terminal (Iran): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Kangan LNG Terminal",
+   "other": "Persian NIOC LNG Terminal",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130611|T100000130297",
+   "detail": "Engro FSRU 2 and Mashal LNG Terminal (Pakistan): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Engro FSRU 2",
+   "other": "Mashal LNG Terminal",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130637|T100000130851",
+   "detail": "Calhoun LNG Terminal and Port Lavaca FLNG Terminal (United States): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Calhoun LNG Terminal",
+   "other": "Port Lavaca FLNG Terminal",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130638|T100000130840",
+   "detail": "Bienville FSRU and Compass Port LNG Terminal (United States): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Bienville FSRU",
+   "other": "Compass Port LNG Terminal",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130645|T100000130642",
+   "detail": "Creole Trail LNG Terminal and Gulf Gateway Deepwater Port LNG Terminal (United States): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Creole Trail LNG Terminal",
+   "other": "Gulf Gateway Deepwater Port LNG Terminal",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130648|T100000130848",
+   "detail": "Long Beach LNG Terminal and Port Esperanza FSRU (United States): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Long Beach LNG Terminal",
+   "other": "Port Esperanza FSRU",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130659|T100000130222",
+   "detail": "Barca LNG Terminal and Eos FLNG Terminal (United States): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Barca LNG Terminal",
+   "other": "Eos FLNG Terminal",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130801|T100000130449",
+   "detail": "H-Energy Kakinada LNG Terminal and Krishna Godavari FSRU (India): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "H-Energy Kakinada LNG Terminal",
+   "other": "Krishna Godavari FSRU",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130884|T100000130886",
+   "detail": "Energas FSRU and GasPort FSRU 2 (Pakistan): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Energas FSRU",
+   "other": "GasPort FSRU 2",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130941|T100000130811",
+   "detail": "Caofeidian LNG Terminal (Beijing Energy) and Tangshan LNG Terminal (Xintian) (China): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Caofeidian LNG Terminal (Beijing Energy)",
+   "other": "Tangshan LNG Terminal (Xintian)",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130942|T100000130811",
+   "detail": "Caofeidian FSRU and Tangshan LNG Terminal (Xintian) (China): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Caofeidian FSRU",
+   "other": "Tangshan LNG Terminal (Xintian)",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130942|T100000130941",
+   "detail": "Caofeidian FSRU and Caofeidian LNG Terminal (Beijing Energy) (China): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Caofeidian FSRU",
+   "other": "Caofeidian LNG Terminal (Beijing Energy)",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000130947|T100000130792",
+   "detail": "Dongying FSRU and Dongying LNG Terminal (China): 0.0 km apart, same name stem \"dongying\"; no AssociatedTerminals link",
+   "terminal": "Dongying FSRU",
+   "other": "Dongying LNG Terminal",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100000131001|T100000131000",
+   "detail": "Jade Energy LNG Terminal and Wilhelmshaven NWO FSRU (Germany): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Jade Energy LNG Terminal",
+   "other": "Wilhelmshaven NWO FSRU",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "MED",
+   "key": "T100001085366|T100000130548",
+   "detail": "Pecém FSRU (Eneva) and Pecém FSRU (Petrobras) (Brazil): 0.0 km apart; no AssociatedTerminals link",
+   "terminal": "Pecém FSRU (Eneva)",
+   "other": "Pecém FSRU (Petrobras)",
+   "km": 0.0,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "project_fields",
+   "severity": "MED",
+   "key": "T100000130434|TempFacility",
+   "detail": "project-level TempFacility differs across unit-rows: ['interim facility', 'permanent replacement']",
+   "terminal": "Paldiski LNG Terminal",
+   "unit_rows": 1
+  },
+  {
+   "check": "project_fields",
+   "severity": "MED",
+   "key": "T100000130652|Defeated",
+   "detail": "project-level Defeated differs across unit-rows: ['', 'True']",
+   "terminal": "Oregon LNG Terminal",
+   "unit_rows": 1
+  },
+  {
+   "check": "project_fields",
+   "severity": "MED",
+   "key": "T100000131001|TempFacility",
+   "detail": "project-level TempFacility differs across unit-rows: ['', 'permanent replacement']",
+   "terminal": "Jade Energy LNG Terminal",
+   "unit_rows": 1
+  },
+  {
+   "check": "project_fields",
+   "severity": "MED",
+   "key": "T100000131141|TempFacility",
+   "detail": "project-level TempFacility differs across unit-rows: ['', 'permanent replacement']",
+   "terminal": "Mukran FSRU",
+   "unit_rows": 1
+  },
+  {
+   "check": "project_fields",
+   "severity": "MED",
+   "key": "T100001049377|TempFacility",
+   "detail": "project-level TempFacility differs across unit-rows: ['', 'interim facility']",
+   "terminal": "Puerto Brisa LNG Terminal",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130232|Unit \"Import Terminal\" - Facility Type",
+   "detail": "website validation: Unit \"Import Terminal\" - Facility Type: Find a source for the facility type on unit \"Import Terminal\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Lake Charles LNG Terminal",
+   "unit": "G100002023200",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130232|Unit \"Import Terminal\" - Owner 1",
+   "detail": "website validation: Unit \"Import Terminal\" - Owner 1: Find a source for the owner 1 on unit \"Import Terminal\" and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Lake Charles LNG Terminal",
+   "unit": "G100002023200",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130233|Associated Projects",
+   "detail": "website validation: Associated Projects: Find a source for the associated projects and stage it in AssociatedTerminals [ref] (ref edits merge, never replace).",
+   "terminal": "Louisiana LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130233|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Louisiana LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130233|Unit \"T1-T2\" - Capacity",
+   "detail": "website validation: Unit \"T1-T2\" - Capacity: Find a source for the capacity on unit \"T1-T2\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Louisiana LNG Terminal",
+   "unit": "G100002023301",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130236|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Point Comfort LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130236|Unit \"T1-T2\" - Capacity",
+   "detail": "website validation: Unit \"T1-T2\" - Capacity: Find a source for the capacity on unit \"T1-T2\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Point Comfort LNG Terminal",
+   "unit": "G100002023601",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130236|Unit \"T1-T2\" - Facility Type",
+   "detail": "website validation: Unit \"T1-T2\" - Facility Type: Find a source for the facility type on unit \"T1-T2\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Point Comfort LNG Terminal",
+   "unit": "G100002023601",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130236|Unit \"T1-T2\" - Status Timeline",
+   "detail": "website validation: Unit \"T1-T2\" - Status Timeline: Find a source for the status timeline on unit \"T1-T2\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Point Comfort LNG Terminal",
+   "unit": "G100002023601",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130241|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Strom LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130241|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Strom LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130241|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Strom LNG Terminal",
+   "unit": "G100002024101",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130241|Unit \"--\" - Facility Type",
+   "detail": "website validation: Unit \"--\" - Facility Type: Find a source for the facility type on unit \"--\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Strom LNG Terminal",
+   "unit": "G100002024101",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130336|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Newcastle FSRU",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130419|Unit \"Phase 1\" - Status Timeline",
+   "detail": "website validation: Unit \"Phase 1\" - Status Timeline: Find a source for the status timeline on unit \"Phase 1\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Zhangzhou LNG Terminal",
+   "unit": "G100002041900",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130421|Unit \"Phase 1\" - Cost",
+   "detail": "website validation: Unit \"Phase 1\" - Cost: Find a source for the cost on unit \"Phase 1\" and stage it in Cost [ref] (ref edits merge, never replace).",
+   "terminal": "Zhoushan LNG Terminal",
+   "unit": "G100002042100",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130434|Unit \"Phase 1 (FSRU)\" - Interim Facility",
+   "detail": "website validation: Unit \"Phase 1 (FSRU)\" - Interim Facility: Terminal is marked an interim facility with no planned closure. Research the planned retirement or replacement year and stage PlannedStopYear plus a planned stop timeline entry, or stage TempFacility = permanent replacement if the interim tag is wrong.",
+   "terminal": "Paldiski LNG Terminal",
+   "unit": "G100001099502",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130502|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Constanta LNG Terminal",
+   "unit": "G100002050200",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130593|Unit \"T4\" - Owner 1",
+   "detail": "website validation: Unit \"T4\" - Owner 1: Find a source for the owner 1 on unit \"T4\" and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Oman Qalhat LNG Terminal",
+   "unit": "G100002059306",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130601|Unit \"T2\" - Facility Type",
+   "detail": "website validation: Unit \"T2\" - Facility Type: Find a source for the facility type on unit \"T2\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Das Island LNG Terminal",
+   "unit": "G100002060102",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130613|Unit \"Phase 1 (Temporary FSRU)\" - Interim Facility",
+   "detail": "website validation: Unit \"Phase 1 (Temporary FSRU)\" - Interim Facility: Terminal is marked an interim facility with no planned closure. Research the planned retirement or replacement year and stage PlannedStopYear plus a planned stop timeline entry, or stage TempFacility = permanent replacement if the interim tag is wrong.",
+   "terminal": "Hsieh-Ho LNG Terminal",
+   "unit": "G100002061300",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130632|Unit \"--\" - Facility Type",
+   "detail": "website validation: Unit \"--\" - Facility Type: Find a source for the facility type on unit \"--\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Northeast Gateway LNG Terminal",
+   "unit": "G100002063200",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130636|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Main Pass Energy Hub FLNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130636|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Main Pass Energy Hub FLNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130636|Owner 2",
+   "detail": "website validation: Owner 2: Find a source for the owner 2 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Main Pass Energy Hub FLNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130636|Unit \"T1-T6\" - Capacity",
+   "detail": "website validation: Unit \"T1-T6\" - Capacity: Find a source for the capacity on unit \"T1-T6\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Main Pass Energy Hub FLNG Terminal",
+   "unit": "G100002063601",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130636|Unit \"T1-T6\" - Cost",
+   "detail": "website validation: Unit \"T1-T6\" - Cost: Find a source for the cost on unit \"T1-T6\" and stage it in Cost [ref] (ref edits merge, never replace).",
+   "terminal": "Main Pass Energy Hub FLNG Terminal",
+   "unit": "G100002063601",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130636|Unit \"T1-T6\" - Facility Type",
+   "detail": "website validation: Unit \"T1-T6\" - Facility Type: Find a source for the facility type on unit \"T1-T6\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Main Pass Energy Hub FLNG Terminal",
+   "unit": "G100002063601",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130638|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Bienville FSRU",
+   "unit": "G100002063800",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130641|Financing",
+   "detail": "website validation: Financing: Find a source for the financing and stage it in Financing [ref] (ref edits merge, never replace).",
+   "terminal": "Pointe LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130641|Fuel Source",
+   "detail": "website validation: Fuel Source: Find a source for the fuel source and stage it in Source [ref] (ref edits merge, never replace).",
+   "terminal": "Pointe LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130641|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Pointe LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130641|Unit \"T1-T3\" - Capacity",
+   "detail": "website validation: Unit \"T1-T3\" - Capacity: Find a source for the capacity on unit \"T1-T3\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Pointe LNG Terminal",
+   "unit": "G100002064101",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130641|Unit \"T1-T3\" - Cost",
+   "detail": "website validation: Unit \"T1-T3\" - Cost: Find a source for the cost on unit \"T1-T3\" and stage it in Cost [ref] (ref edits merge, never replace).",
+   "terminal": "Pointe LNG Terminal",
+   "unit": "G100002064101",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130641|Unit \"T1-T3\" - Status Timeline",
+   "detail": "website validation: Unit \"T1-T3\" - Status Timeline: Find a source for the status timeline on unit \"T1-T3\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Pointe LNG Terminal",
+   "unit": "G100002064101",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130643|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Weaver's Cove LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130643|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Weaver's Cove LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130643|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Weaver's Cove LNG Terminal",
+   "unit": "G100002064300",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130643|Unit \"--\" - Facility Type",
+   "detail": "website validation: Unit \"--\" - Facility Type: Find a source for the facility type on unit \"--\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Weaver's Cove LNG Terminal",
+   "unit": "G100002064300",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130643|Unit \"--\" - Status Timeline",
+   "detail": "website validation: Unit \"--\" - Status Timeline: Find a source for the status timeline on unit \"--\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Weaver's Cove LNG Terminal",
+   "unit": "G100002064300",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130647|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Port Pelican LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130647|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Port Pelican LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130647|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Port Pelican LNG Terminal",
+   "unit": "G100002064700",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130647|Unit \"--\" - Facility Type",
+   "detail": "website validation: Unit \"--\" - Facility Type: Find a source for the facility type on unit \"--\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Port Pelican LNG Terminal",
+   "unit": "G100002064700",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130647|Unit \"--\" - Status Timeline",
+   "detail": "website validation: Unit \"--\" - Status Timeline: Find a source for the status timeline on unit \"--\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Port Pelican LNG Terminal",
+   "unit": "G100002064700",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130648|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Long Beach LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130648|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Long Beach LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130648|Owner 2",
+   "detail": "website validation: Owner 2: Find a source for the owner 2 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Long Beach LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130648|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Long Beach LNG Terminal",
+   "unit": "G100002064800",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130648|Unit \"--\" - Facility Type",
+   "detail": "website validation: Unit \"--\" - Facility Type: Find a source for the facility type on unit \"--\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Long Beach LNG Terminal",
+   "unit": "G100002064800",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130648|Unit \"--\" - Status Timeline",
+   "detail": "website validation: Unit \"--\" - Status Timeline: Find a source for the status timeline on unit \"--\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Long Beach LNG Terminal",
+   "unit": "G100002064800",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130649|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Quoddy Bay LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130649|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Quoddy Bay LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130649|Unit \"--\" - Facility Type",
+   "detail": "website validation: Unit \"--\" - Facility Type: Find a source for the facility type on unit \"--\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Quoddy Bay LNG Terminal",
+   "unit": "G100002064900",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130649|Unit \"--\" - Status Timeline",
+   "detail": "website validation: Unit \"--\" - Status Timeline: Find a source for the status timeline on unit \"--\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Quoddy Bay LNG Terminal",
+   "unit": "G100002064900",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130651|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Sparrows Point LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130651|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Sparrows Point LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130651|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Sparrows Point LNG Terminal",
+   "unit": "G100002065100",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130651|Unit \"--\" - Facility Type",
+   "detail": "website validation: Unit \"--\" - Facility Type: Find a source for the facility type on unit \"--\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Sparrows Point LNG Terminal",
+   "unit": "G100002065100",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130651|Unit \"--\" - Status Timeline",
+   "detail": "website validation: Unit \"--\" - Status Timeline: Find a source for the status timeline on unit \"--\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Sparrows Point LNG Terminal",
+   "unit": "G100002065100",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130652|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Oregon LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130652|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Oregon LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130652|Unit \"Export Terminal (T1-T2)\" - Capacity",
+   "detail": "website validation: Unit \"Export Terminal (T1-T2)\" - Capacity: Find a source for the capacity on unit \"Export Terminal (T1-T2)\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Oregon LNG Terminal",
+   "unit": "G100002065201",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130652|Unit \"Export Terminal (T1-T2)\" - Facility Type",
+   "detail": "website validation: Unit \"Export Terminal (T1-T2)\" - Facility Type: Find a source for the facility type on unit \"Export Terminal (T1-T2)\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Oregon LNG Terminal",
+   "unit": "G100002065201",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130652|Unit \"Export Terminal (T1-T2)\" - Status Timeline",
+   "detail": "website validation: Unit \"Export Terminal (T1-T2)\" - Status Timeline: Find a source for the status timeline on unit \"Export Terminal (T1-T2)\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Oregon LNG Terminal",
+   "unit": "G100002065201",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130652|Unit \"Import Terminal\" - Capacity",
+   "detail": "website validation: Unit \"Import Terminal\" - Capacity: Find a source for the capacity on unit \"Import Terminal\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Oregon LNG Terminal",
+   "unit": "G100002065200",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130652|Unit \"Import Terminal\" - Facility Type",
+   "detail": "website validation: Unit \"Import Terminal\" - Facility Type: Find a source for the facility type on unit \"Import Terminal\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Oregon LNG Terminal",
+   "unit": "G100002065200",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130652|Unit \"Import Terminal\" - Status Timeline",
+   "detail": "website validation: Unit \"Import Terminal\" - Status Timeline: Find a source for the status timeline on unit \"Import Terminal\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Oregon LNG Terminal",
+   "unit": "G100002065200",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130653|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Safe Harbor Energy LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130653|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Safe Harbor Energy LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130653|Unit \"--\" - Facility Type",
+   "detail": "website validation: Unit \"--\" - Facility Type: Find a source for the facility type on unit \"--\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Safe Harbor Energy LNG Terminal",
+   "unit": "G100002065300",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130653|Unit \"--\" - Status Timeline",
+   "detail": "website validation: Unit \"--\" - Status Timeline: Find a source for the status timeline on unit \"--\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Safe Harbor Energy LNG Terminal",
+   "unit": "G100002065300",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130654|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Port Dolphin LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130654|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Port Dolphin LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130654|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Port Dolphin LNG Terminal",
+   "unit": "G100002065400",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130654|Unit \"--\" - Facility Type",
+   "detail": "website validation: Unit \"--\" - Facility Type: Find a source for the facility type on unit \"--\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Port Dolphin LNG Terminal",
+   "unit": "G100002065400",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130654|Unit \"--\" - Status Timeline",
+   "detail": "website validation: Unit \"--\" - Status Timeline: Find a source for the status timeline on unit \"--\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Port Dolphin LNG Terminal",
+   "unit": "G100002065400",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130655|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "OceanWay LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130655|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "OceanWay LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130655|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "OceanWay LNG Terminal",
+   "unit": "G100002065500",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130655|Unit \"--\" - Facility Type",
+   "detail": "website validation: Unit \"--\" - Facility Type: Find a source for the facility type on unit \"--\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "OceanWay LNG Terminal",
+   "unit": "G100002065500",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130655|Unit \"--\" - Status Timeline",
+   "detail": "website validation: Unit \"--\" - Status Timeline: Find a source for the status timeline on unit \"--\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "OceanWay LNG Terminal",
+   "unit": "G100002065500",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130658|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Liberty FSRU",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130658|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Liberty FSRU",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130658|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Liberty FSRU",
+   "unit": "G100002065800",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130658|Unit \"--\" - Facility Type",
+   "detail": "website validation: Unit \"--\" - Facility Type: Find a source for the facility type on unit \"--\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Liberty FSRU",
+   "unit": "G100002065800",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130658|Unit \"--\" - Status Timeline",
+   "detail": "website validation: Unit \"--\" - Status Timeline: Find a source for the status timeline on unit \"--\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Liberty FSRU",
+   "unit": "G100002065800",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130660|Fuel Source",
+   "detail": "website validation: Fuel Source: Find a source for the fuel source and stage it in Source [ref] (ref edits merge, never replace).",
+   "terminal": "New Fortress Wyalusing LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130660|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "New Fortress Wyalusing LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130660|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "New Fortress Wyalusing LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130660|Unit \"T1-T2\" - Capacity",
+   "detail": "website validation: Unit \"T1-T2\" - Capacity: Find a source for the capacity on unit \"T1-T2\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "New Fortress Wyalusing LNG Terminal",
+   "unit": "G100002066001",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130660|Unit \"T1-T2\" - Cost",
+   "detail": "website validation: Unit \"T1-T2\" - Cost: Find a source for the cost on unit \"T1-T2\" and stage it in Cost [ref] (ref edits merge, never replace).",
+   "terminal": "New Fortress Wyalusing LNG Terminal",
+   "unit": "G100002066001",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130660|Unit \"T1-T2\" - Facility Type",
+   "detail": "website validation: Unit \"T1-T2\" - Facility Type: Find a source for the facility type on unit \"T1-T2\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "New Fortress Wyalusing LNG Terminal",
+   "unit": "G100002066001",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130710|Fuel Source",
+   "detail": "website validation: Fuel Source: Find a source for the fuel source and stage it in Source [ref] (ref edits merge, never replace).",
+   "terminal": "Pinghu LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130726|Unit \"--\" - Status Timeline",
+   "detail": "website validation: Unit \"--\" - Status Timeline: Find a source for the status timeline on unit \"--\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Tjelbergodden LNG Terminal",
+   "unit": "G100002072601",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130734|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Sea Port Oil Terminal (SPOT)",
+   "unit": "G100002073400",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130735|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Harbor Island (Axis Midstream) Oil Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130735|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Harbor Island (Axis Midstream) Oil Terminal",
+   "unit": "G100002073500",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130735|Unit \"--\" - Facility Type",
+   "detail": "website validation: Unit \"--\" - Facility Type: Find a source for the facility type on unit \"--\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Harbor Island (Axis Midstream) Oil Terminal",
+   "unit": "G100002073500",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130735|Unit \"--\" - Status Timeline",
+   "detail": "website validation: Unit \"--\" - Status Timeline: Find a source for the status timeline on unit \"--\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Harbor Island (Axis Midstream) Oil Terminal",
+   "unit": "G100002073500",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130736|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Harbor Island (Lone Star) Oil Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130736|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Harbor Island (Lone Star) Oil Terminal",
+   "unit": "G100002073600",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130736|Unit \"--\" - Facility Type",
+   "detail": "website validation: Unit \"--\" - Facility Type: Find a source for the facility type on unit \"--\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Harbor Island (Lone Star) Oil Terminal",
+   "unit": "G100002073600",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130737|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Texas Crude Offshore Loading Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130737|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Texas Crude Offshore Loading Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130737|Owner 2",
+   "detail": "website validation: Owner 2: Find a source for the owner 2 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Texas Crude Offshore Loading Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130737|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Texas Crude Offshore Loading Terminal",
+   "unit": "G100002073700",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130737|Unit \"--\" - Facility Type",
+   "detail": "website validation: Unit \"--\" - Facility Type: Find a source for the facility type on unit \"--\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Texas Crude Offshore Loading Terminal",
+   "unit": "G100002073700",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130737|Unit \"--\" - Status Timeline",
+   "detail": "website validation: Unit \"--\" - Status Timeline: Find a source for the status timeline on unit \"--\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Texas Crude Offshore Loading Terminal",
+   "unit": "G100002073700",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130738|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Texas Gulf Terminals",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130738|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Texas Gulf Terminals",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130738|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Texas Gulf Terminals",
+   "unit": "G100002073800",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130738|Unit \"--\" - Facility Type",
+   "detail": "website validation: Unit \"--\" - Facility Type: Find a source for the facility type on unit \"--\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Texas Gulf Terminals",
+   "unit": "G100002073800",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130738|Unit \"--\" - Status Timeline",
+   "detail": "website validation: Unit \"--\" - Status Timeline: Find a source for the status timeline on unit \"--\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Texas Gulf Terminals",
+   "unit": "G100002073800",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130739|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Bluewater Texas (BWTX) Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130739|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Bluewater Texas (BWTX) Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130739|Unit \"Terminal 1\" - Capacity",
+   "detail": "website validation: Unit \"Terminal 1\" - Capacity: Find a source for the capacity on unit \"Terminal 1\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Bluewater Texas (BWTX) Terminal",
+   "unit": "G100002073901",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130739|Unit \"Terminal 1\" - Facility Type",
+   "detail": "website validation: Unit \"Terminal 1\" - Facility Type: Find a source for the facility type on unit \"Terminal 1\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Bluewater Texas (BWTX) Terminal",
+   "unit": "G100002073901",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130739|Unit \"Terminal 2\" - Capacity",
+   "detail": "website validation: Unit \"Terminal 2\" - Capacity: Find a source for the capacity on unit \"Terminal 2\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Bluewater Texas (BWTX) Terminal",
+   "unit": "G100002073902",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130739|Unit \"Terminal 2\" - Facility Type",
+   "detail": "website validation: Unit \"Terminal 2\" - Facility Type: Find a source for the facility type on unit \"Terminal 2\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Bluewater Texas (BWTX) Terminal",
+   "unit": "G100002073902",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130741|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Plaquemines Oil Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130741|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Plaquemines Oil Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130741|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Plaquemines Oil Terminal",
+   "unit": "G100002074100",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130741|Unit \"--\" - Facility Type",
+   "detail": "website validation: Unit \"--\" - Facility Type: Find a source for the facility type on unit \"--\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Plaquemines Oil Terminal",
+   "unit": "G100002074100",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130741|Unit \"--\" - Status Timeline",
+   "detail": "website validation: Unit \"--\" - Status Timeline: Find a source for the status timeline on unit \"--\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Plaquemines Oil Terminal",
+   "unit": "G100002074100",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130742|Unit \"--\" - Cost",
+   "detail": "website validation: Unit \"--\" - Cost: Find a source for the cost on unit \"--\" and stage it in Cost [ref] (ref edits merge, never replace).",
+   "terminal": "NOLA Oil Terminal",
+   "unit": "G100002074200",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130742|Unit \"--\" - Status Timeline",
+   "detail": "website validation: Unit \"--\" - Status Timeline: Find a source for the status timeline on unit \"--\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "NOLA Oil Terminal",
+   "unit": "G100002074200",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130744|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Louisiana Offshore Oil Port",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130744|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Louisiana Offshore Oil Port",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130744|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Louisiana Offshore Oil Port",
+   "unit": "G100002074400",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130744|Unit \"--\" - Facility Type",
+   "detail": "website validation: Unit \"--\" - Facility Type: Find a source for the facility type on unit \"--\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Louisiana Offshore Oil Port",
+   "unit": "G100002074400",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130744|Unit \"--\" - Status Timeline",
+   "detail": "website validation: Unit \"--\" - Status Timeline: Find a source for the status timeline on unit \"--\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Louisiana Offshore Oil Port",
+   "unit": "G100002074400",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130817|Unit \"North Field West  (T7-8)\" - Owner 1",
+   "detail": "website validation: Unit \"North Field West  (T7-8)\" - Owner 1: Find a source for the owner 1 on unit \"North Field West  (T7-8)\" and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Qatar North Field LNG Terminal",
+   "unit": "G100002081707",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130843|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Vista Del Sol LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130843|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Vista Del Sol LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130843|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Vista Del Sol LNG Terminal",
+   "unit": "G100002084300",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130843|Unit \"--\" - Facility Type",
+   "detail": "website validation: Unit \"--\" - Facility Type: Find a source for the facility type on unit \"--\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Vista Del Sol LNG Terminal",
+   "unit": "G100002084300",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130843|Unit \"--\" - Status Timeline",
+   "detail": "website validation: Unit \"--\" - Status Timeline: Find a source for the status timeline on unit \"--\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Vista Del Sol LNG Terminal",
+   "unit": "G100002084300",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130847|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Oxnard LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130847|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Oxnard LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130847|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Oxnard LNG Terminal",
+   "unit": "G100002084700",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130847|Unit \"--\" - Facility Type",
+   "detail": "website validation: Unit \"--\" - Facility Type: Find a source for the facility type on unit \"--\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Oxnard LNG Terminal",
+   "unit": "G100002084700",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130847|Unit \"--\" - Status Timeline",
+   "detail": "website validation: Unit \"--\" - Status Timeline: Find a source for the status timeline on unit \"--\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Oxnard LNG Terminal",
+   "unit": "G100002084700",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130848|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Port Esperanza FSRU",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130848|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Port Esperanza FSRU",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130848|Unit \"--\" - Facility Type",
+   "detail": "website validation: Unit \"--\" - Facility Type: Find a source for the facility type on unit \"--\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Port Esperanza FSRU",
+   "unit": "G100002084800",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130849|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "South Texas LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130849|Unit \"T1-T2\" - Capacity",
+   "detail": "website validation: Unit \"T1-T2\" - Capacity: Find a source for the capacity on unit \"T1-T2\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "South Texas LNG Terminal",
+   "unit": "G100002084901",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130851|Location",
+   "detail": "website validation: Location: Find a source for the location and stage it in Location [ref] (ref edits merge, never replace).",
+   "terminal": "Port Lavaca FLNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130851|Owner 1",
+   "detail": "website validation: Owner 1: Find a source for the owner 1 and stage it in Owner [ref] (ref edits merge, never replace).",
+   "terminal": "Port Lavaca FLNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130851|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Port Lavaca FLNG Terminal",
+   "unit": "G100002085101",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130851|Unit \"--\" - Facility Type",
+   "detail": "website validation: Unit \"--\" - Facility Type: Find a source for the facility type on unit \"--\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Port Lavaca FLNG Terminal",
+   "unit": "G100002085101",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130851|Unit \"--\" - Status Timeline",
+   "detail": "website validation: Unit \"--\" - Status Timeline: Find a source for the status timeline on unit \"--\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Port Lavaca FLNG Terminal",
+   "unit": "G100002085101",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000130994|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Texas GulfLink Deepwater Port",
+   "unit": "G100002099401",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000131002|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "New Fortress Grand Isle FLNG Terminal",
+   "unit": "G100002100201",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000131002|Unit \"--\" - Cost",
+   "detail": "website validation: Unit \"--\" - Cost: Find a source for the cost on unit \"--\" and stage it in Cost [ref] (ref edits merge, never replace).",
+   "terminal": "New Fortress Grand Isle FLNG Terminal",
+   "unit": "G100002100201",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000131002|Unit \"--\" - Status Timeline",
+   "detail": "website validation: Unit \"--\" - Status Timeline: Find a source for the status timeline on unit \"--\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "New Fortress Grand Isle FLNG Terminal",
+   "unit": "G100002100201",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000131013|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Jupiter Offshore Loading Terminal (JOLT)",
+   "unit": "G100002101301",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000131013|Unit \"--\" - Facility Type",
+   "detail": "website validation: Unit \"--\" - Facility Type: Find a source for the facility type on unit \"--\" and stage it in FacilityType [ref] (ref edits merge, never replace).",
+   "terminal": "Jupiter Offshore Loading Terminal (JOLT)",
+   "unit": "G100002101301",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000131105|Pipeline",
+   "detail": "website validation: Pipeline: Find a source for the pipeline and stage it in Pipelines [ref] (ref edits merge, never replace).",
+   "terminal": "Ruwais LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000131130|Unit \"--\" - Capacity",
+   "detail": "website validation: Unit \"--\" - Capacity: Find a source for the capacity on unit \"--\" and stage it in Capacity [ref] (ref edits merge, never replace).",
+   "terminal": "Nopetro LNG Terminal",
+   "unit": "G100002113001",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000131130|Unit \"--\" - Cost",
+   "detail": "website validation: Unit \"--\" - Cost: Find a source for the cost on unit \"--\" and stage it in Cost [ref] (ref edits merge, never replace).",
+   "terminal": "Nopetro LNG Terminal",
+   "unit": "G100002113001",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100000131130|Unit \"--\" - Status Timeline",
+   "detail": "website validation: Unit \"--\" - Status Timeline: Find a source for the status timeline on unit \"--\" and stage it in Status [ref] (ref edits merge, never replace).",
+   "terminal": "Nopetro LNG Terminal",
+   "unit": "G100002113001",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100001048053|Unit \"--\" - Interim Facility",
+   "detail": "website validation: Unit \"--\" - Interim Facility: Terminal is marked an interim facility with no planned closure. Research the planned retirement or replacement year and stage PlannedStopYear plus a planned stop timeline entry, or stage TempFacility = permanent replacement if the interim tag is wrong.",
+   "terminal": "Strategic Gas Emergency Reserve (SGER) FSRU",
+   "unit": "G100001054972",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "MED",
+   "key": "T100001049377|Unit \"Phase 1\" - Interim Facility",
+   "detail": "website validation: Unit \"Phase 1\" - Interim Facility: Terminal is marked an interim facility with no planned closure. Research the planned retirement or replacement year and stage PlannedStopYear plus a planned stop timeline entry, or stage TempFacility = permanent replacement if the interim tag is wrong.",
+   "terminal": "Puerto Brisa LNG Terminal",
+   "unit": "G100001056985",
+   "unit_rows": 1
+  },
+  {
+   "check": "value_units",
+   "severity": "MED",
+   "key": "T100000130421|CostYear",
+   "detail": "Cost 5850000000.00 has no CostYear; the USD/EUR conversion is undated",
+   "terminal": "Zhoushan LNG Terminal",
+   "unit": "G100002042100",
+   "unit_rows": 1
+  },
+  {
+   "check": "value_units",
+   "severity": "MED",
+   "key": "T100000130492|CostYear",
+   "detail": "Cost 800000000.00 has no CostYear; the USD/EUR conversion is undated",
+   "terminal": "Gate LNG Terminal",
+   "unit": "G100002049200",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130228|ShelvedYear",
+   "detail": "status proposed but ShelvedYear = 2022 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Gulf LNG Terminal",
+   "unit": "G100002022801",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130235|CancelledYear",
+   "detail": "status proposed but CancelledYear = 2018 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Monkey Island LNG Terminal",
+   "unit": "G100002023501",
+   "unit_rows": 2
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130235|ShelvedYear",
+   "detail": "status proposed but ShelvedYear = 2016 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Monkey Island LNG Terminal",
+   "unit": "G100002023501",
+   "unit_rows": 2
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130235|StopYear",
+   "detail": "status proposed but StopYear = 2018 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Monkey Island LNG Terminal",
+   "unit": "G100002023501",
+   "unit_rows": 2
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130257|ShelvedYear",
+   "detail": "status construction but ShelvedYear = 2021 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Mozambique LNG Terminal",
+   "unit": "G100002025701",
+   "unit_rows": 2
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130262|CancelledYear",
+   "detail": "status proposed but CancelledYear = 2017 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Olokola LNG Terminal",
+   "unit": "G100002026201",
+   "unit_rows": 2
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130262|ShelvedYear",
+   "detail": "status proposed but ShelvedYear = 2015 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Olokola LNG Terminal",
+   "unit": "G100002026201",
+   "unit_rows": 2
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130262|StopYear",
+   "detail": "status proposed but StopYear = 2017 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Olokola LNG Terminal",
+   "unit": "G100002026201",
+   "unit_rows": 2
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130331|ShelvedYear",
+   "detail": "status proposed but ShelvedYear = 2023 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Darwin LNG Terminal",
+   "unit": "G100002033102",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130436|CancelledYear",
+   "detail": "status proposed but CancelledYear = 2021 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Tallinn LNG Terminal",
+   "unit": "G100002043600",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130436|ShelvedYear",
+   "detail": "status proposed but ShelvedYear = 2019 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Tallinn LNG Terminal",
+   "unit": "G100002043600",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130436|StopYear",
+   "detail": "status proposed but StopYear = 2021 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Tallinn LNG Terminal",
+   "unit": "G100002043600",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130558|ShelvedYear",
+   "detail": "status proposed but ShelvedYear = 2022 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Penco Lirquén FSRU",
+   "unit": "G100002055800",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130577|CancelledYear",
+   "detail": "status proposed but CancelledYear = 2018 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Aguirre GasPort FSRU",
+   "unit": "G100002057700",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130577|StopYear",
+   "detail": "status proposed but StopYear = 2018 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Aguirre GasPort FSRU",
+   "unit": "G100002057700",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130601|CancelledYear",
+   "detail": "status proposed but CancelledYear = 2024 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Das Island LNG Terminal",
+   "unit": "G100001054113",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130601|StopYear",
+   "detail": "status proposed but StopYear = 2024 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Das Island LNG Terminal",
+   "unit": "G100001054113",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130722|CancelledYear",
+   "detail": "status proposed but CancelledYear = 2021 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Rostock LNG Terminal",
+   "unit": "G100002072200",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130722|StopYear",
+   "detail": "status proposed but StopYear = 2021 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Rostock LNG Terminal",
+   "unit": "G100002072200",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130731|ShelvedYear",
+   "detail": "status proposed but ShelvedYear = 2023 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Polish Baltic Sea Coast FSRU",
+   "unit": "G100002073101",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130835|CancelledYear",
+   "detail": "status proposed but CancelledYear = 2025 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Ivory Coast FSRU",
+   "unit": "G100002083500",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130835|StopYear",
+   "detail": "status proposed but StopYear = 2025 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Ivory Coast FSRU",
+   "unit": "G100002083500",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130855|ShelvedYear",
+   "detail": "status proposed but ShelvedYear = 2024 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Predator FSRU",
+   "unit": "G100002085500",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130886|ShelvedYear",
+   "detail": "status proposed but ShelvedYear = 2022 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "GasPort FSRU 2",
+   "unit": "G100002088600",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130890|ShelvedYear",
+   "detail": "status construction but ShelvedYear = 2023 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Singapore FSRU",
+   "unit": "G100002089000",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000130901|ShelvedYear",
+   "detail": "status proposed but ShelvedYear = 2023 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Ca Na LNG Terminal",
+   "unit": "G100002090100",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000131051|CancelledYear",
+   "detail": "status proposed but CancelledYear = 2024 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Summit Matarbari FSRU",
+   "unit": "G100002105100",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000131051|StopYear",
+   "detail": "status proposed but StopYear = 2024 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Summit Matarbari FSRU",
+   "unit": "G100002105100",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000131060|CancelledYear",
+   "detail": "status proposed but CancelledYear = 2023 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Vung Ang LNG Terminal",
+   "unit": "G100002106000",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000131060|StopYear",
+   "detail": "status proposed but StopYear = 2023 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Vung Ang LNG Terminal",
+   "unit": "G100002106000",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000131061|ShelvedYear",
+   "detail": "status proposed but ShelvedYear = 2025 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Porto Torres FSRU",
+   "unit": "G100002106100",
+   "unit_rows": 1
+  },
+  {
+   "check": "chronology",
+   "severity": "LOW",
+   "key": "T100000131117|ShelvedYear",
+   "detail": "status construction but ShelvedYear = 2024 is set (a revived project keeps its shelved/cancelled history; confirm the status is current)",
+   "terminal": "Clifton Pier LNG Terminal",
+   "unit": "G100002111700",
+   "unit_rows": 1
+  },
+  {
+   "check": "coordinates",
+   "severity": "LOW",
+   "key": "T100000130823|Latitude",
+   "detail": "no coordinates (status cancelled)",
+   "terminal": "New Fortress Angola LNG Terminal",
+   "unit": "G100002082300",
+   "unit_rows": 1
+  },
+  {
+   "check": "coordinates",
+   "severity": "LOW",
+   "key": "T100000130889|Latitude",
+   "detail": "no coordinates (status cancelled)",
+   "terminal": "Singapore Offshore LNG Terminal",
+   "unit": "G100002088900",
+   "unit_rows": 1
+  },
+  {
+   "check": "coordinates",
+   "severity": "LOW",
+   "key": "T100001061234|Latitude",
+   "detail": "no coordinates (status proposed)",
+   "terminal": "AGP LNG Terminal",
+   "unit": "G100001070149",
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130265|T100001048121",
+   "detail": "Coega FSRU and Ngqura LNG Terminal (South Africa): 0.8 km apart; no AssociatedTerminals link",
+   "terminal": "Coega FSRU",
+   "other": "Ngqura LNG Terminal",
+   "km": 0.83,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130292|T100000130293",
+   "detail": "MLNG Dua LNG Terminal and MLNG T9 LNG Terminal (Malaysia): 1.0 km apart; no AssociatedTerminals link",
+   "terminal": "MLNG Dua LNG Terminal",
+   "other": "MLNG T9 LNG Terminal",
+   "km": 0.99,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130292|T100000130294",
+   "detail": "MLNG Dua LNG Terminal and MLNG Satu LNG Terminal (Malaysia): 0.4 km apart; no AssociatedTerminals link",
+   "terminal": "MLNG Dua LNG Terminal",
+   "other": "MLNG Satu LNG Terminal",
+   "km": 0.37,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130293|T100000130295",
+   "detail": "MLNG T9 LNG Terminal and MLNG Tiga LNG Terminal (Malaysia): 0.1 km apart; no AssociatedTerminals link",
+   "terminal": "MLNG T9 LNG Terminal",
+   "other": "MLNG Tiga LNG Terminal",
+   "km": 0.07,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130294|T100000130293",
+   "detail": "MLNG Satu LNG Terminal and MLNG T9 LNG Terminal (Malaysia): 0.9 km apart; no AssociatedTerminals link",
+   "terminal": "MLNG Satu LNG Terminal",
+   "other": "MLNG T9 LNG Terminal",
+   "km": 0.87,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130294|T100000130295",
+   "detail": "MLNG Satu LNG Terminal and MLNG Tiga LNG Terminal (Malaysia): 0.9 km apart; no AssociatedTerminals link",
+   "terminal": "MLNG Satu LNG Terminal",
+   "other": "MLNG Tiga LNG Terminal",
+   "km": 0.93,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130299|T100000130886",
+   "detail": "GasPort FSRU and GasPort FSRU 2 (Pakistan): 4.8 km apart, same name stem \"gasport\"; no AssociatedTerminals link",
+   "terminal": "GasPort FSRU",
+   "other": "GasPort FSRU 2",
+   "km": 4.76,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130321|T100000130322",
+   "detail": "Map Ta Phut LNG Terminal 1 and Map Ta Phut LNG Terminal 2 (Thailand): 5.5 km apart, same name stem \"map ta phut\"; no AssociatedTerminals link",
+   "terminal": "Map Ta Phut LNG Terminal 1",
+   "other": "Map Ta Phut LNG Terminal 2",
+   "km": 5.46,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130321|T100000130894",
+   "detail": "Map Ta Phut LNG Terminal 1 and Map Ta Phut LNG Terminal 3 (Thailand): 2.6 km apart, same name stem \"map ta phut\"; no AssociatedTerminals link",
+   "terminal": "Map Ta Phut LNG Terminal 1",
+   "other": "Map Ta Phut LNG Terminal 3",
+   "km": 2.55,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130322|T100000130894",
+   "detail": "Map Ta Phut LNG Terminal 2 and Map Ta Phut LNG Terminal 3 (Thailand): 3.0 km apart, same name stem \"map ta phut\"; no AssociatedTerminals link",
+   "terminal": "Map Ta Phut LNG Terminal 2",
+   "other": "Map Ta Phut LNG Terminal 3",
+   "km": 2.98,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130324|T100000130323",
+   "detail": "Cai Mep LNG Terminal and Thi Vai LNG Terminal (Vietnam): 1.0 km apart; no AssociatedTerminals link",
+   "terminal": "Cai Mep LNG Terminal",
+   "other": "Thi Vai LNG Terminal",
+   "km": 0.96,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130377|T100000130943",
+   "detail": "Chaozhou LNG Terminal (Huafeng) and Chaozhou LNG Terminal (Huaying) (China): 0.9 km apart; no AssociatedTerminals link",
+   "terminal": "Chaozhou LNG Terminal (Huafeng)",
+   "other": "Chaozhou LNG Terminal (Huaying)",
+   "km": 0.93,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130396|T100000131109",
+   "detail": "Lianyungang LNG Terminal and Rudong LNG Terminal (China Resources) (China): 0.6 km apart; no AssociatedTerminals link",
+   "terminal": "Lianyungang LNG Terminal",
+   "other": "Rudong LNG Terminal (China Resources)",
+   "km": 0.63,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130409|T100000130811",
+   "detail": "Tangshan LNG Terminal (PetroChina) and Tangshan LNG Terminal (Xintian) (China): 1.0 km apart; no AssociatedTerminals link",
+   "terminal": "Tangshan LNG Terminal (PetroChina)",
+   "other": "Tangshan LNG Terminal (Xintian)",
+   "km": 0.95,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130432|T100001048370",
+   "detail": "Cyprus FSRU and Cyprus LNG Terminal (Cyprus): 2.2 km apart, same name stem \"cyprus\"; already cross-linked in AssociatedTerminals",
+   "terminal": "Cyprus FSRU",
+   "other": "Cyprus LNG Terminal",
+   "km": 2.24,
+   "cross_linked": true,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130451|T100000131054",
+   "detail": "BPCL Mangalore LNG Terminal and LNG Alliance Mangalore FSRU (India): 0.9 km apart; no AssociatedTerminals link",
+   "terminal": "BPCL Mangalore LNG Terminal",
+   "other": "LNG Alliance Mangalore FSRU",
+   "km": 0.89,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130459|T100000130461",
+   "detail": "Chita Kyodo LNG Terminal and Chita LNG Terminal (Japan): 0.4 km apart; already cross-linked in AssociatedTerminals",
+   "terminal": "Chita Kyodo LNG Terminal",
+   "other": "Chita LNG Terminal",
+   "km": 0.43,
+   "cross_linked": true,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130459|T100000130463",
+   "detail": "Chita Kyodo LNG Terminal and Chita Midorihama LNG Terminal (Japan): 0.6 km apart; already cross-linked in AssociatedTerminals",
+   "terminal": "Chita Kyodo LNG Terminal",
+   "other": "Chita Midorihama LNG Terminal",
+   "km": 0.56,
+   "cross_linked": true,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130460|T100000131084",
+   "detail": "Brunsbüttel FSRU and Brunsbüttel LNG Terminal (Germany): 2.0 km apart, same name stem \"brunsb ttel\"; already cross-linked in AssociatedTerminals",
+   "terminal": "Brunsbüttel FSRU",
+   "other": "Brunsbüttel LNG Terminal",
+   "km": 1.98,
+   "cross_linked": true,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130461|T100000130463",
+   "detail": "Chita LNG Terminal and Chita Midorihama LNG Terminal (Japan): 1.0 km apart; already cross-linked in AssociatedTerminals",
+   "terminal": "Chita LNG Terminal",
+   "other": "Chita Midorihama LNG Terminal",
+   "km": 0.95,
+   "cross_linked": true,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130479|T100000130507",
+   "detail": "Higashi Ohgishima LNG Terminal and Ohgishima LNG Terminal (Japan): 0.5 km apart; no AssociatedTerminals link",
+   "terminal": "Higashi Ohgishima LNG Terminal",
+   "other": "Ohgishima LNG Terminal",
+   "km": 0.52,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130489|T100000130505",
+   "detail": "Joetsu LNG Terminal and Naoetsu LNG Terminal (Japan): 0.4 km apart; already cross-linked in AssociatedTerminals",
+   "terminal": "Joetsu LNG Terminal",
+   "other": "Naoetsu LNG Terminal",
+   "km": 0.41,
+   "cross_linked": true,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130515|T100000130517",
+   "detail": "Senboku 1 LNG Terminal and Senboku 2 LNG Terminal (Japan): 2.8 km apart, same name stem \"senboku\"; already cross-linked in AssociatedTerminals",
+   "terminal": "Senboku 1 LNG Terminal",
+   "other": "Senboku 2 LNG Terminal",
+   "km": 2.82,
+   "cross_linked": true,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130538|T100000131177",
+   "detail": "Bahia Blanca GasPort FSRU and TGS Puerto Galván LNG Terminal (Argentina): 1.0 km apart; no AssociatedTerminals link",
+   "terminal": "Bahia Blanca GasPort FSRU",
+   "other": "TGS Puerto Galván LNG Terminal",
+   "km": 0.95,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130538|T100000131182",
+   "detail": "Bahia Blanca GasPort FSRU and Bahía Blanca FLNG Terminal (Argentina): 0.0 km apart; already cross-linked in AssociatedTerminals",
+   "terminal": "Bahia Blanca GasPort FSRU",
+   "other": "Bahía Blanca FLNG Terminal",
+   "km": 0.0,
+   "cross_linked": true,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130591|T100001048176",
+   "detail": "Aqaba Jordan FSRU and Sheikh Sabah LNG Terminal (Jordan): 0.4 km apart; no AssociatedTerminals link",
+   "terminal": "Aqaba Jordan FSRU",
+   "other": "Sheikh Sabah LNG Terminal",
+   "km": 0.36,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130604|T100000131105",
+   "detail": "Ruwais FSRU and Ruwais LNG Terminal (United Arab Emirates): 8.9 km apart, same name stem \"ruwais\"; no AssociatedTerminals link",
+   "terminal": "Ruwais FSRU",
+   "other": "Ruwais LNG Terminal",
+   "km": 8.91,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130610|T100000130706",
+   "detail": "FGEN Batangas LNG Terminal and Tanglawan LNG Terminal (Philippines): 0.4 km apart; no AssociatedTerminals link",
+   "terminal": "FGEN Batangas LNG Terminal",
+   "other": "Tanglawan LNG Terminal",
+   "km": 0.36,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130611|T100000130886",
+   "detail": "Engro FSRU 2 and GasPort FSRU 2 (Pakistan): 0.4 km apart; no AssociatedTerminals link",
+   "terminal": "Engro FSRU 2",
+   "other": "GasPort FSRU 2",
+   "km": 0.37,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130611|T100000131078",
+   "detail": "Engro FSRU 2 and GEIL FSRU (Pakistan): 0.4 km apart; no AssociatedTerminals link",
+   "terminal": "Engro FSRU 2",
+   "other": "GEIL FSRU",
+   "km": 0.36,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130614|T100001082545",
+   "detail": "RPGC Matarbari LNG Terminal and Summit Matarbari LNG Terminal (Bangladesh): 0.7 km apart; no AssociatedTerminals link",
+   "terminal": "RPGC Matarbari LNG Terminal",
+   "other": "Summit Matarbari LNG Terminal",
+   "km": 0.67,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130668|T100000130246",
+   "detail": "Benin FSRU and Cotonou FSRU (Benin): 0.7 km apart; no AssociatedTerminals link",
+   "terminal": "Benin FSRU",
+   "other": "Cotonou FSRU",
+   "km": 0.69,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130674|T100000130717",
+   "detail": "PEMEX LNG Terminal and Salina Cruz LNG Terminal (CFE) (Mexico): 0.8 km apart; no AssociatedTerminals link",
+   "terminal": "PEMEX LNG Terminal",
+   "other": "Salina Cruz LNG Terminal (CFE)",
+   "km": 0.79,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130724|T100001084124",
+   "detail": "HIGAS LNG Terminal and Oristano FSRU (Italy): 0.2 km apart; already cross-linked in AssociatedTerminals",
+   "terminal": "HIGAS LNG Terminal",
+   "other": "Oristano FSRU",
+   "km": 0.19,
+   "cross_linked": true,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130804|T100000130533",
+   "detail": "Yokkaichi LNG Center and Yokkaichi Works LNG Terminal (Japan): 0.1 km apart; no AssociatedTerminals link",
+   "terminal": "Yokkaichi LNG Center",
+   "other": "Yokkaichi Works LNG Terminal",
+   "km": 0.1,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130862|T100000131087",
+   "detail": "Payra FSRU and Payra LNG Terminal (Bangladesh): 2.8 km apart, same name stem \"payra\"; no AssociatedTerminals link",
+   "terminal": "Payra FSRU",
+   "other": "Payra LNG Terminal",
+   "km": 2.83,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130870|T100000131085",
+   "detail": "Australasia Probolinggo FSRU and Woodside Probolinggo LNG Terminal (Indonesia): 0.3 km apart; no AssociatedTerminals link",
+   "terminal": "Australasia Probolinggo FSRU",
+   "other": "Woodside Probolinggo LNG Terminal",
+   "km": 0.33,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130884|T100000130297",
+   "detail": "Energas FSRU and Mashal LNG Terminal (Pakistan): 0.4 km apart; no AssociatedTerminals link",
+   "terminal": "Energas FSRU",
+   "other": "Mashal LNG Terminal",
+   "km": 0.37,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130884|T100000130611",
+   "detail": "Energas FSRU and Engro FSRU 2 (Pakistan): 0.4 km apart; no AssociatedTerminals link",
+   "terminal": "Energas FSRU",
+   "other": "Engro FSRU 2",
+   "km": 0.37,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130884|T100000131078",
+   "detail": "Energas FSRU and GEIL FSRU (Pakistan): 0.7 km apart; no AssociatedTerminals link",
+   "terminal": "Energas FSRU",
+   "other": "GEIL FSRU",
+   "km": 0.68,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130886|T100000130297",
+   "detail": "GasPort FSRU 2 and Mashal LNG Terminal (Pakistan): 0.4 km apart; no AssociatedTerminals link",
+   "terminal": "GasPort FSRU 2",
+   "other": "Mashal LNG Terminal",
+   "km": 0.37,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130890|T100000130309",
+   "detail": "Singapore FSRU and Singapore LNG Terminal (Singapore): 4.0 km apart, same name stem \"singapore\"; no AssociatedTerminals link",
+   "terminal": "Singapore FSRU",
+   "other": "Singapore LNG Terminal",
+   "km": 3.99,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130902|T100001049935",
+   "detail": "Chan May LNG Terminal and Stavian Chan May LNG Terminal (Vietnam): 0.6 km apart; no AssociatedTerminals link",
+   "terminal": "Chan May LNG Terminal",
+   "other": "Stavian Chan May LNG Terminal",
+   "km": 0.61,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130918|T100000130520",
+   "detail": "Arctic LNG 1 Terminal and Arctic LNG 2 Terminal (Russia): 12.6 km apart, same name stem \"arctic\"; already cross-linked in AssociatedTerminals",
+   "terminal": "Arctic LNG 1 Terminal",
+   "other": "Arctic LNG 2 Terminal",
+   "km": 12.59,
+   "cross_linked": true,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130921|T100000130518",
+   "detail": "Obsky LNG Terminal and Yamal LNG Terminal (Russia): 0.0 km apart; already cross-linked in AssociatedTerminals",
+   "terminal": "Obsky LNG Terminal",
+   "other": "Yamal LNG Terminal",
+   "km": 0.0,
+   "cross_linked": true,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130924|T100001084613",
+   "detail": "Port of Vlora FSRU and Port of Vlora FSRU 2 (Albania): 0.1 km apart, same name stem \"vlora\"; already cross-linked in AssociatedTerminals",
+   "terminal": "Port of Vlora FSRU",
+   "other": "Port of Vlora FSRU 2",
+   "km": 0.05,
+   "cross_linked": true,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130941|T100000130409",
+   "detail": "Caofeidian LNG Terminal (Beijing Energy) and Tangshan LNG Terminal (PetroChina) (China): 1.0 km apart; no AssociatedTerminals link",
+   "terminal": "Caofeidian LNG Terminal (Beijing Energy)",
+   "other": "Tangshan LNG Terminal (PetroChina)",
+   "km": 0.95,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130942|T100000130409",
+   "detail": "Caofeidian FSRU and Tangshan LNG Terminal (PetroChina) (China): 1.0 km apart; no AssociatedTerminals link",
+   "terminal": "Caofeidian FSRU",
+   "other": "Tangshan LNG Terminal (PetroChina)",
+   "km": 0.95,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000130960|T100000130679",
+   "detail": "Andes Energy LNG Terminal and Regasificadora del Pacífico LNG Terminal (Colombia): 0.9 km apart; no AssociatedTerminals link",
+   "terminal": "Andes Energy LNG Terminal",
+   "other": "Regasificadora del Pacífico LNG Terminal",
+   "km": 0.86,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000131012|T100000130610",
+   "detail": "FGEN Batangas FSRU and FGEN Batangas LNG Terminal (Philippines): 0.0 km apart, same name stem \"fgen batangas\"; already cross-linked in AssociatedTerminals",
+   "terminal": "FGEN Batangas FSRU",
+   "other": "FGEN Batangas LNG Terminal",
+   "km": 0.0,
+   "cross_linked": true,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000131012|T100000130706",
+   "detail": "FGEN Batangas FSRU and Tanglawan LNG Terminal (Philippines): 0.4 km apart; no AssociatedTerminals link",
+   "terminal": "FGEN Batangas FSRU",
+   "other": "Tanglawan LNG Terminal",
+   "km": 0.36,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000131049|T100000131092",
+   "detail": "Karmol Dakar FSRU and Yakaar-Teranga LNG Hub (Senegal): 0.6 km apart; no AssociatedTerminals link",
+   "terminal": "Karmol Dakar FSRU",
+   "other": "Yakaar-Teranga LNG Hub",
+   "km": 0.62,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000131051|T100001082545",
+   "detail": "Summit Matarbari FSRU and Summit Matarbari LNG Terminal (Bangladesh): 7.2 km apart, same name stem \"summit matarbari\"; no AssociatedTerminals link",
+   "terminal": "Summit Matarbari FSRU",
+   "other": "Summit Matarbari LNG Terminal",
+   "km": 7.2,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000131078|T100000130297",
+   "detail": "GEIL FSRU and Mashal LNG Terminal (Pakistan): 0.4 km apart; no AssociatedTerminals link",
+   "terminal": "GEIL FSRU",
+   "other": "Mashal LNG Terminal",
+   "km": 0.36,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000131078|T100000130886",
+   "detail": "GEIL FSRU and GasPort FSRU 2 (Pakistan): 0.7 km apart; no AssociatedTerminals link",
+   "terminal": "GEIL FSRU",
+   "other": "GasPort FSRU 2",
+   "km": 0.68,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000131086|T100000130721",
+   "detail": "Stade FSRU and Stade LNG Terminal (Germany): 0.8 km apart, same name stem \"stade\"; already cross-linked in AssociatedTerminals",
+   "terminal": "Stade FSRU",
+   "other": "Stade LNG Terminal",
+   "km": 0.8,
+   "cross_linked": true,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000131095|T100000130683",
+   "detail": "Ravenna FSRU and Ravenna LNG Terminal (Italy): 10.8 km apart, same name stem \"ravenna\"; no AssociatedTerminals link",
+   "terminal": "Ravenna FSRU",
+   "other": "Ravenna LNG Terminal",
+   "km": 10.78,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000131109|T100000130392",
+   "detail": "Rudong LNG Terminal (China Resources) and Rudong LNG Terminal (PetroChina) (China): 1.0 km apart; no AssociatedTerminals link",
+   "terminal": "Rudong LNG Terminal (China Resources)",
+   "other": "Rudong LNG Terminal (PetroChina)",
+   "km": 0.95,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000131109|T100000130403",
+   "detail": "Rudong LNG Terminal (China Resources) and Rudong LNG Terminal (GCL-Poly) (China): 0.6 km apart; no AssociatedTerminals link",
+   "terminal": "Rudong LNG Terminal (China Resources)",
+   "other": "Rudong LNG Terminal (GCL-Poly)",
+   "km": 0.63,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000131109|T100000130956",
+   "detail": "Rudong LNG Terminal (China Resources) and Rudong LNG Terminal (Jiangsu Guoxin) (China): 0.6 km apart; no AssociatedTerminals link",
+   "terminal": "Rudong LNG Terminal (China Resources)",
+   "other": "Rudong LNG Terminal (Jiangsu Guoxin)",
+   "km": 0.63,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000131163|T100000130205",
+   "detail": "Argent LNG Terminal and Fourchon LNG Terminal (United States): 0.0 km apart; already cross-linked in AssociatedTerminals",
+   "terminal": "Argent LNG Terminal",
+   "other": "Fourchon LNG Terminal",
+   "km": 0.0,
+   "cross_linked": true,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100000131182|T100000131177",
+   "detail": "Bahía Blanca FLNG Terminal and TGS Puerto Galván LNG Terminal (Argentina): 1.0 km apart; no AssociatedTerminals link",
+   "terminal": "Bahía Blanca FLNG Terminal",
+   "other": "TGS Puerto Galván LNG Terminal",
+   "km": 0.95,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100001055027|T100000130311",
+   "detail": "Gwangyang 2 LNG Terminal and Gwangyang LNG Terminal (South Korea): 0.5 km apart, same name stem \"gwangyang\"; already cross-linked in AssociatedTerminals",
+   "terminal": "Gwangyang 2 LNG Terminal",
+   "other": "Gwangyang LNG Terminal",
+   "km": 0.49,
+   "cross_linked": true,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100001061415|T100000130435",
+   "detail": "Haldia FSRU and Haldia LNG Terminal (India): 1.3 km apart, same name stem \"haldia\"; no AssociatedTerminals link",
+   "terminal": "Haldia FSRU",
+   "other": "Haldia LNG Terminal",
+   "km": 1.35,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100001083032|T100000130249",
+   "detail": "Damietta FSRU and Damietta SEGAS LNG Terminal (Egypt): 0.8 km apart; no AssociatedTerminals link",
+   "terminal": "Damietta FSRU",
+   "other": "Damietta SEGAS LNG Terminal",
+   "km": 0.77,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100001083517|T100001083509",
+   "detail": "Hokkaido Electric Tomakomai LNG Terminal and Hokkaido Gas Tomakomai LNG Terminal (Japan): 0.4 km apart; no AssociatedTerminals link",
+   "terminal": "Hokkaido Electric Tomakomai LNG Terminal",
+   "other": "Hokkaido Gas Tomakomai LNG Terminal",
+   "km": 0.41,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "duplicate_terminals",
+   "severity": "LOW",
+   "key": "T100001083714|T100000131092",
+   "detail": "Dakar LNG Terminal and Yakaar-Teranga LNG Hub (Senegal): 0.7 km apart; no AssociatedTerminals link",
+   "terminal": "Dakar LNG Terminal",
+   "other": "Yakaar-Teranga LNG Hub",
+   "km": 0.67,
+   "cross_linked": false,
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "LOW",
+   "key": "T100000130648|Opposition",
+   "detail": "website validation: Opposition: Add a data source for Opposition in the web UI. The export has no Opposition reference column, so this cannot be checked or staged from the export.",
+   "terminal": "Long Beach LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "LOW",
+   "key": "T100000130648|Unit \"--\" - Defeated",
+   "detail": "website validation: Unit \"--\" - Defeated: Add a data source for Defeated in the web UI. The export has no Defeated reference column, so this cannot be checked or staged from the export.",
+   "terminal": "Long Beach LNG Terminal",
+   "unit": "G100002064800",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "LOW",
+   "key": "T100000130649|Opposition",
+   "detail": "website validation: Opposition: Add a data source for Opposition in the web UI. The export has no Opposition reference column, so this cannot be checked or staged from the export.",
+   "terminal": "Quoddy Bay LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "LOW",
+   "key": "T100000130649|Unit \"--\" - Defeated",
+   "detail": "website validation: Unit \"--\" - Defeated: Add a data source for Defeated in the web UI. The export has no Defeated reference column, so this cannot be checked or staged from the export.",
+   "terminal": "Quoddy Bay LNG Terminal",
+   "unit": "G100002064900",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "LOW",
+   "key": "T100000130651|Opposition",
+   "detail": "website validation: Opposition: Add a data source for Opposition in the web UI. The export has no Opposition reference column, so this cannot be checked or staged from the export.",
+   "terminal": "Sparrows Point LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "LOW",
+   "key": "T100000130652|Opposition",
+   "detail": "website validation: Opposition: Add a data source for Opposition in the web UI. The export has no Opposition reference column, so this cannot be checked or staged from the export.",
+   "terminal": "Oregon LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "LOW",
+   "key": "T100000130652|Unit \"Export Terminal (T1-T2)\" - Defeated",
+   "detail": "website validation: Unit \"Export Terminal (T1-T2)\" - Defeated: Add a data source for Defeated in the web UI. The export has no Defeated reference column, so this cannot be checked or staged from the export.",
+   "terminal": "Oregon LNG Terminal",
+   "unit": "G100002065201",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "LOW",
+   "key": "T100000130658|Opposition",
+   "detail": "website validation: Opposition: Add a data source for Opposition in the web UI. The export has no Opposition reference column, so this cannot be checked or staged from the export.",
+   "terminal": "Liberty FSRU",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "LOW",
+   "key": "T100000130660|Opposition",
+   "detail": "website validation: Opposition: Add a data source for Opposition in the web UI. The export has no Opposition reference column, so this cannot be checked or staged from the export.",
+   "terminal": "New Fortress Wyalusing LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "LOW",
+   "key": "T100000130847|Opposition",
+   "detail": "website validation: Opposition: Add a data source for Opposition in the web UI. The export has no Opposition reference column, so this cannot be checked or staged from the export.",
+   "terminal": "Oxnard LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "LOW",
+   "key": "T100000130847|Unit \"--\" - Defeated",
+   "detail": "website validation: Unit \"--\" - Defeated: Add a data source for Defeated in the web UI. The export has no Defeated reference column, so this cannot be checked or staged from the export.",
+   "terminal": "Oxnard LNG Terminal",
+   "unit": "G100002084700",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "LOW",
+   "key": "T100000130848|Opposition",
+   "detail": "website validation: Opposition: Add a data source for Opposition in the web UI. The export has no Opposition reference column, so this cannot be checked or staged from the export.",
+   "terminal": "Port Esperanza FSRU",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "LOW",
+   "key": "T100000131013|Opposition",
+   "detail": "website validation: Opposition: Add a data source for Opposition in the web UI. The export has no Opposition reference column, so this cannot be checked or staged from the export.",
+   "terminal": "Jupiter Offshore Loading Terminal (JOLT)",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "LOW",
+   "key": "T100000131130|Opposition",
+   "detail": "website validation: Opposition: Add a data source for Opposition in the web UI. The export has no Opposition reference column, so this cannot be checked or staged from the export.",
+   "terminal": "Nopetro LNG Terminal",
+   "unit": "",
+   "unit_rows": 1
+  },
+  {
+   "check": "validation",
+   "severity": "LOW",
+   "key": "T100000131130|Unit \"--\" - Defeated",
+   "detail": "website validation: Unit \"--\" - Defeated: Add a data source for Defeated in the web UI. The export has no Defeated reference column, so this cannot be checked or staged from the export.",
+   "terminal": "Nopetro LNG Terminal",
+   "unit": "G100002113001",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130209|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "American LNG Titusville Terminal",
+   "unit": "G100002020901",
+   "capacity": "0.08",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130220|CapacityUnits",
+   "detail": "CapacityUnits = \"gal/day\" is off the mtpa/bcm/y catalog",
+   "terminal": "Eagle LNG Terminal",
+   "unit": "G100002022001",
+   "capacity": "1650000.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130222|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Eos FLNG Terminal",
+   "unit": "G100002022201",
+   "capacity": "1.60",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130223|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Floridian LNG Terminal",
+   "unit": "G100002022301",
+   "capacity": "0.10",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130229|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Ingleside Energy LNG Terminal",
+   "unit": "G100002022901",
+   "capacity": "1.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130241|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Strom LNG Terminal",
+   "unit": "G100002024101",
+   "capacity": "0.02",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130270|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Moheshkhali Floating LNG Terminal",
+   "unit": "G100002027000",
+   "capacity": "600",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130323|CapacityUnits",
+   "detail": "CapacityUnits = \"MMSCMD\" is off the mtpa/bcm/y catalog",
+   "terminal": "Thi Vai LNG Terminal",
+   "unit": "G100002032300",
+   "capacity": "9.50",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130330|CapacityUnits",
+   "detail": "CapacityUnits = \"PJ/y\" is off the mtpa/bcm/y catalog",
+   "terminal": "Crib Point FSRU Terminal",
+   "unit": "G100002033000",
+   "capacity": "100.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130352|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Douglas Channel LNG Terminal",
+   "unit": "G100002035201",
+   "capacity": "1",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130438|CapacityUnits",
+   "detail": "CapacityUnits = \"MWh/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Hamina LNG Terminal",
+   "unit": "G100002043800",
+   "capacity": "6000.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130458|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Wilhelmshaven FSRU",
+   "unit": "G100002045800",
+   "capacity": "750.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130513|CapacityUnits",
+   "detail": "CapacityUnits = \"t/h\" is off the mtpa/bcm/y catalog",
+   "terminal": "Sakaide LNG Terminal",
+   "unit": "G100001094395",
+   "capacity": "50.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130545|CapacityUnits",
+   "detail": "CapacityUnits = \"MMSCMD\" is off the mtpa/bcm/y catalog",
+   "terminal": "Marmara LNG Terminal",
+   "unit": "G100002054500",
+   "capacity": "37",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130562|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Cartagena FSRU (Colombia)",
+   "unit": "G100002056200",
+   "capacity": "0.40",
+   "unit_rows": 3
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130606|CapacityUnits",
+   "detail": "CapacityUnits = \"TJ/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Port Kembla FSRU",
+   "unit": "G100002060600",
+   "capacity": "304.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130632|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Northeast Gateway LNG Terminal",
+   "unit": "G100002063200",
+   "capacity": "800.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130633|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Neptune LNG Terminal",
+   "unit": "G100002063300",
+   "capacity": "0.4",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130652|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Oregon LNG Terminal",
+   "unit": "G100002065200",
+   "capacity": "0.50",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130653|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Safe Harbor Energy LNG Terminal",
+   "unit": "G100002065300",
+   "capacity": "2.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130655|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "OceanWay LNG Terminal",
+   "unit": "G100002065500",
+   "capacity": "1.20",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130659|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Barca LNG Terminal",
+   "unit": "G100002065901",
+   "capacity": "1.60",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130660|CapacityUnits",
+   "detail": "CapacityUnits = \"gal/day\" is off the mtpa/bcm/y catalog",
+   "terminal": "New Fortress Wyalusing LNG Terminal",
+   "unit": "G100002066001",
+   "capacity": "3500000.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130679|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Regasificadora del Pacífico LNG Terminal",
+   "unit": "G100002067900",
+   "capacity": "0.06",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130680|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Acajutla FSRU",
+   "unit": "G100002068000",
+   "capacity": "280",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130686|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Sumed FSRU",
+   "unit": "G100001093663",
+   "capacity": "1.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130726|CapacityUnits",
+   "detail": "CapacityUnits = \"tpa\" is off the mtpa/bcm/y catalog",
+   "terminal": "Tjelbergodden LNG Terminal",
+   "unit": "G100002072601",
+   "capacity": "12000.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130835|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Ivory Coast FSRU",
+   "unit": "G100002083500",
+   "capacity": "250",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130875|CapacityUnits",
+   "detail": "CapacityUnits = \"t/h\" is off the mtpa/bcm/y catalog",
+   "terminal": "Sendai LNG Terminal",
+   "unit": "G100002087500",
+   "capacity": "90.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130884|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Energas FSRU",
+   "unit": "G100002088400",
+   "capacity": "750",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130886|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "GasPort FSRU 2",
+   "unit": "G100002088600",
+   "capacity": "90",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130960|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Andes Energy LNG Terminal",
+   "unit": "G100002096000",
+   "capacity": "400.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130972|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Sharjah FSRU",
+   "unit": "G100002097200",
+   "capacity": "1.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000130997|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Eemshaven FSRU",
+   "unit": "G100001096022",
+   "capacity": "0.6",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000131051|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Summit Matarbari FSRU",
+   "unit": "G100002105100",
+   "capacity": "600.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000131055|CapacityUnits",
+   "detail": "CapacityUnits = \"gal/day\" is off the mtpa/bcm/y catalog",
+   "terminal": "New Fortress Colombo LNG Terminal",
+   "unit": "G100002105500",
+   "capacity": "1200000.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000131083|CapacityUnits",
+   "detail": "CapacityUnits = \"tpa\" is off the mtpa/bcm/y catalog",
+   "terminal": "Antigua Power LNG Terminal",
+   "unit": "G100002108300",
+   "capacity": "100.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000131086|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Stade FSRU",
+   "unit": "G100002108600",
+   "capacity": "750",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000131097|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Wilhelmshaven TES FSRU",
+   "unit": "G100002109700",
+   "capacity": "500",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000131114|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Coatzacoalcos LNG Terminal (CFE)",
+   "unit": "G100002111400",
+   "capacity": "0.60",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000131117|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Clifton Pier LNG Terminal",
+   "unit": "G100002111700",
+   "capacity": "55.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000131126|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Richards Bay Transnet FSRU",
+   "unit": "G100002112600",
+   "capacity": "0.40",
+   "unit_rows": 2
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000131130|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Nopetro LNG Terminal",
+   "unit": "G100002113001",
+   "capacity": "0.01",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000131158|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Al-Faw FSRU Terminal",
+   "unit": "G100002115800",
+   "capacity": "1.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000131161|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Nador FSRU",
+   "unit": "G100002116100",
+   "capacity": "500.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000131164|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Gresik LNG Terminal",
+   "unit": "G100002116400",
+   "capacity": "109.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100000131178|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Gato Negro Manzanillo LNG Terminal",
+   "unit": "G100002117800",
+   "capacity": "0.56",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100001048053|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Strategic Gas Emergency Reserve (SGER) FSRU",
+   "unit": "G100001054972",
+   "capacity": "416.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100001048168|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Khor Al-Zubair FSRU",
+   "unit": "G100001055225",
+   "capacity": "0.50",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100001048176|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Sheikh Sabah LNG Terminal",
+   "unit": "G100001055238",
+   "capacity": "0.72",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100001049368|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Ciénaga FSRU",
+   "unit": "G100001056975",
+   "capacity": "0.40",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100001049377|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Puerto Brisa LNG Terminal",
+   "unit": "G100001056985",
+   "capacity": "0.24",
+   "unit_rows": 2
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100001049463|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Ballena FSRU",
+   "unit": "G100001057076",
+   "capacity": "300.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100001049499|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Coveñas FSRU",
+   "unit": "G100001057111",
+   "capacity": "130.00",
+   "unit_rows": 2
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100001057502|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Lumut FSRU",
+   "unit": "G100001065733",
+   "capacity": "500.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100001061406|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Caribe LNG Terminal",
+   "unit": "G100001070354",
+   "capacity": "60.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100001083032|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Damietta FSRU",
+   "unit": "G100001093684",
+   "capacity": "650.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100001083292|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Amazónica LNG Terminal",
+   "unit": "G100001094047",
+   "capacity": "150.00",
+   "unit_rows": 1
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100001083296|CapacityUnits",
+   "detail": "CapacityUnits = \"MMcf/d\" is off the mtpa/bcm/y catalog",
+   "terminal": "Puerto Bahía LNG Terminal",
+   "unit": "G100001094059",
+   "capacity": "126.00",
+   "unit_rows": 2
+  },
+  {
+   "check": "vocab",
+   "severity": "LOW",
+   "key": "T100001083399|CapacityUnits",
+   "detail": "CapacityUnits = \"bcf/y\" is off the mtpa/bcm/y catalog",
+   "terminal": "Cook Inlet FSRU",
+   "unit": "G100001094269",
+   "capacity": "22.00",
+   "unit_rows": 1
+  }
+ ],
+ "allowlisted": []
+}

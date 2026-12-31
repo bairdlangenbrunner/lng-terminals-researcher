@@ -8,8 +8,11 @@ Flags:
     → candidate for inferred cancelled
   - operating with no updates ≥ 18 months
     → due for routine refresh (lower priority)
-  - proposed with LatestPlannedStartYear < current_year - 1
-    → planned start has slipped past; worth checking status
+
+No flag for a planned start year in the past: the status timeline keeps every
+planned and actual entry, so a planned date that came and went just means the
+project is delayed, not that the record is wrong. Proposed units are all on
+the dev_pipeline list below anyway.
 
 Also emits (always) a `dev_pipeline` block — the standard-tier Update worklist
 (Update SOP §2.1): EVERY proposed/construction/shelved unit in scope, regardless
@@ -80,7 +83,6 @@ def compute_flags(csv_path, today=None, country_filter=None):
     ci_status = colmap.get("status")
     ci_substatus = colmap.get("substatus")
     ci_last_updated = colmap.get("last_updated")
-    ci_latest_planned = colmap.get("latest_planned_start")
     ci_fuel = colmap.get("fuel")
 
     flags = []
@@ -103,7 +105,6 @@ def compute_flags(csv_path, today=None, country_filter=None):
             substatus = row[ci_substatus] if ci_substatus is not None else ""
             last_updated = _parse_date(row[ci_last_updated]) if ci_last_updated is not None else None
             years_stale = _years_since(last_updated, today)
-            latest_planned = row[ci_latest_planned] if ci_latest_planned is not None else ""
 
             unit_flags = []
 
@@ -146,23 +147,6 @@ def compute_flags(csv_path, today=None, country_filter=None):
                             f"due for routine refresh"
                         ),
                     })
-
-            # Rule 4: proposed with planned start in the past
-            if status == "proposed" and latest_planned:
-                try:
-                    py = int(latest_planned)
-                    if py < today.year - 1:
-                        unit_flags.append({
-                            "flag": "planned_start_slipped",
-                            "severity": "medium",
-                            "planned_year": py,
-                            "reason": (
-                                f"proposed with LatestPlannedStartYear={py}, "
-                                f"now {today.year - py} years past planned start"
-                            ),
-                        })
-                except ValueError:
-                    pass
 
             if unit_flags:
                 flags.append({

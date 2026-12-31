@@ -14,7 +14,7 @@ from atomic_io import atomic_write_json
 REPO_ROOT = Path(__file__).resolve().parent.parent
 WORKFLOWS = {
     "update", "discovery", "update+discovery", "reconciliation", "captive_power",
-    "refsweep", "record_repair", "qc", "coverage_audit",
+    "refsweep", "timeline_backfill", "record_repair", "qc", "coverage_audit",
 }
 STATUSES = {"in_progress", "built", "applied", "abandoned", "superseded"}
 RETIRED_STATUSES = {"abandoned", "superseded"}

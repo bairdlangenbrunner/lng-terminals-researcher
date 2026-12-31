@@ -15,3 +15,4 @@
 ## Update notes
 
 - *2026-07-14* — exhaustive update + discovery. 5 blue re-verifies, 3 qa (1 high = NIOC LNG verdict), discovery clean on all blind-spot checks. No status edits, no new terminals, no entities. Escalation flagged.
+- *2026-12-28*: exhaustive update and discovery, in `batches/staging/warda-small-20261228/`. Staged: Iran LNG first train start 2032, its pension fund owners renamed, Persian LNG 16.2 mtpa. Golshan LNG is proposed as a new, cancelled terminal.

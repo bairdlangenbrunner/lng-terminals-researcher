@@ -43,7 +43,7 @@ Sources that establish facts on their own. A single Tier 1 source supporting a v
 | Vietnam | MOIT | `moit.gov.vn` |
 | Indonesia | ESDM | `esdm.go.id` |
 | Bangladesh | Petrobangla | `petrobangla.org.bd` |
-| Pakistan | OGRA | `ogra.org.pk` |
+| Pakistan | OGRA | not `ogra.org.pk` (no longer the regulator's site, see `docs/country_notes/pakistan.md`) |
 | Argentina | ENARGAS | `enargas.gob.ar` |
 | Türkiye | EPDK | `epdk.gov.tr` |
 | Singapore | EMA | `ema.gov.sg` |
@@ -78,6 +78,7 @@ Same as carrier project — useful when the terminal involves a named vessel:
 | Reuters Energy | `reuters.com/business/energy/` | General energy coverage, strong on US/Europe. Some content paywalled. |
 | S&P Global Commodity Insights | `spglobal.com/commodityinsights/` | Premium analytical content; mostly paywalled. |
 | Argus Media | `argusmedia.com` | Same. |
+| Petrowatch (India) | `petrowatch.com` | Strong on Indian terminal exits and stalled plans that other outlets miss. Paid: only the headline, issue date and first line are free, and each page lists related headlines with dates. Yellow on its own; say in the notes that only the opening was read. |
 | Upstream Online | `upstreamonline.com` | Strong on upstream-to-LNG project linkages. |
 | Energy Intelligence | `energyintel.com` | Mostly paywalled. |
 | Bloomberg Energy | `bloomberg.com/energy` | Some paywalling. |

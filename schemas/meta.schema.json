@@ -6,7 +6,7 @@
   "required": ["scope_slug", "workflow", "countries", "status"],
   "properties": {
     "scope_slug": {"type": "string", "minLength": 1},
-    "workflow": {"enum": ["update", "discovery", "update+discovery", "reconciliation", "captive_power", "refsweep", "record_repair", "qc", "coverage_audit"]},
+    "workflow": {"enum": ["update", "discovery", "update+discovery", "reconciliation", "captive_power", "refsweep", "timeline_backfill", "record_repair", "qc", "coverage_audit"]},
     "tier": {"type": ["string", "null"]},
     "countries": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
     "areas": {"type": ["array", "null"], "items": {"type": "string"}},

@@ -35,6 +35,10 @@ batches/staging/
     <slug>.<type>.json       one file per country per finding-type (updates|timeline|qa|wiki|entity|monitor|newterminals|newunits);
                              discovery-pass qa/entity use the .disc. infix (<slug>.disc.qa.json) for the
                              two-book non-overlap split (workbook_conventions.md)
+    _inputs/<slug>.json      what an exhaustive sweep agent must answer (sweep_inputs.py; copies research notes, so gitignored)
+    _industry/<slug>.json    GIIGNL and IGU passages on the country (industry_reports.py)
+    <slug>.coverage.json     the agent's answer for every owed field, link and report; <slug>.disc.coverage.json
+                             holds the discovery leads (checked by sweep_coverage.py)
     <slug>.*.done.json       resume markers — checkpoints only, see lifecycle note below
     georef_<slug>/           georeference audit trail when a coordinate was derived from a figure
                              (Georeference SOP §4): verify_point.png, verify_full.png, verify_fig.png
@@ -61,9 +65,14 @@ batches/staging/
                               (superseded the old inline list in the Captive-power SOP)
     staged_*.json            agent-authored staging written directly — COMMITTED
   qc-<stamp>/                 QC pass staging dir (QC SOP §2.1)
-    meta.json                 coverage ledger (workflow: "qc")
-    staged_qc_findings.json  ┐ agent-authored structured findings — COMMITTED (audit trail)
-    staged_qc_spotchecks.json ┘ {terminal_id, unit_id, field, verdict, checked_ref, note} per spot-check
+    meta.json                 coverage ledger (workflow: "qc"; a release pass adds release: {target_date, freeze_export, gate_clear})
+    validation_report.json    validation_report.py output — every website-validation item with kind fix / person / cleared
+    release_gate.json         release_gate.py output — every gate finding with severity + the allowlisted ones
+    completeness_sweep.json, stale_sweep.json, coord_country_check.json   copied from work/ after the §3.1 run
+    citation_rot_summary.json only when the optional §3.2 sweep ran
+    staged_qc_spotchecks.json {terminal_id, unit_id, field, verdict, checked_ref, note} per spot-check (§3.3)
+    apply_check_divergence.json apply_check_aggregate.py output (§3.4)
+                              all COMMITTED (audit trail); the fix items + HIGH gate findings are the follow-on Update worklist
   <scope-slug>/              ad-hoc single-scope update/discovery batch (e.g. japan/, qatar/)
     meta.json                 coverage ledger for this scope
     staged_*.json            agent-authored staging written directly — COMMITTED; the build's --inputs-dir

@@ -1,5 +1,7 @@
 # Country LNG DISCOVERY — subagent brief
 
+Paths in this file are relative to the repository root. Run every command from there.
+
 You run a PROPER discovery sweep for your assigned country/countries: actively HUNT for LNG
 terminals/projects MISSING from GEM (not just dedup the known ones). Output is STAGED candidates a
 human reviews; never touch the live DB. Leads are not pre-trusted; verify.
@@ -11,10 +13,10 @@ human reviews; never touch the live DB. Leads are not pre-trusted; verify.
   (regulator URLs, local-language tips, gotchas).
 
 ## Inputs
-- GEM export: `/Users/baird/Dropbox/_git_ALL/_github-repos-gem/lng-terminals-researcher/scripts/gem_export.csv`
+- GEM export: `scripts/gem_export.csv`
   (open `utf-8-sig`; country col `Country/Area`). FIRST list the country's EXISTING GEM terminals so you
   know what's already covered.
-- `python /Users/baird/Dropbox/_git_ALL/_github-repos-gem/lng-terminals-researcher/scripts/dedup_index.py match <candidates.json>`
+- `python scripts/dedup_index.py match <candidates.json>`
   scores your leads against GEM (name + `OtherNames` similarity, haversine location distance, capacity ratio, and the
   cancelled/shelved + new-proposal "dead-and-revived" case) and returns a `recommended_route` per candidate:
   `update_existing` (already in GEM — NOT a discovery; note in qa), `update_dead_and_revived` (a proposal at the site
@@ -117,8 +119,24 @@ human reviews; never touch the live DB. Leads are not pre-trusted; verify.
 - Conservative: a candidate you can't verify or confidently distinguish from an existing GEM record →
   qa/monitor, never a fabricated new_terminal.
 
+## Every lead gets an answer (borrowed from the pipelines, GOGPT and carriers discovery passes, 2026-12-28)
+
+- Work down these sources and record each name you meet: the national regulator and energy ministry, the state gas and port companies, the national gas or energy master plan, the newest GIIGNL and IGU reports, trade press for the last 24 months, local-language news, upstream operators with associated gas, dead sites in the export that could have been revived, and gem.wiki pages with no row in the export (a pointer only, never a citation).
+- Read `batches/staging/<REGION>/_industry/<country>.json`: every passage in the GIIGNL and IGU annual reports on the country, with page and link. Every planned, proposed or under-construction terminal named there is a lead and needs an answer in the coverage file.
+- **Answer for every source class, whatever it turned up.** The coverage file carries `"sources": [{"source","outcome","note"}]` with one entry for each of these keys: `regulator`, `state_company`, `ministry_plan`, `ports`, `development_banks`, `tenders`, `trade_press`, `local_press`, `industry_reports`, `gem_wiki_pages`, `dead_sites`, `field_operators`, `older_proposals`. `outcome` is `searched` (the note names what you read and what it showed), `blocked` (the note says what you tried, after `python scripts/fetch.py` also failed) or `none_exists` (the note says why, for example a country with no port authority). A source you did not open is not `searched`. `scripts/sweep_coverage.py` lists what each key means and fails while one is unanswered. The first 2026-12-28 pass kept no record of which source classes it had opened, so nobody could tell whether state company reports, port authorities or development banks had been read, and an independent check then found leads to terminals it had missed.
+- **Older proposals count.** GEM keeps cancelled terminals. Search year by year back to 2005 for proposals that died before they reached GEM (a term sheet signed and cancelled, a Cabinet approval never followed up), and stage each one that had a named sponsor, a site and a concrete step, with the status its last news supports.
+- **A named developer can be a government body or a state contractor.** A Cabinet approval naming the company that will build the terminal meets the test.
+- **A lead you drop needs a reason a reader can check**: the link you read and what it said. "No follow-up found" is a reason to stage it as cancelled by the inferred rule, or to watch it, not to drop it.
+- **Years for a new terminal cancelled by inference** count from the last activity you found: `ShelvedYear` is that year plus 2, `CancelledYear` and `StopYear` that year plus 4, `Substatus` is `inferred 4 y`, `ShelvedCancelledStatusType` is `inferred`. The link to the last activity goes in `Status [ref]` and both year refs, and the notes state its date. Do not enter the year of the sweep. A cancellation a source announced keeps its own year and is `confirmed`.
+- Before calling a lead new, compare it with the export by name, other names, sponsor, vessel, and place (anything within 10 km), and with your own other leads.
+- Write `<slug>.disc.coverage.json`: `{"leads": [{"name","outcome","why","best_link"}], "sources": [{"source","outcome","note"}]}`. `outcome` is `new_record`, `matched` (say which TerminalID), `monitor` (say what is missing) or `dropped` (say why). A lead that is only another name for an existing terminal is `matched`, and the name goes in the qa file as an other-name suggestion that names the page it came from.
+- A new record gets a full-row pass: try every research column, not only the ones the first article states. Status and Status [ref] are required. List the columns still blank, with what you searched, in the record's notes. The notes go in the `ResearcherNotesProject` key (`ResearcherNotesUnit` for a new unit), because the workbook builder drops any other key. They are written for the reviewer: the review page shows them under "notes", not as a field to enter. A missing start year, owner or exact coordinates does not hold a record back.
+- Web searches are one pool shared by every agent. Your prompt gives your share. When it is gone, stop and say what was not searched.
+- Before `<slug>.disc.done.json`, run `python scripts/sweep_coverage.py batches/staging/<REGION> <slug> --discovery` and fix what it lists.
+- Notes a person reads follow `../gem-review-app/docs/notes_style.md`.
+
 ## OUTPUT — write files, return terse
-Write to `/Users/baird/Dropbox/_git_ALL/_github-repos-gem/lng-terminals-researcher/batches/staging/<REGION>/<slug>.<type>.json`
+Write to `batches/staging/<REGION>/<slug>.<type>.json`
 (REGION given in your prompt; `mkdir -p` first; slug = lowercase country, hyphens for spaces). Types you'll
 mostly produce: `newterminals`, `newunits`, `monitor`, `entity`, `qa`, `wiki`. Schemas:
 - new_terminals / new_units: keys = exact GEM headers (see above).

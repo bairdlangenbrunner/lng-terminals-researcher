@@ -1,0 +1,182 @@
+[
+  {
+    "category": "entity",
+    "terminal_id": "T100000130887",
+    "unit_id": "G100002088701",
+    "terminal_name": "Tabeer LNG Terminal",
+    "issue": "The Owner is Tabeer Energy Marketing (Private) Ltd, the gas sales company. The construction licence for the terminal went to Tabeer Energy (Private) Limited. Sources: https://www.dawn.com/news/1621185 and https://www.arabnews.com/node/2383181/pakistan (the 2023 sale lists both companies). The entity search found only the Marketing company (entity 100000188743) and a duplicate marked for deletion.",
+    "severity": "medium",
+    "suggested_action": "Decide whether to create Tabeer Energy (Private) Limited and make it the owner of both phases.",
+    "researcher_initials": "AI-draft"
+  },
+  {
+    "category": "source_quality",
+    "terminal_id": "T100000130887",
+    "unit_id": "G100002088701",
+    "terminal_name": "Tabeer LNG Terminal",
+    "issue": "The rocketreach link used for FloatingVesselName is a company directory page that blocks automated reading and does not name a vessel. The IEEFA link used for Capacity gives 750 million cubic feet per day for the separate road container scheme, not for this terminal.",
+    "severity": "low",
+    "suggested_action": "Remove the rocketreach link. Replace the capacity link with the sources in the Capacity edit.",
+    "researcher_initials": "AI-draft"
+  },
+  {
+    "category": "ownership",
+    "terminal_id": "T100000130884",
+    "unit_id": "G100002088400",
+    "terminal_name": "Energas FSRU",
+    "issue": "The Parent field shows Sapphire Fibres at 33.3 percent only. Reports of 27 October 2026 describe the consortium as the Lucky Group and QatarEnergy (https://www.dawn.com/news/2040127). A 2023 report said Qatar was set to take 49 percent (https://profit.pakistantoday.com.pk/2023/09/22/pakistan-aims-to-revive-stalled-qatari-lng-project/). Current shares were not found.",
+    "severity": "low",
+    "suggested_action": "Check the shareholder list before changing Owner or Parent.",
+    "researcher_initials": "AI-draft"
+  },
+  {
+    "category": "data_value",
+    "terminal_id": "T100000130298",
+    "unit_id": "G100002029801",
+    "terminal_name": "Engro Elengy FSRU",
+    "issue": "A change from 5.90 to 5.70 million tonnes a year is staged. It converts a stated nameplate capacity of 750 million cubic feet per day. No source states the figure in million tonnes.\n\nSource:\n- Dawn, January 2020. https://www.dawn.com/news/1531596",
+    "severity": "medium",
+    "suggested_action": "Accept 5.70, or keep 5.90 if it was meant as the current 4.80 plus the planned increase.",
+    "researcher_initials": "AI-draft"
+  },
+  {
+    "category": "operations_2026",
+    "terminal_id": "T100000130298",
+    "unit_id": "G100002029800",
+    "terminal_name": "Engro Elengy FSRU",
+    "issue": "LNG supply to Pakistan was largely halted from about March 2026 after Qatar declared force majeure. The government agreed relief on capacity payments with both terminals. Source: https://profit.pakistantoday.com.pk/2026/05/23/pakistan-secures-relief-on-lng-terminal-capacity-payments-after-negotiations-with-private-operators",
+    "severity": "low",
+    "suggested_action": "No status change. The terminal stays operating.",
+    "researcher_initials": "AI-draft"
+  },
+  {
+    "category": "captive_power",
+    "terminal_id": "T100000130299",
+    "unit_id": "G100002029900",
+    "terminal_name": "GasPort FSRU",
+    "issue": "A 2011 project summary from the Overseas Private Investment Corporation lists a 12 megawatt thermal power plant to supply the vessel and terminal (https://www3.dfc.gov/environment/eia/pakistangasport/Intial%20Project%20Summary%20Gasport%2006162011.pdf). It does not state the fuel and predates the built project.",
+    "severity": "low",
+    "suggested_action": "Check in a captive power pass whether this plant was built and whether it burns gas.",
+    "researcher_initials": "AI-draft"
+  },
+  {
+    "category": "data_value",
+    "terminal_id": "T100000130299",
+    "unit_id": "G100002029900",
+    "terminal_name": "GasPort FSRU",
+    "issue": "Capacity differs between industry reports. GIIGNL 2026, page 58, gives 5.0 million tonnes a year, the same as GEM (https://giignl-documents.s3.fr-par.scw.cloud/public/giignl-2026-annual-report.pdf). The International Gas Union (IGU) World LNG Report 2026, page 85, gives 5.2 (https://www.datocms-assets.com/146580/1783403747-igu-world-lng-report-2026.pdf). The company states 750 million cubic feet per day (https://ag.com.pk/pakistan-gasport/).",
+    "severity": "low",
+    "suggested_action": "Keep 5.0 unless a company or regulator figure in million tonnes a year is found.",
+    "researcher_initials": "AI-draft"
+  },
+  {
+    "category": "data_value",
+    "terminal_id": "T100000130299",
+    "unit_id": "G100002029900",
+    "terminal_name": "GasPort FSRU",
+    "issue": "GIIGNL gives 2017 as the start year, the same as GEM. A company commercial description says the terminal has operated since January 2018 (https://nukta.com/pakistan-gasport-commercial-support-government).",
+    "severity": "low",
+    "suggested_action": "No change. 2017 matches the first cargo and commissioning.",
+    "researcher_initials": "AI-draft"
+  },
+  {
+    "category": "operations_2026",
+    "terminal_id": "T100000130299",
+    "unit_id": "G100002029900",
+    "terminal_name": "GasPort FSRU",
+    "issue": "LNG supply to Pakistan was largely halted from about March 2026. In May 2026 the government agreed relief on capacity payments, including 34 days for GasPort. Source: https://profit.pakistantoday.com.pk/2026/05/23/pakistan-secures-relief-on-lng-terminal-capacity-payments-after-negotiations-with-private-operators",
+    "severity": "low",
+    "suggested_action": "No status change. The terminal stays operating.",
+    "researcher_initials": "AI-draft"
+  },
+  {
+    "category": "data_quality",
+    "terminal_id": "T100000130886",
+    "unit_id": "G100002088600",
+    "terminal_name": "GasPort FSRU 2",
+    "issue": "The floating vessel name field is empty but has a reference link.",
+    "severity": "low",
+    "suggested_action": "Clear the reference or add a vessel name once one is announced.",
+    "researcher_initials": "AI-draft"
+  },
+  {
+    "category": "data_quality",
+    "terminal_id": "T100000130611",
+    "unit_id": "G100002061100",
+    "terminal_name": "Engro FSRU 2",
+    "issue": "Stop year is filled (2022) for a project that was never built.",
+    "severity": "low",
+    "suggested_action": "Clear the stop year and its reference.",
+    "researcher_initials": "AI-draft"
+  },
+  {
+    "category": "data_quality",
+    "terminal_id": "T100000130611",
+    "unit_id": "G100002061100",
+    "terminal_name": "Engro FSRU 2",
+    "issue": "The floating vessel name field is empty but has a reference link.",
+    "severity": "low",
+    "suggested_action": "Clear the reference.",
+    "researcher_initials": "AI-draft"
+  },
+  {
+    "category": "ownership",
+    "terminal_id": "T100000130611",
+    "unit_id": "G100002061100",
+    "terminal_name": "Engro FSRU 2",
+    "issue": "A September 2019 report lists Engro with partner Shell, and Gunvor with Fatima as a separate group (https://www.dawn.com/news/1506461). The four-way partnership may have split.",
+    "severity": "medium",
+    "suggested_action": "Check before the next release whether Gunvor and Fatima should stay as owners.",
+    "researcher_initials": "AI-draft"
+  },
+  {
+    "category": "ownership",
+    "terminal_id": "T100000130298",
+    "unit_id": "G100002029800",
+    "terminal_name": "Engro Elengy FSRU",
+    "issue": "The Parent field shows Engro 51 percent and Royal Vopak 49 percent. Vopak states 56 and 44 percent (https://www.vopak.com/terminals/engro-elengy-terminal-pakistan-lng). The International Gas Union (IGU) World LNG Report 2026, page 85, also gives 56 and 44 (https://www.datocms-assets.com/146580/1783403747-igu-world-lng-report-2026.pdf). The GIIGNL 2026 report, page 58, gives 51 and 49 (https://giignl-documents.s3.fr-par.scw.cloud/public/giignl-2026-annual-report.pdf). Engro states 56 percent (https://www.engro.com/engro-elengy/). Also, Engro Corporation became a subsidiary of Engro Holdings on 1 January 2025 (https://dps.psx.com.pk/download/document/273640.pdf).",
+    "severity": "medium",
+    "suggested_action": "Update the ownership shares of Elengy Terminal Pakistan in the entity system to 56 and 44.",
+    "researcher_initials": "AI-draft"
+  },
+  {
+    "category": "source_conflict",
+    "terminal_id": "T100000130884",
+    "unit_id": "G100002088400",
+    "terminal_name": "Energas FSRU",
+    "issue": "The IGU World LNG Report 2024 (page 81, https://www.datocms-assets.com/146580/1736938573-2024-world-lng-report.pdf) and 2025 (page 165, https://www.datocms-assets.com/146580/1763396210-1747916410-igu-world-lng-report-2025.pdf) list Energas as under construction, 5.6 million tonnes a year, owned half by Energas and half by Yunus Group. News from October 2026 says the project was abandoned (https://www.dawn.com/news/2040127). The 2026 edition no longer lists it. No sign of construction was found in news.",
+    "severity": "medium",
+    "suggested_action": "Keep cancelled. Do not add a construction status from the IGU listing.",
+    "researcher_initials": "AI-draft"
+  },
+  {
+    "category": "fsru_sync",
+    "terminal_id": "T100000130299",
+    "unit_id": "G100002029900",
+    "terminal_name": "GasPort FSRU",
+    "issue": "The two GEM trackers disagree on the co-owner of BW Integrity, identification number 9724946. This tracker has BW Group and Mitsui & Co. The LNG carriers tracker has BW and MOL (Mitsui O.S.K. Lines).\n\nSources:\n- Mitsui release, 14 November 2017: BW 51 percent, Mitsui & Co 49 percent. https://www.mitsui.com/jp/en/release/2017/1225036_10832.html\n- BW Group project page, read December 2026: co-owned with Mitsui & Co. https://bw-group.com/our-businesses/bw-lng/projects/bw-integrity-in-pakistan/\n- International Gas Union report 2025, vessel table, says \"BW, MOL\". This looks like the origin of the carriers tracker value. https://www.datocms-assets.com/146580/1763396210-1747916410-igu-world-lng-report-2025.pdf\n\nNot found:\n- No later sale of the Mitsui & Co share and no stake held by MOL, in one web search.",
+    "severity": "medium",
+    "suggested_action": "Change the shipowner in the LNG carriers tracker to BW and Mitsui & Co.",
+    "researcher_initials": "AI-draft"
+  },
+  {
+    "category": "other_names",
+    "terminal_id": "T100000130299",
+    "unit_id": "G100002029900",
+    "terminal_name": "GasPort FSRU",
+    "issue": "The other names cell holds \"Pakistan FSRU 2\". No source for that name was found. The other names in the cell are supported.",
+    "severity": "low",
+    "suggested_action": "Remove \"Pakistan FSRU 2\" unless you know where it came from.",
+    "researcher_initials": "AI-draft"
+  },
+  {
+    "category": "status_evidence",
+    "terminal_id": "T100000130887",
+    "unit_id": "G100002088701",
+    "terminal_name": "Tabeer LNG Terminal",
+    "issue": "The record is shelved by inference, but the gas regulator still lists the construction licence as valid.\n\nSource:\n- Gas regulator list dated 17 November 2026: licence of 28 April 2021, extended to 27 April 2027. Scanned page, row 3. https://www.ogra.org.pk/download/18409",
+    "severity": "medium",
+    "suggested_action": "Weigh whether shelved still fits, or whether a valid licence means proposed.",
+    "researcher_initials": "AI-draft"
+  }
+]

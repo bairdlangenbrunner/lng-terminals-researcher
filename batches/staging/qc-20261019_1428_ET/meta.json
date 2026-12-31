@@ -1,0 +1,45 @@
+{
+ "scope": "prerelease QC, LNG terminals, 2026-10-19",
+ "workflow": "qc",
+ "tier": "release",
+ "started": "2026-10-19",
+ "built": null,
+ "applied": null,
+ "status": "memo issued, awaiting decision on fix round",
+ "memo": "batches/qc_20261019_1439_ET.md",
+ "export_snapshot": "data/gem_export_20261019_1428_ET.csv",
+ "release": {
+  "target_date": null,
+  "freeze_export": "data/gem_export_20261019_1428_ET.csv",
+  "gate_clear": false
+ },
+ "passes": {
+  "validation": "run",
+  "mechanical": "run",
+  "link_rot": "skipped, last scan 2026-08-26",
+  "spotcheck": "run, 30 units, 132 cells",
+  "post_apply": "none to check",
+  "gate": "run, NOT CLEAR"
+ },
+ "findings": {
+  "gate": {
+   "HIGH": 77,
+   "MED": 299,
+   "LOW": 168
+  },
+  "validation": {
+   "fix": 175,
+   "person": 15,
+   "cleared": 2
+  },
+  "spotcheck": {
+   "supported": 85,
+   "unsupported": 31,
+   "stale": 3,
+   "unchecked": 12,
+   "no_ref": 1
+  },
+  "worklist_terminals": 116
+ },
+ "run_record": "batches/run_records/2026-10-19_prerelease-qc_run.md"
+}

@@ -2,6 +2,8 @@
 
 Reference for the GEM project-database all-fields LNG export. Derived empirically from the 2026-05-26 export (1,263 unit-rows across 859 terminals, 115 columns).
 
+**Since 2026-11-24 the export has 124 columns.** `FIDYear` and `FIDYear [ref]` are gone. New: `Original/LatestPlannedConstructionYear`, `Original/LatestPlannedFIDYear` and `ActualFIDYear`, each with a `[ref]` column, and `StatusTimelineJSON` (both timelines as JSON) at the end. `ConstructionYear` is now the actual year only. The column list below predates this; `gem-db-ops/docs/ALL_FIELDS_STATUS.md` has the current rules.
+
 The authoritative schema source is the live database. This doc captures what the **CSV export** looks like, which is the entry point for all SOPs.
 
 ## Pull command
@@ -38,7 +40,7 @@ This is the single most important schema fact and the methodology doc doesn't ma
 
 The export contains:
 - The **current** `Status` and `Substatus`
-- A flat set of **anchor years** (`ProposalYear`, `ConstructionYear`, `OriginalPlannedStartYear`, `LatestPlannedStartYear`, `ActualStartYear`, `ActualStartYear2`, `ActualStartYear3`, `ShelvedYear`, `CancelledYear`, `StopYear`, `PlannedStopYear`, `FIDYear`)
+- A flat set of **anchor years** (`ProposalYear`, `ConstructionYear`, `OriginalPlannedStartYear`, `LatestPlannedStartYear`, `ActualStartYear`, `ActualStartYear2`, `ActualStartYear3`, `ShelvedYear`, `CancelledYear`, `StopYear`, `PlannedStopYear`, `ActualFIDYear`, and the planned construction and FID years)
 
 The export does NOT contain:
 - The ordered status timeline with all historical entries
@@ -46,7 +48,7 @@ The export does NOT contain:
 - Part-of-year information (month/quarter/half)
 - Data-entry timestamps for individual entries
 
-**Implication:** any batch that adds or modifies a status timeline entry must pull the existing timeline from the live DB first, via `fetch_timeline.py <UnitID>`. Otherwise, you risk:
+**Implication:** any batch that adds or modifies a timeline entry must pull the existing timeline from the live DB first, via `fetch_timeline.py <UnitID>`. Since 2026-11-05 that means two lists: milestones (`milestone_timeline`) and planned dates (`scheduled_events_timeline`); see the table rows below and `scripts/timeline_db.py`. Otherwise, you risk:
 - Appending a duplicate entry that already exists
 - Re-ordering entries unintentionally (the methodology says the timeline is append-only except for genuine error corrections)
 - Losing context that the methodology requires preserving
@@ -71,7 +73,10 @@ double-quoted: `"projectType"`, `"plantJSON"`, `"plantLevelLocation"`, `"mergedI
 | `unit_update` | `(id, "lastUpdated", "researchStatus_id", updater_id, unit_id)` | The per-unit "marked updated" tick log behind the export's `LastUpdated` / `Researcher`. Source of the coverage audit. |
 | `research_status` | `(id, option)` — **the label column is `option`, not `name`**: 1 added, 2 updated, 3 no changes, 4 in progress, 5 no interested party found | Distinguishes a substantive tick from a "no changes" tick. |
 | `plant_history` | `(id, plant_id, editor_id, modified, "plantJSON" jsonb)` | Plant-level field snapshots — **the only real audit trail for coordinate edits**, which `LastUpdated`/`Researcher` do not track at all. Walked by `location_edit_provenance.py`. |
-| `status_timeline` | ordered timeline entries, joined via `powerplant_unit` → `plant` | The whole timeline is readable here; `fetch_timeline.py` reads it by default. A status change is never blocked for want of a timeline. |
+| `milestone_timeline` | `(id, unit_id, "order", status, substatus, "eventYear", "eventMonthOrHalfYear", "statusDatasource" jsonb, notes, "makeCurrent")` | Things that happened, since the 2026-11-05 migration. Every row has a year; substatus only on shelved/cancelled. `order` is generated on every save from the dates (bare year before any month of that year, ties by row id). The current status is the `makeCurrent` row, else the last by `order`, never FID. `fetch_timeline.py` reads it. |
+| `scheduled_events_timeline` | same, plus `"dataSourceYear"`, `"dataSourceMonthOrHalfYear"`, `withdrawn`, `"withdrawnYear"`, `"withdrawnMonthOrHalfYear"` | Planned dates: one row per stated plan, with the date of the source that stated it. A slip is a new row. Sorted by the source date, else the planned date. The LNG export's original and latest planned years count only plans with a source year when any has one, else fall back to the planned year. |
+| `data_source` | `(id, url, "urlNoQuery", "publicationDate", "urlArchived", …)` | What the `statusDatasource` id lists point at. Match new URLs on `urlNoQuery` to reuse ids. |
+| `status_timeline` | old single timeline | Holds rows only for deleted LNG units since the 2026-11-05 migration. Not read by the website, the export or `fetch_timeline.py`. |
 | `country` | **has no `name` column** | Source `Country/Area` from the export CSV keyed by TerminalID instead of joining. |
 
 **`plantLevelLocation = false` on 14 LNG terminals.** Their coordinates legitimately live on
@@ -186,7 +191,7 @@ Indexed in export order. The "Klass" column indicates classification per the ana
 | 24 | Operator | P | |
 | 25 | Operator [ref] | P | |
 | 26 | Capacity | U | Numeric. |
-| 27 | CapacityUnits | M | Enum: `mtpa`, `bcm/y`, `bpd`, `bcf/d`, `MMcf/d`, `gal/day`, `tpa`, `MWh/d`, `TJ/d`. **For LNG terminals, use `mtpa` or `bcm/y` only.** Other units are mostly oil terminals. |
+| 27 | CapacityUnits | M | Enum: `mtpa`, `bcm/y`, `bpd`, `bcf/d`, `MMcf/d`, `gal/day`, `tpa`, `MWh/d`, `TJ/d`. `mtpa` and `bcm/y` are the main LNG units. Other units are standard practice: the data team adds a unit on request, with the conversion rate we give them, and `CapacityinMtpa` carries the converted value. |
 | 28 | CapacityinMtpa | U | Computed from Capacity + CapacityUnits. Read-only. |
 | 29 | CapacityinBcm/y | U | Computed. Read-only. |
 | 30 | Capacity [ref] | M | 86% blank in current export → high-value [ref]-fill target. |
@@ -319,24 +324,24 @@ Lifted from the May 2026 export. Values that don't appear in this catalog should
 - `shelved`: `inferred 2 y` (73), `confirmed` (25)
 - `cancelled`: `inferred 4 y` (175), `confirmed` (125), `actual` (3)
 
-The methodology describes "actual" and "planned" as sub-statuses, but the export never shows `planned` — likely because the export only emits the current status, and planned-status entries live only in the timeline. `planned` will appear in timeline data fetched via `fetch_timeline.py`.
+The methodology still describes "actual" and "planned" as sub-statuses. Since the 2026-11-05 migration, planned entries are rows in `scheduled_events_timeline` and actual ones are rows in `milestone_timeline`; neither table uses a planned/actual substatus. `fetch_timeline.py` shows both lists.
 
 The `inferred 2 y` / `inferred 4 y` values encode the year-threshold rule (2 years for inferred shelved, 4 years for inferred cancelled) directly into the substatus string. `stale_sweep.py` uses these.
 
 ### CapacityUnits
 
-For LNG terminals (Fuel = `LNG`): **use `mtpa` (preferred) or `bcm/y`.**
+For LNG terminals (Fuel = `LNG`), `mtpa` (preferred) and `bcm/y` are the main units, but **other units are standard practice, not a defect.** When a source reports capacity in another unit, the data team adds that unit to the options with the conversion rate to mtpa and bcm/y that we give them, and the website converts it into `CapacityinMtpa`. QC flags a unit only when that conversion comes out blank.
 
 Full enum seen: `mtpa` (955) · `bcm/y` (88) · `bcf/d` (26) · `MMcf/d` (25) · `bpd` (12) · `gal/day` (3) · `MWh/d` (1) · `TJ/d` (1) · `tpa` (1) · blank (169).
 
-`bpd` is the only unit confined to non-LNG rows (all 12 are `Fuel = Oil`). **Every other off-catalog unit sits on LNG rows** — `bcf/d`, `MMcf/d`, `gal/day`, `MWh/d`, `TJ/d` and `tpa` account for 57 LNG rows, and with `bcm/y` a full **13% of LNG rows carrying a numeric capacity are not in mtpa** (2026-08-26 QC). Two consequences:
+`bpd` is the only unit confined to non-LNG rows (all 12 are `Fuel = Oil`). **Every other non-mtpa unit sits on LNG rows** — `bcf/d`, `MMcf/d`, `gal/day`, `MWh/d`, `TJ/d` and `tpa` account for 57 LNG rows, and with `bcm/y` a full **13% of LNG rows carrying a numeric capacity are not in mtpa** (2026-08-26 QC). Two consequences:
 
-- **Any capacity rollup must convert, never sum the `Capacity` column.** Six of those rows are in units with no clean mtpa conversion at all (`gal/day` ×3, `MWh/d`, `TJ/d`, `tpa`) — two of them live records (Hamina LNG operating, 6,000 MWh/d; Port Kembla FSRU construction, 304 TJ/d).
+- **Any capacity rollup must convert, never sum the `Capacity` column.** Use the export's `CapacityinMtpa`, which the website computes with the data team's rates. This repo's `normalize.to_mtpa` does not know every unit (`gal/day`, `MWh/d`, `TJ/d`, `tpa` among them), so never re-derive mtpa locally when the export already has it.
 - **A blank `CapacityUnits` next to a numeric `Capacity` is a red flag, not a default of mtpa.** Only 5 LNG rows are in that state and *all five* carry a magnitude implausible for the facility read as mtpa (Crib Point FSRU 100, Sendai 90, Sakaide Expansion 50 against a 1.20 mtpa sibling, Cook Inlet FSRU 22, Thi Vai Phase 1 9.50) — the number is in some other unit and the label was lost.
 
   Sendai is the worked example of how the label goes missing: its cited source never states `90`; the page gives the vaporizer bank as ORV 30 t/h ×2 + SMV 30 t/h ×1, and someone summed it to **90 t/h** — a **send-out (grid-injection) rate**, ~0.79 mtpa — then entered the bare number. Note that "injection capacity" is industry terminology for send-out into the grid, **not** a GEM field: no column, JSON key or lookup value containing `inject` exists anywhere in the database. Findings in `batches/staging/qc-20260826_0914_ET/capacity_units.json`.
 
-If a new value is needed for an LNG terminal, the methodology says to flag Rob/Baird rather than invent a unit.
+If a source reports a unit the database does not have yet, flag Rob/Baird: they ask the data team to add it with its conversion rate. Don't invent a unit or convert by hand.
 
 ### FacilityType
 

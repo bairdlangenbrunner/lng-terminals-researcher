@@ -1,5 +1,5 @@
 """Central path resolution + GEM database access — so nothing hard-codes
-/Users/baird/... and no script reinvents the connection.
+~/... and no script reinvents the connection.
 
 Repo layout is fixed relative to this file (scripts/paths.py). Sibling repos
 default to siblings of this repo and can be overridden by env vars:

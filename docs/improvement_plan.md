@@ -125,7 +125,7 @@ Either load `.env` or stop implying it is loaded. Pin the compatible `gem-db-ops
 
 `paths.py` is the right direction, but many scripts still default to CWD-relative
 `./gem_export.csv`, and the workflows mix "run from repo root" with "run from
-`scripts/`". Committed briefs contain the author's absolute `/Users/baird/...` path
+`scripts/`". Committed briefs contain the author's absolute `~/...` path
 (e.g. `batches/staging/_country_agent_brief.md:8`); some scripts hard-code the retired
 Heroku host.
 

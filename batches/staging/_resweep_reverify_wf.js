@@ -5,7 +5,7 @@ export const meta = {
 }
 
 const A = typeof args === 'string' ? JSON.parse(args) : args
-const ROOT = '/Users/baird/Dropbox/_git_ALL/_github-repos-gem/lng-terminals-researcher'
+const ROOT = '.' // run from the repository root
 const R = A.region
 
 function prompt(g) {

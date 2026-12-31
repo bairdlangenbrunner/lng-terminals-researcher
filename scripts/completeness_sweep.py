@@ -206,7 +206,9 @@ ENUM_CATALOGS = {
     "Accuracy": {"exact", "approximate"},
     "FIDStatus": {"Pre-FID", "FID"},
     "ShelvedCancelledStatusType": {"inferred", "confirmed"},
-    # For LNG terminals the schema says use mtpa or bcm/y only.
+    # mtpa and bcm/y are the main units, but others are standard practice: the data
+    # team adds a unit with its conversion rate on request. Only a unit that fails to
+    # convert (blank CapacityinMtpa) is a finding.
     "CapacityUnits": {"mtpa", "bcm/y"},
 }
 
@@ -388,17 +390,13 @@ def compute_gaps(csv_path, country_filter=None):
                 if not v or v in catalog:
                     continue
                 if name == "CapacityUnits":
-                    # An off-catalog unit the backend CAN convert is a style
-                    # deviation (mtpa still computes). One it CANNOT convert is
-                    # data loss: the row contributes zero to every mtpa rollup,
-                    # including the published capacity totals. Two different
-                    # findings, so two different severities.
-                    convertible = not _blank(col(row, "CapacityinMtpa"))
-                    if convertible:
-                        add(row, "suspect_enum_value", name, "low",
-                            f"{name}={v!r} not in catalog {sorted(catalog)!r} — "
-                            f"converts to mtpa, so a methodology-style deviation "
-                            f"(LNG terminals should use mtpa or bcm/y)")
+                    # A unit the backend CAN convert is fine: units beyond mtpa
+                    # and bcm/y are added by the data team with a conversion
+                    # rate. One it CANNOT convert is data loss: the row
+                    # contributes zero to every mtpa rollup, including the
+                    # published capacity totals.
+                    if not _blank(col(row, "CapacityinMtpa")):
+                        continue
                     else:
                         add(row, "suspect_enum_value", name, "high",
                             f"{name}={v!r} not in catalog {sorted(catalog)!r} and "

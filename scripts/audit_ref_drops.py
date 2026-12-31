@@ -36,7 +36,7 @@ Classifications:
                       a homepage can never contain a specific claimed value, so the
                       drop is correct and only needs declaring.
 
-URLs already declared in `dropped_urls_dead` or `dropped_urls_banned` are skipped — they
+URLs already declared in `dropped_urls_dead`, `dropped_urls_banned`, `dropped_urls_wrong_project` or `dropped_urls_superseded` are skipped — they
 carry an explicit disposition and the build GUARD already accepts them.
 
 Redirects are followed; a restored URL is recorded in its FINAL live form (e.g.
@@ -285,7 +285,9 @@ def audit_file(fp, delay=0.5, csv_refs=None):
         kept_norm = {norm_url(u) for u in kept}
         declared_norm = {norm_url(str(u))
                          for u in ((rec.get("dropped_urls_dead") or [])
-                                   + (rec.get("dropped_urls_banned") or []))}
+                                   + (rec.get("dropped_urls_banned") or [])
+                                   + (rec.get("dropped_urls_wrong_project") or [])
+                                   + (rec.get("dropped_urls_superseded") or []))}
         dropped = [u for u in old_urls
                    if norm_url(u) not in kept_norm
                    and norm_url(u) not in declared_norm]
